@@ -2,7 +2,7 @@
 
 scores      best layer pair for every language-vision pair, raw and against shuffled pairings, trained and untrained
 core        how much of the pairwise alignment is the same content for every model in a larger set
-gallery     alignment as the candidate set grows, with k fixed or growing with it
+gallery     alignment as the gallery grows, with k fixed or growing with it
 rewrites    alignment after words are shuffled or removed from the captions
 mapping     whether the best-aligned layers also give the best linear map
 """

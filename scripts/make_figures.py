@@ -67,7 +67,7 @@ def calibration_family():
 
 
 def bench_candidates():
-    """Overlap as the candidate set grows, for ten neighbors and for a neighborhood of 1% (Koepke et al., 2026)."""
+    """Overlap as the gallery grows, for ten neighbors and for a neighborhood of 1% (Koepke et al., 2026)."""
     d = pd.read_csv(PUB / "published_candidates.csv")
     fig, ax = axes(2.06, 1.52, .42, .16, .38, .24)
     ax.set_xscale("log"); ax.grid(color=GRID, lw=.6)
@@ -75,7 +75,7 @@ def bench_candidates():
         t = d[d.collection == name]
         ax.plot(t.candidates, t.k10, color=c[1], lw=1, marker=k, ms=4.5, mfc=c[0], mec=c[1], mew=.8)
         ax.plot(t.candidates, t.k_1_percent, color=c[1], lw=1, ls=(0, (3, 2)), marker=k, ms=4.5, mfc="white", mec=c[1], mew=.8)
-    ax.set_xticks([1e3, 1e5, 1e7], ["1K", "100K", "10M"]); ax.minorticks_off(); ax.set(ylim=(0, .17), yticks=[0, .05, .1, .15]); ax.set_xlabel("Number of candidates", labelpad=2)
+    ax.set_xticks([1e3, 1e5, 1e7], ["1K", "100K", "10M"]); ax.minorticks_off(); ax.set(ylim=(0, .17), yticks=[0, .05, .1, .15]); ax.set_xlabel("Gallery size", labelpad=2)
     fig.legend([mk("o", BLUE, BLUE_E), mk("s", GREEN, GREEN_E)], ["WIT", "LAION"], loc="upper center", bbox_to_anchor=(.54, 1.01), ncol=2, columnspacing=.8, handletextpad=.1, fontsize=FS - 1)
     save(fig, "bench_candidates")
 
@@ -172,7 +172,7 @@ def bench_gallery():
             g = d[(d.kind == kind) & (d.rule == rule)].groupby("n").score.mean()
             if len(g):
                 ax.plot(g.index, g, color=c[1], lw=1, ls=ls, marker=k, ms=4.5, mfc=c[0] if rule == "fixed" else "white", mec=c[1], mew=.8); print("gallery", kind, rule, g.round(4).to_dict())
-    ax.set_xticks([256, 1024, 4096], ["256", "1,024", "4,096"]); ax.minorticks_off(); ax.set_ylim(0); ax.set_xlabel("Number of candidates", labelpad=2)
+    ax.set_xticks([256, 1024, 4096], ["256", "1,024", "4,096"]); ax.minorticks_off(); ax.set_ylim(0); ax.set_xlabel("Gallery size", labelpad=2)
     fig.legend([mk("^", CORAL, CORAL_E), mk("s", GREEN, GREEN_E), mk("o", BLUE, BLUE_E)], ["Vision", "Language", "Both"], loc="upper center", bbox_to_anchor=(.54, 1.01), ncol=3, columnspacing=.5, handletextpad=0, fontsize=FS - 1)
     save(fig, "bench_gallery")
 

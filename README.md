@@ -13,13 +13,13 @@
 
 </div>
 
-As models become more capable, do their representations converge toward a shared model of the world? This repository accompanies our survey of the **Platonic Representation Hypothesis**. It lists the papers in the order in which the survey discusses them, with links to their code, and it places their results on a shared benchmark side by side. It also holds the code for a few small checks that we added where the published results leave a gap.
+As models become more capable, do their representations converge toward a shared statistical model of reality? This repository accompanies our survey of the **Platonic Representation Hypothesis**. It lists the papers in the order in which the survey discusses them, with links to their code, and it places their results on a shared benchmark side by side. It also holds the code for a few small checks that we added where the published results leave a gap.
 
-In this repository, the **structure** of a representation is how a model arranges its inputs: the features it encodes, the nearest neighbors of each input, and the distances between inputs. **Alignment** is the similarity between the structures of two models. The survey asks three questions:
+We follow the terms of the literature. **Representational structure** is how a model arranges its inputs: which inputs are neighbors (*relational structure*) and how far apart they are (*metric geometry*). **Representational alignment** is the similarity between the representational structures of two models, and **representational convergence** is an increase in alignment as models become more capable. The survey asks three questions:
 
-1. *What structure is universal across independently trained models?*
+1. *What representational structure do independently trained models share?*
 2. *When and why do representations converge as models become more capable?*
-3. *What does this structure reveal about the world beyond the data?*
+3. *What does this shared structure reveal about the underlying reality?*
 
 ## Contents
 
@@ -47,7 +47,7 @@ The hypothesis joins a direction of change to a candidate destination. These pap
 | **[Position: The Platonic Representation Hypothesis](https://arxiv.org/abs/2405.07987)**<br><sub>Huh et al. · ICML 2024</sub> | Proposes that stronger models converge toward a shared statistical model of reality, with evidence within vision and across vision and language. | <a href="https://github.com/minyoungg/platonic-rep"><img alt="Code" src="https://img.shields.io/github/stars/minyoungg/platonic-rep?style=flat-square&logo=github&label=code&color=5B7FA3"></a> <a href="https://phillipi.github.io/prh/"><img alt="Page" src="https://img.shields.io/badge/page-link-5B7FA3?style=flat-square"></a> |
 | **[Debates of the Platonic Representation Hypothesis](https://sophielwang.com/prh-debates.pdf)**<br><sub>Wang et al. · Essay 2026</sub> | Revisits five debates that followed the hypothesis. | <a href="https://github.com/sophicle/prh-debates"><img alt="Page" src="https://img.shields.io/github/stars/sophicle/prh-debates?style=flat-square&logo=github&label=page&color=5B7FA3"></a> |
 | **[Revisiting the Platonic Representation Hypothesis: An Aristotelian View](https://arxiv.org/abs/2602.14486)**<br><sub>Gröger et al. · ICML 2026</sub> | Calibrates similarity scores against shuffled pairings. Local neighborhoods keep their trend, while most of the global trend disappears. | <a href="https://github.com/mlbio-epfl/Aristotelian"><img alt="Code" src="https://img.shields.io/github/stars/mlbio-epfl/Aristotelian?style=flat-square&logo=github&label=code&color=5B7FA3"></a> <a href="https://brbiclab.epfl.ch/projects/aristotelian/"><img alt="Page" src="https://img.shields.io/badge/page-link-5B7FA3?style=flat-square"></a> |
-| **[Back into Plato's Cave: Examining Cross-modal Representational Convergence at Scale](https://arxiv.org/abs/2604.18572)**<br><sub>Koepke et al. · arXiv 2026</sub> | Neighbor overlap weakens in larger candidate sets, and the size trend predicts newer language models poorly. | <a href="https://github.com/akoepke/cave_umwelten"><img alt="Code" src="https://img.shields.io/github/stars/akoepke/cave_umwelten?style=flat-square&logo=github&label=code&color=5B7FA3"></a> <a href="https://akoepke.github.io/cave_umwelten"><img alt="Page" src="https://img.shields.io/badge/page-link-5B7FA3?style=flat-square"></a> |
+| **[Back into Plato's Cave: Examining Cross-modal Representational Convergence at Scale](https://arxiv.org/abs/2604.18572)**<br><sub>Koepke et al. · arXiv 2026</sub> | Mutual k-NN alignment weakens in larger galleries, and the size trend predicts newer language models poorly. | <a href="https://github.com/akoepke/cave_umwelten"><img alt="Code" src="https://img.shields.io/github/stars/akoepke/cave_umwelten?style=flat-square&logo=github&label=code&color=5B7FA3"></a> <a href="https://akoepke.github.io/cave_umwelten"><img alt="Page" src="https://img.shields.io/badge/page-link-5B7FA3?style=flat-square"></a> |
 | **[What Converges in the Platonic Representation Hypothesis? Structure over Geometry](https://arxiv.org/abs/2609.27252)**<br><sub>You et al. · arXiv 2026</sub> | Separates who is related from how far apart they are, and finds alignment in minimum spanning trees. | <a href="https://github.com/junwon0/what-converges-prh"><img alt="Code" src="https://img.shields.io/github/stars/junwon0/what-converges-prh?style=flat-square&logo=github&label=code&color=5B7FA3"></a> |
 | **[From Plato to Aristotle: Toward a General Theory of Representation Hypotheses](https://arxiv.org/abs/2610.20286)**<br><sub>Shi et al. · arXiv 2026</sub> | Orders the proposed hypotheses by which one implies another, in a lattice of criteria. | <a href="https://github.com/EEthanShi/LRH"><img alt="Code" src="https://img.shields.io/github/stars/EEthanShi/LRH?style=flat-square&logo=github&label=code&color=5B7FA3"></a> <a href="https://eethanshi.github.io/LRH"><img alt="Page" src="https://img.shields.io/badge/page-link-5B7FA3?style=flat-square"></a> |
 | **[Where Does Alignment Emerge and What Does It Mean? A Closer Look at the Platonic Representation Hypothesis](https://arxiv.org/abs/2611.12869)**<br><sub>Herbst et al. · arXiv 2026</sub> | Tests captions, layers, and benchmarks across 21 language models. Clean and informative captions give stronger trends. | <a href="https://github.com/ExplainableML/prh-closer-look"><img alt="Code" src="https://img.shields.io/github/stars/ExplainableML/prh-closer-look?style=flat-square&logo=github&label=code&color=5B7FA3"></a> |
@@ -223,7 +223,7 @@ Image and caption sources for the shared benchmark.
 
 ## What the studies report on a shared benchmark
 
-Many papers on the hypothesis measure alignment in the same way, so their numbers can be placed side by side. The shared setting uses the 1,024 image and caption pairs released by Huh et al. (WIT-1024), frozen models, the class token for vision, the mean token state for language, and the overlap between the ten nearest neighbors in the two spaces (mutual 10-NN) at the best pair of layers.
+Many papers on the hypothesis measure alignment in the same way, so their numbers can be placed side by side. The shared setting uses the 1,024 image and caption pairs released by Huh et al. (WIT-1024), frozen models, the class token for vision, the mean token state for language, and mutual *k*-NN with *k* = 10, which is the overlap between the ten nearest neighbors in the two spaces, at the best pair of layers.
 
 <details>
 <summary><b>Nine studies that report results in this setting</b></summary>
@@ -233,7 +233,7 @@ Many papers on the hypothesis measure alignment in the same way, so their number
 |:--|:--|:--|
 | [Huh et al. (2024)](https://arxiv.org/abs/2405.07987), App. C.2 | Language and vision models of different performance | Overlap rises with language performance and reaches about 0.16 |
 | [Gröger et al. (2026)](https://arxiv.org/abs/2602.14486), Table 2 | Calibration against shuffled pairs | The correlation with performance rank stays at 0.84 for overlap and falls from 0.86 to 0.45 for CKA |
-| [Koepke et al. (2026)](https://arxiv.org/abs/2604.18572), Figs. 2 and 7 | Number of candidates, newer models | Overlap falls from 0.135 with 1,024 candidates to 0.008 with 15 million |
+| [Koepke et al. (2026)](https://arxiv.org/abs/2604.18572), Figs. 2 and 7 | Gallery size, newer models | Overlap falls from 0.135 with 1,024 inputs to 0.008 with 15 million |
 | [You et al. (2026)](https://arxiv.org/abs/2609.27252), Fig. 2 | Neighbors or spanning trees | The two calibrated scores have a rank correlation of 0.97 |
 | [Shi et al. (2026)](https://arxiv.org/abs/2610.20286), Table F.2 | Choice of layers within a family | After calibration, the size trend of CKA falls from 0.89 to −0.02 for BLOOMZ |
 | [Balestriero and LeCun (2026b)](https://arxiv.org/abs/2610.39302), Table 16 | Objective of the language encoder | A 109M text encoder reaches 0.184 with DINOv2-B and 0.197 with DINOv2-g |
@@ -249,12 +249,12 @@ The panels below redraw results from these and two related papers. The alignment
 <tr>
 <td width="33%"><img src="assets/figures/calibration_measure.png" alt="Published correlation of alignment with language performance, raw and calibrated, for four measures"></td>
 <td width="33%"><img src="assets/figures/calibration_family.png" alt="Published correlation of CKA with model size, raw and calibrated, for four model families"></td>
-<td width="33%"><img src="assets/figures/bench_candidates.png" alt="Published overlap against the number of candidates"></td>
+<td width="33%"><img src="assets/figures/bench_candidates.png" alt="Published overlap against gallery size"></td>
 </tr>
 <tr>
 <td valign="top"><b>The trend depends on the measure.</b> <a href="https://arxiv.org/abs/2602.14486">Gröger et al. (2026)</a> calibrate scores against shuffled pairs. The correlation with language performance then weakens for CKA and persists for local neighborhoods.</td>
 <td valign="top"><b>It also depends on the model family.</b> <a href="https://arxiv.org/abs/2610.20286">Shi et al. (2026)</a> find that the size trend of CKA disappears after calibration in some families and persists in others.</td>
-<td valign="top"><b>More candidates ask a harder question.</b> <a href="https://arxiv.org/abs/2604.18572">Koepke et al. (2026)</a> find that overlap at ten neighbors (solid) falls with the size of the set, whereas overlap within the nearest 1% (dashed) stays stable. Values are read from their plot.</td>
+<td valign="top"><b>A larger gallery asks a harder question.</b> <a href="https://arxiv.org/abs/2604.18572">Koepke et al. (2026)</a> find that overlap at ten neighbors (solid) falls as the gallery, the set of inputs searched for neighbors, grows, whereas overlap within the nearest 1% (dashed) stays stable. Values are read from their plot.</td>
 </tr>
 <tr>
 <td width="33%"><img src="assets/figures/bench_size.png" alt="Published overlap against model size for dense and sparse models"></td>
@@ -276,12 +276,12 @@ The survey relies on published results wherever they exist. We ran a few small c
 <tr>
 <td width="33%"><img src="assets/figures/metric_null.png" alt="Scores of trained, untrained, and shuffled pairs under three measures"></td>
 <td width="33%"><img src="assets/figures/metric_trend.png" alt="Scores against model size before and after calibration"></td>
-<td width="33%"><img src="assets/figures/bench_gallery.png" alt="Overlap against the number of candidates"></td>
+<td width="33%"><img src="assets/figures/bench_gallery.png" alt="Overlap against gallery size"></td>
 </tr>
 <tr>
 <td valign="top"><b>References for raw scores.</b> In line with Gröger et al., shuffled pairs already reach a CKA of 0.18, against 0.39 for true pairs. Untrained pairs reach an overlap of 0.02, as <a href="https://arxiv.org/abs/2611.12869">Herbst et al. (2026)</a> report for random weights.</td>
 <td valign="top"><b>Trend with size.</b> In line with Gröger et al. and Shi et al., calibration lowers the rank correlation with size from 0.74 to 0.36 for CKA and leaves it at 0.70 for overlap. Among the 14 models with at least 7B parameters, the trend for overlap is flat (ρ = 0.07).</td>
-<td valign="top"><b>Candidate sets.</b> As Koepke et al. first reported, overlap at ten neighbors falls with more candidates (from 0.22 to 0.10 between 256 and 4,096 items), and overlap within the nearest 1% stays between 0.14 and 0.18.</td>
+<td valign="top"><b>Gallery size.</b> As Koepke et al. first reported, overlap at ten neighbors falls in a larger gallery (from 0.22 to 0.10 between 256 and 4,096 inputs), and overlap within the nearest 1% stays between 0.14 and 0.18.</td>
 </tr>
 <tr>
 <td width="33%"><img src="assets/figures/core.png" alt="Share of neighbor links common to all models in a set"></td>
@@ -309,7 +309,7 @@ python -m prh_common.extract_text Qwen/Qwen2.5-0.5B bigscience/bloomz-560m --out
 python -m prh_common.extract_vision vit_base_patch14_dinov2.lvd142m --out features
 python -m prh_common.extract_text bigscience/bloomz-560m --untrained --jobs wit_1024:all --out features
 
-# 2. Scores, population overlap, candidate sets, rewritten captions, and layer choice
+# 2. Scores, population overlap, gallery size, rewritten captions, and layer choice
 for task in scores core gallery rewrites mapping; do
   python -m prh_common.analyze $task --features features --out results/$task.csv --device cuda
 done

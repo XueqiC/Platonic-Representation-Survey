@@ -13,13 +13,13 @@
 
 </div>
 
-As models become more capable, do their representations converge toward a shared model of the world? This repository accompanies our survey of the **Platonic Representation Hypothesis**. It lists the papers in the order in which the survey discusses them, with links to their code, and it places their results on a shared benchmark side by side. It also holds the code for a few small checks that we added where the published results leave a gap.
+As models become more capable, do their representations converge toward a shared statistical model of reality? This repository accompanies our survey of the **Platonic Representation Hypothesis**. It lists the papers in the order in which the survey discusses them, with links to their code, and it places their results on a shared benchmark side by side. It also holds the code for a few small checks that we added where the published results leave a gap.
 
-In this repository, the **structure** of a representation is how a model arranges its inputs: the features it encodes, the nearest neighbors of each input, and the distances between inputs. **Alignment** is the similarity between the structures of two models. The survey asks three questions:
+We follow the terms of the literature. **Representational structure** is how a model arranges its inputs: which inputs are neighbors (*relational structure*) and how far apart they are (*metric geometry*). **Representational alignment** is the similarity between the representational structures of two models, and **representational convergence** is an increase in alignment as models become more capable. The survey asks three questions:
 
-1. *What structure is universal across independently trained models?*
+1. *What representational structure do independently trained models share?*
 2. *When and why do representations converge as models become more capable?*
-3. *What does this structure reveal about the world beyond the data?*
+3. *What does this shared structure reveal about the underlying reality?*
 
 ## Contents
 
@@ -45,7 +45,7 @@ python -m prh_common.extract_text Qwen/Qwen2.5-0.5B bigscience/bloomz-560m --out
 python -m prh_common.extract_vision vit_base_patch14_dinov2.lvd142m --out features
 python -m prh_common.extract_text bigscience/bloomz-560m --untrained --jobs wit_1024:all --out features
 
-# 2. Scores, population overlap, candidate sets, rewritten captions, and layer choice
+# 2. Scores, population overlap, gallery size, rewritten captions, and layer choice
 for task in scores core gallery rewrites mapping; do
   python -m prh_common.analyze $task --features features --out results/$task.csv --device cuda
 done
