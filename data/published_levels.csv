@@ -5,3 +5,4 @@ Unaligned vision and language,Balestriero and LeCun (2026a),"22 language models,
 Good-view text encoder,Balestriero and LeCun (2026b),"109M text JEPA, DINOv2-B and DINOv2-g",0.184,0.197,Table 16
 Jointly trained,Herbst et al. (2026),"CLIP, SigLIP 2, Qwen3-VL-Embedding",0.079,0.224,Table 1
 Within vision,Herbst et al. (2026),"DINOv2, DINOv3",0.538,0.538,Figure 1
+Random weights,Herbst et al. (2026),"DINOv2 and DINOv3 with NV-Embed-v2 and Qwen3-Embedding-8B, randomly initialized",0.016,0.018,Figure 5 (WIT)

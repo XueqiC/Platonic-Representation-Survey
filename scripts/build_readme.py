@@ -16,7 +16,7 @@ INTRO = {
     "What the shared structure represents": "The shared part may come from the world, from meaning, from language, or from the environment of the learner.",
     "What shared structure can do": "Applications test the hypothesis by asking what a second system can recover or change.",
     "Related surveys": "Reviews of representational alignment and similarity measures.",
-    "Datasets used in our comparison": "Image and caption sources for the shared benchmark.",
+    "Datasets behind the shared benchmark": "Image and caption sources for the shared benchmark.",
 }
 slug = lambda s: re.sub(r"[^a-z0-9 -]", "", s.lower()).replace(" ", "-")
 esc = lambda s: s.replace("|", "\\|")

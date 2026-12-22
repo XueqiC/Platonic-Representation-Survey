@@ -9,11 +9,11 @@
 ![With code](https://img.shields.io/badge/with_code-57-5F9072?style=flat-square)
 ![Contributions welcome](https://img.shields.io/badge/contributions-welcome-B9755A?style=flat-square)
 
-[Papers](#papers) · [Shared benchmark](#one-benchmark-many-questions) · [Reproduce](#reproduce) · [Contribute](#contribute) · [Cite](#cite)
+[Papers](#papers) · [Shared benchmark](#what-the-studies-report-on-a-shared-benchmark) · [Supplementary checks](#supplementary-checks) · [Reproduce](#reproduce) · [Contribute](#contribute) · [Cite](#cite)
 
 </div>
 
-As models become more capable, do their representations converge toward a shared model of the world? This repository accompanies our survey of the **Platonic Representation Hypothesis**. It lists the papers in the order in which the survey discusses them, with links to their code, and it holds the code and data behind our own comparisons.
+As models become more capable, do their representations converge toward a shared model of the world? This repository accompanies our survey of the **Platonic Representation Hypothesis**. It lists the papers in the order in which the survey discusses them, with links to their code, and it places their results on a shared benchmark side by side. It also holds the code for a few small checks that we added where the published results leave a gap.
 
 ## Contents
 
@@ -28,56 +28,7 @@ As models become more capable, do their representations converge toward a shared
 | [What the shared structure represents](#what-the-shared-structure-represents) | The shared part may come from the world, from meaning, from language, or from the environment of the learner. | 7 |
 | [What shared structure can do](#what-shared-structure-can-do) | Applications test the hypothesis by asking what a second system can recover or change. | 19 |
 | [Related surveys](#related-surveys) | Reviews of representational alignment and similarity measures. | 3 |
-| [Datasets used in our comparison](#datasets-used-in-our-comparison) | Image and caption sources for the shared benchmark. | 2 |
-
-## One benchmark, many questions
-
-Many papers on the hypothesis measure agreement in the same way, so their numbers can be placed side by side. The shared setting uses the 1,024 image and caption pairs released by Huh et al. (WIT-1024), frozen models, the class token for vision, the mean token state for language, and the overlap between the ten nearest neighbors in the two spaces (mutual 10-NN) at the best pair of layers.
-
-<details>
-<summary><b>Nine studies that report results in this setting</b></summary>
-<br>
-
-| Study | What varies | Reported result |
-|:--|:--|:--|
-| [Huh et al. (2024)](https://arxiv.org/abs/2405.07987), App. C.2 | Language and vision models of different performance | Overlap rises with language performance and reaches about 0.16 |
-| [Gröger et al. (2026)](https://arxiv.org/abs/2602.14486), Table 2 | Calibration against shuffled pairs | The correlation with performance rank stays at 0.84 for overlap and falls from 0.86 to 0.45 for CKA |
-| [Koepke et al. (2026)](https://arxiv.org/abs/2604.18572), Figs. 2 and 7 | Number of candidates, newer models | Overlap falls from 0.135 with 1,024 candidates to 0.008 with 15 million |
-| [You et al. (2026)](https://arxiv.org/abs/2609.27252), Fig. 2 | Neighbors or spanning trees | The two calibrated scores have a rank correlation of 0.97 |
-| [Shi et al. (2026)](https://arxiv.org/abs/2610.20286), Table F.2 | Choice of layers within a family | After calibration, the size trend of CKA falls from 0.89 to −0.02 for BLOOMZ |
-| [Balestriero and LeCun (2026b)](https://arxiv.org/abs/2610.39302), Table 16 | Objective of the language encoder | A 109M text encoder reaches 0.184 with DINOv2-B and 0.197 with DINOv2-g |
-| [Mashiah et al. (2026)](https://arxiv.org/abs/2611.02917), Fig. 26 | Objective of the language model | Encoders trained with augmentations agree more with vision at smaller sizes |
-| [Herbst et al. (2026)](https://arxiv.org/abs/2611.12869), Figs. 1 and 3 | Captions, layers, benchmarks | The best layers reach 0.143 across modalities and 0.538 between two vision models |
-| [Balestriero and LeCun (2026a)](https://arxiv.org/abs/2611.41696), Table 16 | 22 language models | Overlap ranges from 0.074 to 0.169 |
-
-</details>
-
-We filled the gaps between these studies with one comparison of **23 language models** and **17 vision transformers**.
-
-<table>
-<tr>
-<td width="33%"><img src="assets/figures/metric_null.png" alt="Scores of trained, untrained, and shuffled pairs under three measures"></td>
-<td width="33%"><img src="assets/figures/core.png" alt="Share of neighbor links on which every model in a set agrees"></td>
-<td width="33%"><img src="assets/figures/rewrites.png" alt="Overlap after rewriting captions"></td>
-</tr>
-<tr>
-<td valign="top"><b>Raw CKA needs a reference.</b> Shuffled pairs already score 0.18 against 0.39 for true pairs. Overlap stays near zero for shuffled (0.01) and untrained (0.02) pairs.</td>
-<td valign="top"><b>Pairs agree more than populations.</b> A vision model and a language model share 13.3% of their neighbor links, whereas 12 models from different families share only 1.6%. Dashed lines show the average pair.</td>
-<td valign="top"><b>Nouns carry much of the agreement.</b> Of the overlap above chance, nouns alone keep 67%, shuffled words keep 67%, and captions without nouns keep 25%.</td>
-</tr>
-<tr>
-<td width="33%"><img src="assets/figures/metric_trend.png" alt="Scores against model size before and after calibration"></td>
-<td width="33%"><img src="assets/figures/bench_gallery.png" alt="Overlap against the number of candidates"></td>
-<td width="33%" align="center"><img src="assets/figures/use_retrieval.png" alt="Retrieval recall for three ways to choose layers" width="75%"></td>
-</tr>
-<tr>
-<td valign="top"><b>The size trend depends on the measure.</b> Calibration lowers its rank correlation from 0.74 to 0.36 for CKA and leaves it at 0.70 for overlap. Among the 14 models with at least 7B parameters, the trend for overlap is flat (ρ = 0.07). Lines join the means of models of similar size.</td>
-<td valign="top"><b>More candidates ask a harder question.</b> Overlap at ten neighbors falls from 0.22 to 0.10 between 256 and 4,096 items, and overlap within the nearest 1% stays between 0.14 and 0.18.</td>
-<td valign="top"><b>Aligned layers retrieve well.</b> Through a fitted linear map, the most aligned layers reach a recall at 10 of 40%, close to 41% for the best layers in hindsight.</td>
-</tr>
-</table>
-
-All scores are in [`results/`](results), and `scripts/summarize.py` computes the numbers above from them.
+| [Datasets behind the shared benchmark](#datasets-behind-the-shared-benchmark) | Image and caption sources for the shared benchmark. | 2 |
 
 ## Papers
 
@@ -252,7 +203,7 @@ Reviews of representational alignment and similarity measures.
 
 <div align="right"><a href="#contents">Back to contents</a></div>
 
-### Datasets used in our comparison
+### Datasets behind the shared benchmark
 
 Image and caption sources for the shared benchmark.
 
@@ -264,9 +215,85 @@ Image and caption sources for the shared benchmark.
 <div align="right"><a href="#contents">Back to contents</a></div>
 
 
+## What the studies report on a shared benchmark
+
+Many papers on the hypothesis measure agreement in the same way, so their numbers can be placed side by side. The shared setting uses the 1,024 image and caption pairs released by Huh et al. (WIT-1024), frozen models, the class token for vision, the mean token state for language, and the overlap between the ten nearest neighbors in the two spaces (mutual 10-NN) at the best pair of layers.
+
+<details>
+<summary><b>Nine studies that report results in this setting</b></summary>
+<br>
+
+| Study | What varies | Reported result |
+|:--|:--|:--|
+| [Huh et al. (2024)](https://arxiv.org/abs/2405.07987), App. C.2 | Language and vision models of different performance | Overlap rises with language performance and reaches about 0.16 |
+| [Gröger et al. (2026)](https://arxiv.org/abs/2602.14486), Table 2 | Calibration against shuffled pairs | The correlation with performance rank stays at 0.84 for overlap and falls from 0.86 to 0.45 for CKA |
+| [Koepke et al. (2026)](https://arxiv.org/abs/2604.18572), Figs. 2 and 7 | Number of candidates, newer models | Overlap falls from 0.135 with 1,024 candidates to 0.008 with 15 million |
+| [You et al. (2026)](https://arxiv.org/abs/2609.27252), Fig. 2 | Neighbors or spanning trees | The two calibrated scores have a rank correlation of 0.97 |
+| [Shi et al. (2026)](https://arxiv.org/abs/2610.20286), Table F.2 | Choice of layers within a family | After calibration, the size trend of CKA falls from 0.89 to −0.02 for BLOOMZ |
+| [Balestriero and LeCun (2026b)](https://arxiv.org/abs/2610.39302), Table 16 | Objective of the language encoder | A 109M text encoder reaches 0.184 with DINOv2-B and 0.197 with DINOv2-g |
+| [Mashiah et al. (2026)](https://arxiv.org/abs/2611.02917), Fig. 26 | Objective of the language model | Encoders trained with augmentations agree more with vision at smaller sizes |
+| [Herbst et al. (2026)](https://arxiv.org/abs/2611.12869), Figs. 1 and 3 | Captions, layers, benchmarks | The best layers reach 0.143 across modalities and 0.538 between two vision models |
+| [Balestriero and LeCun (2026a)](https://arxiv.org/abs/2611.41696), Table 16 | 22 language models | Overlap ranges from 0.074 to 0.169 |
+
+</details>
+
+The panels below redraw results from these and two related papers. The alignment values come from the cited papers.
+
+<table>
+<tr>
+<td width="33%"><img src="assets/figures/calibration_measure.png" alt="Published correlation of alignment with language performance, raw and calibrated, for four measures"></td>
+<td width="33%"><img src="assets/figures/calibration_family.png" alt="Published correlation of CKA with model size, raw and calibrated, for four model families"></td>
+<td width="33%"><img src="assets/figures/bench_candidates.png" alt="Published overlap against the number of candidates"></td>
+</tr>
+<tr>
+<td valign="top"><b>The trend depends on the measure.</b> <a href="https://arxiv.org/abs/2602.14486">Gröger et al. (2026)</a> calibrate scores against shuffled pairs. The correlation with language performance then weakens for CKA and persists for local neighborhoods.</td>
+<td valign="top"><b>It also depends on the model family.</b> <a href="https://arxiv.org/abs/2610.20286">Shi et al. (2026)</a> find that the size trend of CKA disappears after calibration in some families and persists in others.</td>
+<td valign="top"><b>More candidates ask a harder question.</b> <a href="https://arxiv.org/abs/2604.18572">Koepke et al. (2026)</a> find that overlap at ten neighbors (solid) falls with the size of the set, whereas overlap within the nearest 1% (dashed) stays stable. Values are read from their plot.</td>
+</tr>
+<tr>
+<td width="33%"><img src="assets/figures/bench_size.png" alt="Published overlap against model size for dense and sparse models"></td>
+<td width="33%" align="center"><img src="assets/figures/content_coco.png" alt="Published contribution of each word class to the overlap" width="80%"></td>
+<td width="33%" align="center"><img src="assets/figures/use_transfer.png" alt="Published success of transferring a hidden state for three ways to choose layers" width="80%"></td>
+</tr>
+<tr>
+<td valign="top"><b>Size needs a definition.</b> <a href="https://arxiv.org/abs/2611.41696">Balestriero and LeCun (2026a)</a> report overlap for 22 language models. Its relation to size is much clearer when sparse models are placed at their active size, which we take from the model cards.</td>
+<td valign="top"><b>Object nouns contribute the most.</b> <a href="https://arxiv.org/abs/2612.08354">Kutlu (2026b)</a> decomposes the overlap on COCO by word class. The skeleton keeps mainly function words.</td>
+<td valign="top"><b>Aligned layers need not transfer.</b> <a href="https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key">Cheng et al. (2026b)</a> redirect factual recall with the hidden state of another model. The most aligned layers do much worse than the best ones.</td>
+</tr>
+</table>
+
+## Supplementary checks
+
+The survey relies on published results wherever they exist. We ran a few small checks in the shared setting to see whether published patterns recur with other models, using 23 frozen language models and 17 frozen vision transformers. They complement the published findings and do not replace the original experiments.
+
+<table>
+<tr>
+<td width="33%"><img src="assets/figures/metric_null.png" alt="Scores of trained, untrained, and shuffled pairs under three measures"></td>
+<td width="33%"><img src="assets/figures/metric_trend.png" alt="Scores against model size before and after calibration"></td>
+<td width="33%"><img src="assets/figures/bench_gallery.png" alt="Overlap against the number of candidates"></td>
+</tr>
+<tr>
+<td valign="top"><b>References for raw scores.</b> In line with Gröger et al., shuffled pairs already reach a CKA of 0.18, against 0.39 for true pairs. Untrained pairs reach an overlap of 0.02, as <a href="https://arxiv.org/abs/2611.12869">Herbst et al. (2026)</a> report for random weights.</td>
+<td valign="top"><b>Trend with size.</b> In line with Gröger et al. and Shi et al., calibration lowers the rank correlation with size from 0.74 to 0.36 for CKA and leaves it at 0.70 for overlap. Among the 14 models with at least 7B parameters, the trend for overlap is flat (ρ = 0.07).</td>
+<td valign="top"><b>Candidate sets.</b> As Koepke et al. first reported, overlap at ten neighbors falls with more candidates (from 0.22 to 0.10 between 256 and 4,096 items), and overlap within the nearest 1% stays between 0.14 and 0.18.</td>
+</tr>
+<tr>
+<td width="33%"><img src="assets/figures/core.png" alt="Share of neighbor links common to all models in a set"></td>
+<td width="33%" align="center"><img src="assets/figures/content_wit.png" alt="Share of the overlap kept after rewriting captions" width="80%"></td>
+<td width="33%" align="center"><img src="assets/figures/use_retrieval.png" alt="Retrieval recall for three ways to choose layers" width="80%"></td>
+</tr>
+<tr>
+<td valign="top"><b>From pairs to populations.</b> Published comparisons mostly report pairs. A vision model and a language model share 13.3% of their neighbor links, whereas 12 models from different families share only 1.6%. Dashed lines show the average pair.</td>
+<td valign="top"><b>Rewritten captions.</b> In line with Kutlu, nouns alone keep 67% of the overlap above chance, and captions without nouns keep 25%.</td>
+<td valign="top"><b>A different use of layers.</b> When a linear map only has to retrieve the matching image, the most aligned layers reach a recall at 10 of 40%, close to 41% for the best layers in hindsight.</td>
+</tr>
+</table>
+
+All scores are in [`results/`](results), and `scripts/summarize.py` computes the numbers in this section from them.
+
 ## Reproduce
 
-Everything runs from frozen checkpoints, and no model is trained.
+The published values are in `data/`, with their sources. The commands below reproduce the supplementary checks from frozen checkpoints, and no model is trained.
 
 ```bash
 pip install -r requirements.txt && python -m spacy download en_core_web_sm
@@ -295,9 +322,9 @@ Finished feature files are skipped, so an interrupted run can be restarted with 
 | `prh_common/analyze.py` | The five analyses, including shuffled references that repeat the layer search |
 | `prh_common/data.py` | Loading the pairs and rewriting the captions |
 | `data/papers.tsv`, `data/meta.json` | The paper list behind this page |
-| `data/published_levels.csv`, `data/published_overlap_by_model.csv` | Values taken from published tables and figures, with their sources |
-| `results/*.csv` | Our scores, one row per pair of models, set, caption version, or pair of layers |
-| `scripts/make_figures.py` | The panels of Figures 2 to 5 |
+| `data/published_*.csv` | Values taken from published tables, text, and figures, with their sources |
+| `results/*.csv` | Scores of the supplementary checks, one row per pair of models, set, caption version, or pair of layers |
+| `scripts/make_figures.py` | The panels with published values and the panels of the supplementary checks |
 
 ## Contribute
 

@@ -1,4 +1,4 @@
-"""Draw the panels of Figures 2 to 5 from data/ (published values) and results/ (our comparison).
+"""Draw the panels of the paper from data/ (published values) and results/ (our supplementary checks).
 Usage: python scripts/make_figures.py OUT_DIR [--results DIR] [--format pdf] [--panels NAME ...]
 """
 import argparse, sys
@@ -10,7 +10,9 @@ from style import *
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from prh_common.panel import LANGUAGE, VISION, short
-PANELS = ["bench_levels", "bench_size", "bench_gallery", "metric_null", "metric_trend", "core", "rewrites", "use_transfer", "use_retrieval"]
+PUBLISHED = ["calibration_measure", "calibration_family", "bench_levels", "bench_size", "bench_candidates", "content_coco", "use_transfer"]
+CHECKS = ["core", "content_wit", "use_retrieval", "metric_null", "metric_trend", "bench_gallery"]
+PANELS = PUBLISHED + CHECKS
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 ap.add_argument("out", type=Path); ap.add_argument("--results", type=Path, default=ROOT / "results")
 ap.add_argument("--format", default="pdf", choices=["pdf", "png", "svg"]); ap.add_argument("--panels", nargs="+", default=PANELS, choices=PANELS, metavar="NAME")
@@ -26,8 +28,8 @@ def save(fig, name):
 
 def bench_levels():
     d = pd.read_csv(PUB / "published_levels.csv")
-    rows = [("Shuffled pairs", 10 / 1023, 10 / 1023, (GRAY, GRAY_E))]
-    for lab, kind, c in (("Unaligned", "Unaligned vision and language", (BLUE, BLUE_E)), ("Text JEPA", "Good-view text encoder", (GREEN, GREEN_E)),
+    rows = []
+    for lab, kind, c in (("Random", "Random weights", (GRAY, GRAY_E)), ("Unaligned", "Unaligned vision and language", (BLUE, BLUE_E)), ("Text JEPA", "Good-view text encoder", (GREEN, GREEN_E)),
                          ("Trained jointly", "Jointly trained", (PURPLE, PURPLE_E)), ("Within vision", "Within vision", (CORAL, CORAL_E))):
         s = d[d.kind == kind]; rows.append((lab, s.low.min(), s.high.max(), c))
     fig, ax = axes(2.06, 1.52, .88, .12, .38, .10)
@@ -40,6 +42,42 @@ def bench_levels():
     ax.set(yticks=range(len(rows)), yticklabels=[r[0] for r in rows], ylim=(len(rows) - .45, -.55), xlim=(0, .66), xticks=[0, .2, .4, .6])
     ax.set_xlabel("Mutual 10-NN overlap", labelpad=2); ax.grid(axis="x", color=GRID, lw=.6); ax.tick_params(axis="y", length=0)
     save(fig, "bench_levels")
+
+
+def calibration(study, name, xlim, ticks):
+    """Raw and calibrated correlations as published, with both values printed at the right."""
+    d = pd.read_csv(PUB / "published_calibration.csv"); d = d[d.study.str.startswith(study)]; y = np.arange(len(d)); h = .36
+    fig, ax = axes(2.06, 1.52, .74, .70, .38, .24); num = lambda v: f"{v:.2f}".replace("-", "−")
+    for off, col, c in ((-h / 2, "raw", (BLUE, BLUE_E)), (h / 2, "calibrated", (GREEN, GREEN_E))):
+        ax.barh(y + off, d[col], h, facecolor=c[0], edgecolor=c[1], lw=.7)
+    for yy, a, b in zip(y, d.raw, d.calibrated):
+        ax.annotate(f"{num(a)} → {num(b)}", (1, yy), xycoords=("axes fraction", "data"), xytext=(4, 0), textcoords="offset points", va="center", fontsize=FS - 1.5, annotation_clip=False)
+    ax.axvline(0, color=INK, lw=.6); ax.set(xlim=xlim, xticks=ticks, xticklabels=[f"{t:g}".replace("-", "−") for t in ticks], yticks=y, yticklabels=d.label, ylim=(len(d) - .45, -.55)); ax.set_xlabel("Correlation", labelpad=2)
+    ax.grid(axis="x", color=GRID, lw=.6); ax.tick_params(axis="y", length=0)
+    fig.legend([Patch(facecolor=c[0], edgecolor=c[1], lw=.7) for c in ((BLUE, BLUE_E), (GREEN, GREEN_E))], ["Raw", "Calibrated"], loc="upper center", bbox_to_anchor=(.6, 1.01), ncol=2, handlelength=1, columnspacing=.8, fontsize=FS - 1)
+    save(fig, name)
+
+
+def calibration_measure():
+    calibration("Gröger", "calibration_measure", (0, 1), [0, .5, 1])
+
+
+def calibration_family():
+    calibration("Shi", "calibration_family", (-1, 1), [-1, 0, 1])
+
+
+def bench_candidates():
+    """Overlap as the candidate set grows, for ten neighbors and for a neighborhood of 1% (Koepke et al., 2026)."""
+    d = pd.read_csv(PUB / "published_candidates.csv")
+    fig, ax = axes(2.06, 1.52, .42, .16, .38, .24)
+    ax.set_xscale("log"); ax.grid(color=GRID, lw=.6)
+    for name, c, k in (("WIT", (BLUE, BLUE_E), "o"), ("LAION", (GREEN, GREEN_E), "s")):
+        t = d[d.collection == name]
+        ax.plot(t.candidates, t.k10, color=c[1], lw=1, marker=k, ms=4.5, mfc=c[0], mec=c[1], mew=.8)
+        ax.plot(t.candidates, t.k_1_percent, color=c[1], lw=1, ls=(0, (3, 2)), marker=k, ms=4.5, mfc="white", mec=c[1], mew=.8)
+    ax.set_xticks([1e3, 1e5, 1e7], ["1K", "100K", "10M"]); ax.minorticks_off(); ax.set(ylim=(0, .17), yticks=[0, .05, .1, .15]); ax.set_xlabel("Number of candidates", labelpad=2)
+    fig.legend([mk("o", BLUE, BLUE_E), mk("s", GREEN, GREEN_E)], ["WIT", "LAION"], loc="upper center", bbox_to_anchor=(.54, 1.01), ncol=2, columnspacing=.8, handletextpad=.1, fontsize=FS - 1)
+    save(fig, "bench_candidates")
 
 
 def bench_size():
@@ -139,28 +177,9 @@ def bench_gallery():
     save(fig, "bench_gallery")
 
 
-def rewrites():
-    d = pd.read_csv(RES / "rewrites.csv"); L, V = panel_info(); d = d[d.vision.isin([v for v in V if V[v] == "DINOv2"])]
-    order = [("full", "Original"), ("shuffled", "Shuffled words"), ("nouns", "Nouns only"), ("no_nouns", "Without nouns"), ("function", "Function words")]
-    fig, ax = axes(3.03, 1.45, 1.02, .30, .38, .22)
-    un = d.language.str.endswith(SEED0)
-    for off, s, c in ((-.2, d[~un], (BLUE, BLUE_E)), (.2, d[un], (CORAL, CORAL_E))):
-        if s.empty:
-            continue
-        per = s.groupby(["language", "variant"]).score.mean().unstack()
-        for i, (k, _) in enumerate(order):
-            ax.barh(i + off, per[k].mean(), .38, facecolor=c[0], edgecolor=c[1], lw=.7); ax.hlines(i + off, per[k].min(), per[k].max(), color=c[1], lw=1)
-        print("rewrites", len(per), per.mean()[[k for k, _ in order]].round(4).to_dict())
-    chance = d.null.mean(); ax.axvline(chance, color=INK, lw=.7, ls=(0, (3, 2))); print("rewrites chance", chance)
-    ax.set(yticks=range(5), yticklabels=[n for _, n in order], ylim=(4.55, -.55)); ax.set_xlabel("Mutual 10-NN overlap with DINOv2", labelpad=2); ax.grid(axis="x", color=GRID, lw=.6); ax.tick_params(axis="y", length=0)
-    fig.legend([Patch(facecolor=BLUE, edgecolor=BLUE_E, lw=.7), Patch(facecolor=CORAL, edgecolor=CORAL_E, lw=.7), Line2D([], [], color=INK, lw=.7, ls=(0, (3, 2)))], ["Trained", "Untrained", "Shuffled pairs"],
-               loc="upper center", bbox_to_anchor=(.55, 1.01), ncol=3, handlelength=1.1, columnspacing=.9, fontsize=FS - 1)
-    save(fig, "rewrites")
-
-
-def bars(rows, name, xlabel, xlim, fmt):
+def bars(rows, name, xlabel, xlim, fmt, height=1.08, left=.74):
     """Short horizontal bars with the value printed at the end. Rows: label, value, low, high, colors."""
-    fig, ax = axes(1.49, 1.08, .74, .05, .34, .04)
+    fig, ax = axes(1.49, height, left, .05, .34, .04)
     for i, (lab, v, lo, hi, c) in enumerate(rows):
         ax.barh(i, v, .62, facecolor=c[0], edgecolor=c[1], lw=.7)
         if hi is not None: ax.hlines(i, lo, hi, color=c[1], lw=1)
@@ -168,6 +187,20 @@ def bars(rows, name, xlabel, xlim, fmt):
     ax.set(yticks=range(len(rows)), yticklabels=[r[0] for r in rows], ylim=(len(rows) - .5, -.5), xlim=xlim)
     ax.set_xlabel(xlabel, labelpad=2); ax.tick_params(axis="y", length=0); ax.grid(axis="x", color=GRID, lw=.6)
     save(fig, name)
+
+
+def content_coco():
+    """Contribution of each word class to the overlap on COCO (Kutlu, 2026b)."""
+    d = pd.read_csv(PUB / "published_content.csv")
+    bars([(r.label, r.contribution, None, None, (BLUE, BLUE_E) if r.label == "Object nouns" else (GRAY, GRAY_E)) for r in d.itertuples()], "content_coco", "Overlap", (0, .112), "{:.3f}", 1.38, .80)
+
+
+def content_wit():
+    """Share of the overlap above chance that survives when captions are rewritten."""
+    d = pd.read_csv(RES / "rewrites.csv"); V = dict(VISION); d = d[d.vision.map(V).eq("DINOv2") & ~d.language.str.endswith(SEED0)]
+    per = d.groupby(["language", "variant"]).score.mean().unstack() - d.null.mean(); m = 100 * per.mean() / per["full"].mean(); print("kept", len(per), m.round(1).to_dict())
+    rows = [("Original", "full"), ("Nouns only", "nouns"), ("Shuffled", "shuffled"), ("No nouns", "no_nouns"), ("Function", "function")]
+    bars([(lab, m[k], None, None, (BLUE, BLUE_E) if k == "nouns" else (GRAY, GRAY_E)) for lab, k in rows], "content_wit", "Share kept (%)", (0, 135), "{:.0f}", 1.38, .70)
 
 
 def use_transfer():

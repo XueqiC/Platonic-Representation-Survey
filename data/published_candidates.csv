@@ -1,0 +1,14 @@
+study,source,collection,candidates,k10,k_1_percent
+Koepke et al. (2026),Figure 4 (read from the plot),WIT,1024,0.135,0.135
+Koepke et al. (2026),Figure 4 (read from the plot),WIT,10000,0.064,0.128
+Koepke et al. (2026),Figure 4 (read from the plot),WIT,50000,0.039,0.131
+Koepke et al. (2026),Figure 4 (read from the plot),WIT,100000,0.035,0.132
+Koepke et al. (2026),Figure 4 (read from the plot),WIT,500000,0.026,0.131
+Koepke et al. (2026),Figure 4 (read from the plot),WIT,1000000,0.024,0.131
+Koepke et al. (2026),Figure 4 (read from the plot),LAION,1024,0.135,0.135
+Koepke et al. (2026),Figure 4 (read from the plot),LAION,10000,0.082,0.146
+Koepke et al. (2026),Figure 4 (read from the plot),LAION,50000,0.049,0.129
+Koepke et al. (2026),Figure 4 (read from the plot),LAION,100000,0.038,0.125
+Koepke et al. (2026),Figure 4 (read from the plot),LAION,500000,0.023,0.121
+Koepke et al. (2026),Figure 4 (read from the plot),LAION,1000000,0.017,0.120
+Koepke et al. (2026),Figure 4 (read from the plot) and text,LAION,15000000,0.008,0.120

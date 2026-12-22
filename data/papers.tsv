@@ -89,5 +89,5 @@ What shared structure can do	cheng2026latentaudit	Audits relayed key-value cache
 Related surveys	sucholutsky2023gettingaligned	Gives a common language for representational alignment across fields.		
 Related surveys	klabunde2025similarity	Reviews functional and representational similarity measures.	https://github.com/mklabunde/resi	
 Related surveys	lu2025alignmentreview	Reviews the potential of foundation models for multimodal alignment.	https://github.com/Jianglin954/Representation-Alignment-Survey	
-Datasets used in our comparison	srinivasan2021	Wikipedia-based image-text pairs. The shared benchmark uses 1,024 of them.	https://github.com/google-research-datasets/wit	
-Datasets used in our comparison	onoe2024	Long and detailed human descriptions of images.		https://google.github.io/docci
+Datasets behind the shared benchmark	srinivasan2021	Wikipedia-based image-text pairs. The shared benchmark uses 1,024 of them.	https://github.com/google-research-datasets/wit	
+Datasets behind the shared benchmark	onoe2024	Long and detailed human descriptions of images.		https://google.github.io/docci

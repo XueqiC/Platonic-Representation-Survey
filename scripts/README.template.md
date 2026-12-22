@@ -9,11 +9,11 @@
 ![With code](https://img.shields.io/badge/with_code-{{NCODE}}-5F9072?style=flat-square)
 ![Contributions welcome](https://img.shields.io/badge/contributions-welcome-B9755A?style=flat-square)
 
-[Papers](#papers) · [Shared benchmark](#one-benchmark-many-questions) · [Reproduce](#reproduce) · [Contribute](#contribute) · [Cite](#cite)
+[Papers](#papers) · [Shared benchmark](#what-the-studies-report-on-a-shared-benchmark) · [Supplementary checks](#supplementary-checks) · [Reproduce](#reproduce) · [Contribute](#contribute) · [Cite](#cite)
 
 </div>
 
-As models become more capable, do their representations converge toward a shared model of the world? This repository accompanies our survey of the **Platonic Representation Hypothesis**. It lists the papers in the order in which the survey discusses them, with links to their code, and it holds the code and data behind our own comparisons.
+As models become more capable, do their representations converge toward a shared model of the world? This repository accompanies our survey of the **Platonic Representation Hypothesis**. It lists the papers in the order in which the survey discusses them, with links to their code, and it places their results on a shared benchmark side by side. It also holds the code for a few small checks that we added where the published results leave a gap.
 
 ## Contents
 
@@ -21,17 +21,15 @@ As models become more capable, do their representations converge toward a shared
 |:--|:--|--:|
 {{TOC}}
 
-## One benchmark, many questions
-
-{{BENCHMARK}}
-
 ## Papers
 
 {{PAPERS}}
 
+{{BENCHMARK}}
+
 ## Reproduce
 
-Everything runs from frozen checkpoints, and no model is trained.
+The published values are in `data/`, with their sources. The commands below reproduce the supplementary checks from frozen checkpoints, and no model is trained.
 
 ```bash
 pip install -r requirements.txt && python -m spacy download en_core_web_sm
@@ -60,9 +58,9 @@ Finished feature files are skipped, so an interrupted run can be restarted with 
 | `prh_common/analyze.py` | The five analyses, including shuffled references that repeat the layer search |
 | `prh_common/data.py` | Loading the pairs and rewriting the captions |
 | `data/papers.tsv`, `data/meta.json` | The paper list behind this page |
-| `data/published_levels.csv`, `data/published_overlap_by_model.csv` | Values taken from published tables and figures, with their sources |
-| `results/*.csv` | Our scores, one row per pair of models, set, caption version, or pair of layers |
-| `scripts/make_figures.py` | The panels of Figures 2 to 5 |
+| `data/published_*.csv` | Values taken from published tables, text, and figures, with their sources |
+| `results/*.csv` | Scores of the supplementary checks, one row per pair of models, set, caption version, or pair of layers |
+| `scripts/make_figures.py` | The panels with published values and the panels of the supplementary checks |
 
 ## Contribute
 

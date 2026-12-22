@@ -1,0 +1,9 @@
+study,source,label,raw,calibrated,statistic
+Gröger et al. (2026),Table 2,Linear CKA,0.86,0.45,Pearson correlation with language performance rank
+Gröger et al. (2026),Table 2,RBF CKA,0.83,0.35,Pearson correlation with language performance rank
+Gröger et al. (2026),Table 2,10-NN,0.85,0.84,Pearson correlation with language performance rank
+Gröger et al. (2026),Table 2,CKNNA,0.87,0.87,Pearson correlation with language performance rank
+Shi et al. (2026),Table F.2,BLOOMZ,0.89,-0.02,mean Spearman correlation of linear CKA with model size
+Shi et al. (2026),Table F.2,LLaMA,0.68,-0.85,mean Spearman correlation of linear CKA with model size
+Shi et al. (2026),Table F.2,OpenLLaMA,0.88,0.18,mean Spearman correlation of linear CKA with model size
+Shi et al. (2026),Table F.2,Pythia,0.93,0.89,mean Spearman correlation of linear CKA with model size
