@@ -1,6 +1,6 @@
 section	key	summary	code	project
 The proposal and its critics	huh2024platonic	Proposes that stronger models converge toward a shared statistical model of reality, with evidence within vision and across vision and language.	https://github.com/minyoungg/platonic-rep	https://phillipi.github.io/prh/
-The proposal and its critics	wang2026debates	Revisits five debates that followed the hypothesis.		
+The proposal and its critics	wang2026debates	Revisits five debates that followed the hypothesis.		https://github.com/sophicle/prh-debates
 The proposal and its critics	groger2026revisitingplatonic	Calibrates similarity scores against shuffled pairings. Local neighborhoods keep their trend, while most of the global trend disappears.	https://github.com/mlbio-epfl/Aristotelian	https://brbiclab.epfl.ch/projects/aristotelian/
 The proposal and its critics	koepke2026backinto	Neighbor agreement weakens in larger candidate sets, and the size trend predicts newer language models poorly.	https://github.com/akoepke/cave_umwelten	https://akoepke.github.io/cave_umwelten
 The proposal and its critics	you2026convergesplatonic	Separates who is related from how far apart they are, and finds agreement in minimum spanning trees.	https://github.com/junwon0/what-converges-prh	
