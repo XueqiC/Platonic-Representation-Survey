@@ -15,15 +15,21 @@
 
 As models become more capable, do their representations converge toward a shared model of the world? This repository accompanies our survey of the **Platonic Representation Hypothesis**. It lists the papers in the order in which the survey discusses them, with links to their code, and it places their results on a shared benchmark side by side. It also holds the code for a few small checks that we added where the published results leave a gap.
 
+In this repository, the **structure** of a representation is how a model arranges its inputs: the features it encodes, the nearest neighbors of each input, and the distances between inputs. **Alignment** is the similarity between the structures of two models. The survey asks three questions:
+
+1. *Which parts of their structure (features, nearest neighbors, or distances) do independently trained models share, and do all models share them or only some pairs?*
+2. *Under which conditions does alignment increase as models become more capable, and how far does this trend depend on the measure and the models compared?*
+3. *What does the shared structure reflect: the external world, meaning that is independent of the observer, human language, or the goals and environment of the learner?*
+
 ## Contents
 
 | Section | Question | Papers |
 |:--|:--|--:|
 | [The proposal and its critics](#the-proposal-and-its-critics) | The hypothesis joins a direction of change to a candidate destination. These papers state it, test it, or replace it with a narrower claim. | 7 |
 | [Before the hypothesis](#before-the-hypothesis) | Similar regularities were documented in word embeddings, vision, and language before 2024. | 9 |
-| [Why representations might converge](#why-representations-might-converge) | Shared data, shared tasks, capacity, and training dynamics can each make models agree, under different assumptions. | 16 |
-| [What structure is shared](#what-structure-is-shared) | A shared neuron, a shared neighborhood, and a shared coordinate system are different kinds of agreement. | 13 |
-| [When agreement grows](#when-agreement-grows) | A trend depends on what is counted, which models are compared, and which items are chosen. | 4 |
+| [Why representations might converge](#why-representations-might-converge) | Shared data, shared tasks, capacity, and training dynamics can each lead to alignment, under different assumptions. | 16 |
+| [What structure models share](#what-structure-models-share) | Models can share features, nearest neighbors, or distances, and these are different kinds of alignment. | 13 |
+| [When alignment increases](#when-alignment-increases) | A trend depends on what is counted, which models are compared, and which inputs are chosen. | 4 |
 | [Evidence beyond captioned images](#evidence-beyond-captioned-images) | Life events, chess, brains, materials, medicine, and astronomy offer other ways to ask what a model has recovered. | 12 |
 | [What the shared structure represents](#what-the-shared-structure-represents) | The shared part may come from the world, from meaning, from language, or from the environment of the learner. | 7 |
 | [What shared structure can do](#what-shared-structure-can-do) | Applications test the hypothesis by asking what a second system can recover or change. | 19 |
@@ -41,8 +47,8 @@ The hypothesis joins a direction of change to a candidate destination. These pap
 | **[Position: The Platonic Representation Hypothesis](https://arxiv.org/abs/2405.07987)**<br><sub>Huh et al. · ICML 2024</sub> | Proposes that stronger models converge toward a shared statistical model of reality, with evidence within vision and across vision and language. | <a href="https://github.com/minyoungg/platonic-rep"><img alt="Code" src="https://img.shields.io/github/stars/minyoungg/platonic-rep?style=flat-square&logo=github&label=code&color=5B7FA3"></a> <a href="https://phillipi.github.io/prh/"><img alt="Page" src="https://img.shields.io/badge/page-link-5B7FA3?style=flat-square"></a> |
 | **[Debates of the Platonic Representation Hypothesis](https://sophielwang.com/prh-debates.pdf)**<br><sub>Wang et al. · Essay 2026</sub> | Revisits five debates that followed the hypothesis. | <a href="https://github.com/sophicle/prh-debates"><img alt="Page" src="https://img.shields.io/github/stars/sophicle/prh-debates?style=flat-square&logo=github&label=page&color=5B7FA3"></a> |
 | **[Revisiting the Platonic Representation Hypothesis: An Aristotelian View](https://arxiv.org/abs/2602.14486)**<br><sub>Gröger et al. · ICML 2026</sub> | Calibrates similarity scores against shuffled pairings. Local neighborhoods keep their trend, while most of the global trend disappears. | <a href="https://github.com/mlbio-epfl/Aristotelian"><img alt="Code" src="https://img.shields.io/github/stars/mlbio-epfl/Aristotelian?style=flat-square&logo=github&label=code&color=5B7FA3"></a> <a href="https://brbiclab.epfl.ch/projects/aristotelian/"><img alt="Page" src="https://img.shields.io/badge/page-link-5B7FA3?style=flat-square"></a> |
-| **[Back into Plato's Cave: Examining Cross-modal Representational Convergence at Scale](https://arxiv.org/abs/2604.18572)**<br><sub>Koepke et al. · arXiv 2026</sub> | Neighbor agreement weakens in larger candidate sets, and the size trend predicts newer language models poorly. | <a href="https://github.com/akoepke/cave_umwelten"><img alt="Code" src="https://img.shields.io/github/stars/akoepke/cave_umwelten?style=flat-square&logo=github&label=code&color=5B7FA3"></a> <a href="https://akoepke.github.io/cave_umwelten"><img alt="Page" src="https://img.shields.io/badge/page-link-5B7FA3?style=flat-square"></a> |
-| **[What Converges in the Platonic Representation Hypothesis? Structure over Geometry](https://arxiv.org/abs/2609.27252)**<br><sub>You et al. · arXiv 2026</sub> | Separates who is related from how far apart they are, and finds agreement in minimum spanning trees. | <a href="https://github.com/junwon0/what-converges-prh"><img alt="Code" src="https://img.shields.io/github/stars/junwon0/what-converges-prh?style=flat-square&logo=github&label=code&color=5B7FA3"></a> |
+| **[Back into Plato's Cave: Examining Cross-modal Representational Convergence at Scale](https://arxiv.org/abs/2604.18572)**<br><sub>Koepke et al. · arXiv 2026</sub> | Neighbor overlap weakens in larger candidate sets, and the size trend predicts newer language models poorly. | <a href="https://github.com/akoepke/cave_umwelten"><img alt="Code" src="https://img.shields.io/github/stars/akoepke/cave_umwelten?style=flat-square&logo=github&label=code&color=5B7FA3"></a> <a href="https://akoepke.github.io/cave_umwelten"><img alt="Page" src="https://img.shields.io/badge/page-link-5B7FA3?style=flat-square"></a> |
+| **[What Converges in the Platonic Representation Hypothesis? Structure over Geometry](https://arxiv.org/abs/2609.27252)**<br><sub>You et al. · arXiv 2026</sub> | Separates who is related from how far apart they are, and finds alignment in minimum spanning trees. | <a href="https://github.com/junwon0/what-converges-prh"><img alt="Code" src="https://img.shields.io/github/stars/junwon0/what-converges-prh?style=flat-square&logo=github&label=code&color=5B7FA3"></a> |
 | **[From Plato to Aristotle: Toward a General Theory of Representation Hypotheses](https://arxiv.org/abs/2610.20286)**<br><sub>Shi et al. · arXiv 2026</sub> | Orders the proposed hypotheses by which one implies another, in a lattice of criteria. | <a href="https://github.com/EEthanShi/LRH"><img alt="Code" src="https://img.shields.io/github/stars/EEthanShi/LRH?style=flat-square&logo=github&label=code&color=5B7FA3"></a> <a href="https://eethanshi.github.io/LRH"><img alt="Page" src="https://img.shields.io/badge/page-link-5B7FA3?style=flat-square"></a> |
 | **[Where Does Alignment Emerge and What Does It Mean? A Closer Look at the Platonic Representation Hypothesis](https://arxiv.org/abs/2611.12869)**<br><sub>Herbst et al. · arXiv 2026</sub> | Tests captions, layers, and benchmarks across 21 language models. Clean and informative captions give stronger trends. | <a href="https://github.com/ExplainableML/prh-closer-look"><img alt="Code" src="https://img.shields.io/github/stars/ExplainableML/prh-closer-look?style=flat-square&logo=github&label=code&color=5B7FA3"></a> |
 
@@ -68,7 +74,7 @@ Similar regularities were documented in word embeddings, vision, and language be
 
 ### Why representations might converge
 
-Shared data, shared tasks, capacity, and training dynamics can each make models agree, under different assumptions.
+Shared data, shared tasks, capacity, and training dynamics can each lead to alignment, under different assumptions.
 
 | Paper | In one sentence | Links |
 |:--|:--|:--|
@@ -82,7 +88,7 @@ Shared data, shared tasks, capacity, and training dynamics can each make models 
 | **[Symmetry in language statistics shapes the geometry of model representations](https://arxiv.org/abs/2602.15029)**<br><sub>Karkada et al. · arXiv 2026</sub> | Symmetries in co-occurrence statistics shape the geometry of learned representations. | <a href="https://github.com/dkarkada/symmetry-stats-repgeom"><img alt="Code" src="https://img.shields.io/github/stars/dkarkada/symmetry-stats-repgeom?style=flat-square&logo=github&label=code&color=5B7FA3"></a> |
 | **[Hierarchical Concept Geometry in Language Models Emerges from Word Co-occurrence](https://arxiv.org/abs/2605.23821)**<br><sub>Nava and Wyart · arXiv 2026</sub> | Hierarchical concept geometry can arise from word co-occurrence. |  |
 | **[A theory of platonic representations in language models](https://arxiv.org/abs/2610.07168)**<br><sub>Doshi et al. · arXiv 2026</sub> | Synthetic languages with a shared upper grammar predict similarity in intermediate layers. | <a href="https://github.com/d-doshi/platonic"><img alt="Code" src="https://img.shields.io/github/stars/d-doshi/platonic?style=flat-square&logo=github&label=code&color=5B7FA3"></a> |
-| **[Proof of a Perfect Platonic Representation Hypothesis](https://arxiv.org/abs/2507.01098)**<br><sub>Ziyin and Chuang · arXiv 2025</sub> | Minima favored by a model of stochastic gradient descent agree up to rotation and scale in deep linear networks. |  |
+| **[Proof of a Perfect Platonic Representation Hypothesis](https://arxiv.org/abs/2507.01098)**<br><sub>Ziyin and Chuang · arXiv 2025</sub> | Minima favored by a model of stochastic gradient descent are the same up to rotation and scale in deep linear networks. |  |
 | **[Neural Thermodynamics: Entropic Forces in Deep and Universal Representation Learning](https://arxiv.org/abs/2505.12387)**<br><sub>Ziyin et al. · arXiv 2025</sub> | Treats training dynamics as entropic forces that favor related solutions. |  |
 | **[Questioning Representational Optimism in Deep Learning: The Fractured Entangled Representation Hypothesis](https://arxiv.org/abs/2505.11581)**<br><sub>Kumar et al. · arXiv 2025</sub> | Networks with the same output can organize information very differently. | <a href="https://github.com/akarshkumar0101/fer"><img alt="Code" src="https://img.shields.io/github/stars/akarshkumar0101/fer?style=flat-square&logo=github&label=code&color=5B7FA3"></a> |
 | **[Proving and Improving the Platonic Representation Hypothesis with JEPAs](https://arxiv.org/abs/2610.39302)**<br><sub>Balestriero and LeCun · arXiv 2026</sub> | Links the choice of positive views in JEPAs to a common representation up to rotation. | <a href="https://github.com/galilai-group/prh-proof"><img alt="Code" src="https://img.shields.io/github/stars/galilai-group/prh-proof?style=flat-square&logo=github&label=code&color=5B7FA3"></a> <a href="https://huggingface.co/spaces/galilai-group/prh_demo"><img alt="Page" src="https://img.shields.io/badge/page-link-5B7FA3?style=flat-square"></a> |
@@ -91,9 +97,9 @@ Shared data, shared tasks, capacity, and training dynamics can each make models 
 
 <div align="right"><a href="#contents">Back to contents</a></div>
 
-### What structure is shared
+### What structure models share
 
-A shared neuron, a shared neighborhood, and a shared coordinate system are different kinds of agreement.
+Models can share features, nearest neighbors, or distances, and these are different kinds of alignment.
 
 | Paper | In one sentence | Links |
 |:--|:--|:--|
@@ -108,20 +114,20 @@ A shared neuron, a shared neighborhood, and a shared coordinate system are diffe
 | **[The indra representation hypothesis for multimodal alignment](https://arxiv.org/abs/2604.04496)**<br><sub>Lu et al. · NeurIPS 2025</sub> | Describes an example by its relations to other examples. | <a href="https://github.com/Jianglin954/Indra"><img alt="Code" src="https://img.shields.io/github/stars/Jianglin954/Indra?style=flat-square&logo=github&label=code&color=5B7FA3"></a> |
 | **[Global Divergence, Local Convergence: Representation Geometry in SSMs and Transformers](https://arxiv.org/abs/2609.08692)**<br><sub>Ben-Artzy and Schwartz · arXiv 2026</sub> | Transformers and state-space models share local neighborhoods while differing in global geometry. | <a href="https://github.com/schwartz-lab-NLP/ssm-vs-transformer-geometry"><img alt="Code" src="https://img.shields.io/github/stars/schwartz-lab-NLP/ssm-vs-transformer-geometry?style=flat-square&logo=github&label=code&color=5B7FA3"></a> |
 | **[Shared Global and Local Geometry of Language Model Embeddings](https://arxiv.org/abs/2503.21073)**<br><sub>Lee et al. · arXiv 2025</sub> | Finds shared global and local geometry in the embeddings of language models. |  |
-| **[Displacement Geometry Captures Platonic Shared Reality Across Models and Modalities](https://arxiv.org/abs/2609.24209)**<br><sub>Shang et al. · arXiv 2026</sub> | Differences between items can agree across modalities more strongly than the items themselves. | <a href="https://github.com/BreuerLabs/Platonic_Representation_Displacement"><img alt="Code" src="https://img.shields.io/github/stars/BreuerLabs/Platonic_Representation_Displacement?style=flat-square&logo=github&label=code&color=5B7FA3"></a> <a href="https://BreuerLabs.github.io/Platonic_Representation_Displacement"><img alt="Page" src="https://img.shields.io/badge/page-link-5B7FA3?style=flat-square"></a> |
+| **[Displacement Geometry Captures Platonic Shared Reality Across Models and Modalities](https://arxiv.org/abs/2609.24209)**<br><sub>Shang et al. · arXiv 2026</sub> | Differences between inputs can align across modalities more closely than the inputs themselves. | <a href="https://github.com/BreuerLabs/Platonic_Representation_Displacement"><img alt="Code" src="https://img.shields.io/github/stars/BreuerLabs/Platonic_Representation_Displacement?style=flat-square&logo=github&label=code&color=5B7FA3"></a> <a href="https://BreuerLabs.github.io/Platonic_Representation_Displacement"><img alt="Page" src="https://img.shields.io/badge/page-link-5B7FA3?style=flat-square"></a> |
 | **[Structural Learning and Integrative Decomposition of Multi-View Data](https://arxiv.org/abs/1707.06573)**<br><sub>Gaynanova and Li · Biometrics 2019</sub> | Separates structure shared by all views from structure shared by some of them. |  |
 
 <div align="right"><a href="#contents">Back to contents</a></div>
 
-### When agreement grows
+### When alignment increases
 
-A trend depends on what is counted, which models are compared, and which items are chosen.
+A trend depends on what is counted, which models are compared, and which inputs are chosen.
 
 | Paper | In one sentence | Links |
 |:--|:--|:--|
 | **[Neuron Populations Exhibit Divergent Selectivity with Scale](https://arxiv.org/abs/2606.03990)**<br><sub>Dravid et al. · arXiv 2026</sub> | Recurring neurons grow in number but shrink as a fraction of the network as models scale. | <a href="https://github.com/avdravid/rosetta-neuron-scaling"><img alt="Code" src="https://img.shields.io/github/stars/avdravid/rosetta-neuron-scaling?style=flat-square&logo=github&label=code&color=5B7FA3"></a> <a href="https://avdravid.github.io/rosetta-neuron-scaling"><img alt="Page" src="https://img.shields.io/badge/page-link-5B7FA3?style=flat-square"></a> |
-| **[Convergence Without Understanding: When Language Models Agree on Representations but Disagree on Reasoning](https://arxiv.org/abs/2605.23315)**<br><sub>Usama and Chang · arXiv 2026</sub> | Under CKA, randomly initialized language models can agree more than trained ones. | <a href="https://github.com/Usama1002/convergence-without-understanding"><img alt="Code" src="https://img.shields.io/github/stars/Usama1002/convergence-without-understanding?style=flat-square&logo=github&label=code&color=5B7FA3"></a> |
-| **[Modulating Cross-Modal Convergence with Single-Stimulus, Intra-Modal Dispersion](https://arxiv.org/abs/2604.21836)**<br><sub>Hosseini et al. · arXiv 2026</sub> | Choosing stimuli on which vision models agree changes cross-modal alignment. |  |
+| **[Convergence Without Understanding: When Language Models Agree on Representations but Disagree on Reasoning](https://arxiv.org/abs/2605.23315)**<br><sub>Usama and Chang · arXiv 2026</sub> | Under CKA, randomly initialized language models can be more aligned with each other than trained ones. | <a href="https://github.com/Usama1002/convergence-without-understanding"><img alt="Code" src="https://img.shields.io/github/stars/Usama1002/convergence-without-understanding?style=flat-square&logo=github&label=code&color=5B7FA3"></a> |
+| **[Modulating Cross-Modal Convergence with Single-Stimulus, Intra-Modal Dispersion](https://arxiv.org/abs/2604.21836)**<br><sub>Hosseini et al. · arXiv 2026</sub> | Choosing images that vision models represent similarly changes cross-modal alignment. |  |
 | **[Unimodal Augmentation-based SSL Objectives Induce Cross-Modal Alignment](https://arxiv.org/abs/2611.02917)**<br><sub>Mashiah et al. · arXiv 2026</sub> | Augmentation-based objectives within one modality promote alignment across modalities. | <a href="https://github.com/shaham-lab/Aug-SSL-Implicit-Alignment"><img alt="Code" src="https://img.shields.io/github/stars/shaham-lab/Aug-SSL-Implicit-Alignment?style=flat-square&logo=github&label=code&color=5B7FA3"></a> |
 
 <div align="right"><a href="#contents">Back to contents</a></div>
@@ -132,14 +138,14 @@ Life events, chess, brains, materials, medicine, and astronomy offer other ways 
 
 | Paper | In one sentence | Links |
 |:--|:--|:--|
-| **[Testing the Platonic Representation Hypothesis with Life-Event Models](https://arxiv.org/abs/2612.30490)**<br><sub>Boucherie and Lehmann · arXiv 2026</sub> | Compares life-event models with text. Local agreement grows with model size and global agreement levels off. |  |
-| **[All Strong Chess AIs Are Alike: Evidence for the Platonic Representation Hypothesis](https://arxiv.org/abs/2612.09309)**<br><sub>Litman and Sejnowski · arXiv 2026</sub> | Strong chess models agree and can be stitched together. | <a href="https://github.com/David-31415/Sejnowski_Litman"><img alt="Code" src="https://img.shields.io/github/stars/David-31415/Sejnowski_Litman?style=flat-square&logo=github&label=code&color=5B7FA3"></a> |
+| **[Testing the Platonic Representation Hypothesis with Life-Event Models](https://arxiv.org/abs/2612.30490)**<br><sub>Boucherie and Lehmann · arXiv 2026</sub> | Compares life-event models with text. Local alignment grows with model size and global alignment levels off. |  |
+| **[All Strong Chess AIs Are Alike: Evidence for the Platonic Representation Hypothesis](https://arxiv.org/abs/2612.09309)**<br><sub>Litman and Sejnowski · arXiv 2026</sub> | Strong chess models are aligned, and a linear map can connect their hidden states. | <a href="https://github.com/David-31415/Sejnowski_Litman"><img alt="Code" src="https://img.shields.io/github/stars/David-31415/Sejnowski_Litman?style=flat-square&logo=github&label=code&color=5B7FA3"></a> |
 | **[Platonic Representation Hypothesis on World Models](https://arxiv.org/abs/2608.23720)**<br><sub>Li et al. · arXiv 2026</sub> | Tests the hypothesis on world models that share a prediction objective. | <a href="https://sellerbubble.github.io/platonic-representation-hypothesis-on-world-models"><img alt="Page" src="https://img.shields.io/badge/page-link-5B7FA3?style=flat-square"></a> |
 | **[Time series, vision, and language: Exploring the limits of alignment in contrastive representation spaces](https://arxiv.org/abs/2602.19367)**<br><sub>Yashwante and Yu · ICML 2026</sub> | Images can link time series and text in contrastive spaces. |  |
 | **[Platonic Representations in the Human Brain: Unsupervised Recovery of Universal Geometry](https://arxiv.org/abs/2605.20496)**<br><sub>Marcos-Manchón et al. · arXiv 2026</sub> | Aligns learned fMRI embeddings across people without paired trials. |  |
 | **[The Platonic Brain: Representational Convergence in EEG Foundation Models](https://arxiv.org/abs/2611.05097)**<br><sub>Waehner et al. · arXiv 2026</sub> | Alignment of EEG models depends on the modality and on the criterion. |  |
 | **[Medical foundation models converge less under label supervision](https://arxiv.org/abs/2607.20274)**<br><sub>Arasteh et al. · arXiv 2026</sub> | Label supervision reduces the convergence of medical image models. | <a href="https://github.com/tayebiarasteh/convergence"><img alt="Code" src="https://img.shields.io/github/stars/tayebiarasteh/convergence?style=flat-square&logo=github&label=code&color=5B7FA3"></a> |
-| **[Universally Converging Representations of Matter Across Scientific Foundation Models](https://arxiv.org/abs/2512.03750)**<br><sub>Edamadaka et al. · arXiv 2025</sub> | Scientific foundation models agree on aspects of molecular structure. |  |
+| **[Universally Converging Representations of Matter Across Scientific Foundation Models](https://arxiv.org/abs/2512.03750)**<br><sub>Edamadaka et al. · arXiv 2025</sub> | Scientific foundation models are aligned on aspects of molecular structure. |  |
 | **[Platonic representation of foundation machine learning interatomic potentials](https://arxiv.org/abs/2512.05349)**<br><sub>Li and Walsh · arXiv 2025</sub> | A shared chemical geometry for interatomic potentials helps diagnose broken symmetry. | <a href="https://github.com/WMD-group/PlatonicRep"><img alt="Code" src="https://img.shields.io/github/stars/WMD-group/PlatonicRep?style=flat-square&logo=github&label=code&color=5B7FA3"></a> |
 | **[The Platonic Universe: Do Foundation Models See the Same Sky?](https://arxiv.org/abs/2509.19453)**<br><sub>UniverseTBD et al. · arXiv 2025</sub> | In astronomy, models with stronger local alignment can also predict physical properties better. | <a href="https://github.com/UniverseTBD/platonic-universe"><img alt="Code" src="https://img.shields.io/github/stars/UniverseTBD/platonic-universe?style=flat-square&logo=github&label=code&color=5B7FA3"></a> |
 | **[Shared Geometry Is Not Shared Physics: A Layerwise Test of the Platonic Representation Hypothesis in Astronomy](https://arxiv.org/abs/2610.04130)**<br><sub>Duraphe et al. · arXiv 2026</sub> | A redshift readout fitted on one survey fails on another despite shared geometry. | <a href="https://anonymous.4open.science/r/hidden-topology-3DC3/"><img alt="Code" src="https://img.shields.io/badge/code-link-5B7FA3?style=flat-square"></a> |
@@ -217,7 +223,7 @@ Image and caption sources for the shared benchmark.
 
 ## What the studies report on a shared benchmark
 
-Many papers on the hypothesis measure agreement in the same way, so their numbers can be placed side by side. The shared setting uses the 1,024 image and caption pairs released by Huh et al. (WIT-1024), frozen models, the class token for vision, the mean token state for language, and the overlap between the ten nearest neighbors in the two spaces (mutual 10-NN) at the best pair of layers.
+Many papers on the hypothesis measure alignment in the same way, so their numbers can be placed side by side. The shared setting uses the 1,024 image and caption pairs released by Huh et al. (WIT-1024), frozen models, the class token for vision, the mean token state for language, and the overlap between the ten nearest neighbors in the two spaces (mutual 10-NN) at the best pair of layers.
 
 <details>
 <summary><b>Nine studies that report results in this setting</b></summary>
@@ -231,7 +237,7 @@ Many papers on the hypothesis measure agreement in the same way, so their number
 | [You et al. (2026)](https://arxiv.org/abs/2609.27252), Fig. 2 | Neighbors or spanning trees | The two calibrated scores have a rank correlation of 0.97 |
 | [Shi et al. (2026)](https://arxiv.org/abs/2610.20286), Table F.2 | Choice of layers within a family | After calibration, the size trend of CKA falls from 0.89 to −0.02 for BLOOMZ |
 | [Balestriero and LeCun (2026b)](https://arxiv.org/abs/2610.39302), Table 16 | Objective of the language encoder | A 109M text encoder reaches 0.184 with DINOv2-B and 0.197 with DINOv2-g |
-| [Mashiah et al. (2026)](https://arxiv.org/abs/2611.02917), Fig. 26 | Objective of the language model | Encoders trained with augmentations agree more with vision at smaller sizes |
+| [Mashiah et al. (2026)](https://arxiv.org/abs/2611.02917), Fig. 26 | Objective of the language model | Encoders trained with augmentations align more with vision at smaller sizes |
 | [Herbst et al. (2026)](https://arxiv.org/abs/2611.12869), Figs. 1 and 3 | Captions, layers, benchmarks | The best layers reach 0.143 across modalities and 0.538 between two vision models |
 | [Balestriero and LeCun (2026a)](https://arxiv.org/abs/2611.41696), Table 16 | 22 language models | Overlap ranges from 0.074 to 0.169 |
 

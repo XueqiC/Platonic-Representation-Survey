@@ -1,9 +1,9 @@
 """All comparisons on the shared setting. Each command reads cached features and writes one CSV.
 
 scores      best layer pair for every language-vision pair, raw and against shuffled pairings, trained and untrained
-core        how much of the pairwise agreement is the same content for every model in a larger set
-gallery     agreement as the candidate set grows, with k fixed or growing with it
-rewrites    agreement after words are shuffled or removed from the captions
+core        how much of the pairwise alignment is the same content for every model in a larger set
+gallery     alignment as the candidate set grows, with k fixed or growing with it
+rewrites    alignment after words are shuffled or removed from the captions
 mapping     whether the best-aligned layers also give the best linear map
 """
 import argparse, itertools, random
@@ -92,7 +92,7 @@ def scores(a):
 
 
 def core(a):
-    """Layers are chosen on items outside the evaluated 1,024, so the choice cannot favor agreement on them."""
+    """Layers are chosen on items outside the evaluated 1,024, so the choice cannot favor alignment on them."""
     known = set(captions("wit_1024"))
     held = np.flatnonzero([t not in known for t in captions("wit_4096")])[:2048]
     lang, vis = available(a.features, LM, "wit_4096.full.safetensors"), available(a.features, VM, "wit_4096.image.safetensors")

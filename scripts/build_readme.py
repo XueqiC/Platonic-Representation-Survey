@@ -9,9 +9,9 @@ meta = json.load(open(R / "data/meta.json", encoding="utf-8"))
 INTRO = {
     "The proposal and its critics": "The hypothesis joins a direction of change to a candidate destination. These papers state it, test it, or replace it with a narrower claim.",
     "Before the hypothesis": "Similar regularities were documented in word embeddings, vision, and language before 2024.",
-    "Why representations might converge": "Shared data, shared tasks, capacity, and training dynamics can each make models agree, under different assumptions.",
-    "What structure is shared": "A shared neuron, a shared neighborhood, and a shared coordinate system are different kinds of agreement.",
-    "When agreement grows": "A trend depends on what is counted, which models are compared, and which items are chosen.",
+    "Why representations might converge": "Shared data, shared tasks, capacity, and training dynamics can each lead to alignment, under different assumptions.",
+    "What structure models share": "Models can share features, nearest neighbors, or distances, and these are different kinds of alignment.",
+    "When alignment increases": "A trend depends on what is counted, which models are compared, and which inputs are chosen.",
     "Evidence beyond captioned images": "Life events, chess, brains, materials, medicine, and astronomy offer other ways to ask what a model has recovered.",
     "What the shared structure represents": "The shared part may come from the world, from meaning, from language, or from the environment of the learner.",
     "What shared structure can do": "Applications test the hypothesis by asking what a second system can recover or change.",

@@ -15,6 +15,12 @@
 
 As models become more capable, do their representations converge toward a shared model of the world? This repository accompanies our survey of the **Platonic Representation Hypothesis**. It lists the papers in the order in which the survey discusses them, with links to their code, and it places their results on a shared benchmark side by side. It also holds the code for a few small checks that we added where the published results leave a gap.
 
+In this repository, the **structure** of a representation is how a model arranges its inputs: the features it encodes, the nearest neighbors of each input, and the distances between inputs. **Alignment** is the similarity between the structures of two models. The survey asks three questions:
+
+1. *Which parts of their structure (features, nearest neighbors, or distances) do independently trained models share, and do all models share them or only some pairs?*
+2. *Under which conditions does alignment increase as models become more capable, and how far does this trend depend on the measure and the models compared?*
+3. *What does the shared structure reflect: the external world, meaning that is independent of the observer, human language, or the goals and environment of the learner?*
+
 ## Contents
 
 | Section | Question | Papers |

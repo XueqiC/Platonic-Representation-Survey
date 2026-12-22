@@ -1,6 +1,6 @@
 ## What the studies report on a shared benchmark
 
-Many papers on the hypothesis measure agreement in the same way, so their numbers can be placed side by side. The shared setting uses the 1,024 image and caption pairs released by Huh et al. (WIT-1024), frozen models, the class token for vision, the mean token state for language, and the overlap between the ten nearest neighbors in the two spaces (mutual 10-NN) at the best pair of layers.
+Many papers on the hypothesis measure alignment in the same way, so their numbers can be placed side by side. The shared setting uses the 1,024 image and caption pairs released by Huh et al. (WIT-1024), frozen models, the class token for vision, the mean token state for language, and the overlap between the ten nearest neighbors in the two spaces (mutual 10-NN) at the best pair of layers.
 
 <details>
 <summary><b>Nine studies that report results in this setting</b></summary>
@@ -14,7 +14,7 @@ Many papers on the hypothesis measure agreement in the same way, so their number
 | [You et al. (2026)]({you2026convergesplatonic}), Fig. 2 | Neighbors or spanning trees | The two calibrated scores have a rank correlation of 0.97 |
 | [Shi et al. (2026)]({shi2026platoaristotle}), Table F.2 | Choice of layers within a family | After calibration, the size trend of CKA falls from 0.89 to −0.02 for BLOOMZ |
 | [Balestriero and LeCun (2026b)]({balestriero2026provingimproving}), Table 16 | Objective of the language encoder | A 109M text encoder reaches 0.184 with DINOv2-B and 0.197 with DINOv2-g |
-| [Mashiah et al. (2026)]({mashiah2026unimodalaugmentation}), Fig. 26 | Objective of the language model | Encoders trained with augmentations agree more with vision at smaller sizes |
+| [Mashiah et al. (2026)]({mashiah2026unimodalaugmentation}), Fig. 26 | Objective of the language model | Encoders trained with augmentations align more with vision at smaller sizes |
 | [Herbst et al. (2026)]({herbst2026wheredoes}), Figs. 1 and 3 | Captions, layers, benchmarks | The best layers reach 0.143 across modalities and 0.538 between two vision models |
 | [Balestriero and LeCun (2026a)]({balestriero2026platonicreasoning}), Table 16 | 22 language models | Overlap ranges from 0.074 to 0.169 |
 

@@ -2,8 +2,8 @@ section	key	summary	code	project
 The proposal and its critics	huh2024platonic	Proposes that stronger models converge toward a shared statistical model of reality, with evidence within vision and across vision and language.	https://github.com/minyoungg/platonic-rep	https://phillipi.github.io/prh/
 The proposal and its critics	wang2026debates	Revisits five debates that followed the hypothesis.		https://github.com/sophicle/prh-debates
 The proposal and its critics	groger2026revisitingplatonic	Calibrates similarity scores against shuffled pairings. Local neighborhoods keep their trend, while most of the global trend disappears.	https://github.com/mlbio-epfl/Aristotelian	https://brbiclab.epfl.ch/projects/aristotelian/
-The proposal and its critics	koepke2026backinto	Neighbor agreement weakens in larger candidate sets, and the size trend predicts newer language models poorly.	https://github.com/akoepke/cave_umwelten	https://akoepke.github.io/cave_umwelten
-The proposal and its critics	you2026convergesplatonic	Separates who is related from how far apart they are, and finds agreement in minimum spanning trees.	https://github.com/junwon0/what-converges-prh	
+The proposal and its critics	koepke2026backinto	Neighbor overlap weakens in larger candidate sets, and the size trend predicts newer language models poorly.	https://github.com/akoepke/cave_umwelten	https://akoepke.github.io/cave_umwelten
+The proposal and its critics	you2026convergesplatonic	Separates who is related from how far apart they are, and finds alignment in minimum spanning trees.	https://github.com/junwon0/what-converges-prh	
 The proposal and its critics	shi2026platoaristotle	Orders the proposed hypotheses by which one implies another, in a lattice of criteria.	https://github.com/EEthanShi/LRH	https://eethanshi.github.io/LRH
 The proposal and its critics	herbst2026wheredoes	Tests captions, layers, and benchmarks across 21 language models. Clean and informative captions give stronger trends.	https://github.com/ExplainableML/prh-closer-look	
 Before the hypothesis	mikolov2013exploitingsimilarities	A linear map between word-embedding spaces extends a small bilingual dictionary.		
@@ -25,37 +25,37 @@ Why representations might converge	marconato2025allor	Asks which linear properti
 Why representations might converge	karkada2026symmetrylanguage	Symmetries in co-occurrence statistics shape the geometry of learned representations.	https://github.com/dkarkada/symmetry-stats-repgeom	
 Why representations might converge	nava2026hierarchicalconcept	Hierarchical concept geometry can arise from word co-occurrence.		
 Why representations might converge	doshi2026theoryplatonic	Synthetic languages with a shared upper grammar predict similarity in intermediate layers.	https://github.com/d-doshi/platonic	
-Why representations might converge	ziyin2025perfect	Minima favored by a model of stochastic gradient descent agree up to rotation and scale in deep linear networks.		
+Why representations might converge	ziyin2025perfect	Minima favored by a model of stochastic gradient descent are the same up to rotation and scale in deep linear networks.		
 Why representations might converge	ziyin2025neuralthermodynamics	Treats training dynamics as entropic forces that favor related solutions.		
 Why representations might converge	kumar2025questioningrepresentational	Networks with the same output can organize information very differently.	https://github.com/akarshkumar0101/fer	
 Why representations might converge	balestriero2026provingimproving	Links the choice of positive views in JEPAs to a common representation up to rotation.	https://github.com/galilai-group/prh-proof	https://huggingface.co/spaces/galilai-group/prh_demo
 Why representations might converge	xu2026goodviews	Constructs global optima of Gaussian-regularized JEPAs that keep private variation.		
 Why representations might converge	li2026samestate	Shows a case in which same-state pairs cannot select a unique subspace.		
-What structure is shared	kornblith2019similarityneural	Introduces centered kernel alignment (CKA) for comparing networks.	https://github.com/google-research/google-research/tree/master/representation_similarity	
-What structure is shared	williams2021generalizedshape	Defines shape metrics with explicit invariances for comparing representations.	https://github.com/ahwillia/netrep	
-What structure is shared	murphy2024correcting	Shows that biased CKA is inflated when features outnumber examples.	https://github.com/Alxmrphi/correcting_CKA_alignment	
-What structure is shared	gurnee2024universalneurons	A small minority of neurons recur across GPT-2 models trained from different seeds.	https://github.com/wesg52/universal-neurons	
-What structure is shared	lan2024quantifyingfeature	Sparse autoencoder features show similar spatial relations across language models.	https://github.com/wlg1/univ_feat_geom	
-What structure is shared	bangachev2026representationalignment	Sparse object and attribute representations often align better across modalities than dense ones.	https://github.com/BangachevKiril/L2PRH	
-What structure is shared	chen2024universaldimensions	Many vision models share a small set of latent dimensions, which are also the most brain-aligned.	https://github.com/zche377/universal_dimensions	
-What structure is shared	mahner2026characterizinguniversal	Compares decomposed object dimensions across trained and untrained vision models.	https://github.com/florianmahner/universal-representations	
-What structure is shared	lu2025indrarepresentation	Describes an example by its relations to other examples.	https://github.com/Jianglin954/Indra	
-What structure is shared	benartzy2026globaldivergence	Transformers and state-space models share local neighborhoods while differing in global geometry.	https://github.com/schwartz-lab-NLP/ssm-vs-transformer-geometry	
-What structure is shared	lee2025sharedglobal	Finds shared global and local geometry in the embeddings of language models.		
-What structure is shared	shang2026displacementgeometry	Differences between items can agree across modalities more strongly than the items themselves.	https://github.com/BreuerLabs/Platonic_Representation_Displacement	https://BreuerLabs.github.io/Platonic_Representation_Displacement
-What structure is shared	gaynanova2019slide	Separates structure shared by all views from structure shared by some of them.		
-When agreement grows	dravid2026neuronpopulations	Recurring neurons grow in number but shrink as a fraction of the network as models scale.	https://github.com/avdravid/rosetta-neuron-scaling	https://avdravid.github.io/rosetta-neuron-scaling
-When agreement grows	usama2026convergencewithout	Under CKA, randomly initialized language models can agree more than trained ones.	https://github.com/Usama1002/convergence-without-understanding	
-When agreement grows	hosseini2026modulatingcross	Choosing stimuli on which vision models agree changes cross-modal alignment.		
-When agreement grows	mashiah2026unimodalaugmentation	Augmentation-based objectives within one modality promote alignment across modalities.	https://github.com/shaham-lab/Aug-SSL-Implicit-Alignment	
-Evidence beyond captioned images	boucherie2026life	Compares life-event models with text. Local agreement grows with model size and global agreement levels off.		
-Evidence beyond captioned images	litman2026chess	Strong chess models agree and can be stitched together.	https://github.com/David-31415/Sejnowski_Litman	
+What structure models share	kornblith2019similarityneural	Introduces centered kernel alignment (CKA) for comparing networks.	https://github.com/google-research/google-research/tree/master/representation_similarity	
+What structure models share	williams2021generalizedshape	Defines shape metrics with explicit invariances for comparing representations.	https://github.com/ahwillia/netrep	
+What structure models share	murphy2024correcting	Shows that biased CKA is inflated when features outnumber examples.	https://github.com/Alxmrphi/correcting_CKA_alignment	
+What structure models share	gurnee2024universalneurons	A small minority of neurons recur across GPT-2 models trained from different seeds.	https://github.com/wesg52/universal-neurons	
+What structure models share	lan2024quantifyingfeature	Sparse autoencoder features show similar spatial relations across language models.	https://github.com/wlg1/univ_feat_geom	
+What structure models share	bangachev2026representationalignment	Sparse object and attribute representations often align better across modalities than dense ones.	https://github.com/BangachevKiril/L2PRH	
+What structure models share	chen2024universaldimensions	Many vision models share a small set of latent dimensions, which are also the most brain-aligned.	https://github.com/zche377/universal_dimensions	
+What structure models share	mahner2026characterizinguniversal	Compares decomposed object dimensions across trained and untrained vision models.	https://github.com/florianmahner/universal-representations	
+What structure models share	lu2025indrarepresentation	Describes an example by its relations to other examples.	https://github.com/Jianglin954/Indra	
+What structure models share	benartzy2026globaldivergence	Transformers and state-space models share local neighborhoods while differing in global geometry.	https://github.com/schwartz-lab-NLP/ssm-vs-transformer-geometry	
+What structure models share	lee2025sharedglobal	Finds shared global and local geometry in the embeddings of language models.		
+What structure models share	shang2026displacementgeometry	Differences between inputs can align across modalities more closely than the inputs themselves.	https://github.com/BreuerLabs/Platonic_Representation_Displacement	https://BreuerLabs.github.io/Platonic_Representation_Displacement
+What structure models share	gaynanova2019slide	Separates structure shared by all views from structure shared by some of them.		
+When alignment increases	dravid2026neuronpopulations	Recurring neurons grow in number but shrink as a fraction of the network as models scale.	https://github.com/avdravid/rosetta-neuron-scaling	https://avdravid.github.io/rosetta-neuron-scaling
+When alignment increases	usama2026convergencewithout	Under CKA, randomly initialized language models can be more aligned with each other than trained ones.	https://github.com/Usama1002/convergence-without-understanding	
+When alignment increases	hosseini2026modulatingcross	Choosing images that vision models represent similarly changes cross-modal alignment.		
+When alignment increases	mashiah2026unimodalaugmentation	Augmentation-based objectives within one modality promote alignment across modalities.	https://github.com/shaham-lab/Aug-SSL-Implicit-Alignment	
+Evidence beyond captioned images	boucherie2026life	Compares life-event models with text. Local alignment grows with model size and global alignment levels off.		
+Evidence beyond captioned images	litman2026chess	Strong chess models are aligned, and a linear map can connect their hidden states.	https://github.com/David-31415/Sejnowski_Litman	
 Evidence beyond captioned images	li2026platonicrepresentation	Tests the hypothesis on world models that share a prediction objective.		https://sellerbubble.github.io/platonic-representation-hypothesis-on-world-models
 Evidence beyond captioned images	yashwante2026timeseries	Images can link time series and text in contrastive spaces.		
 Evidence beyond captioned images	marcosmanchon2026platonicrepresentations	Aligns learned fMRI embeddings across people without paired trials.		
 Evidence beyond captioned images	waehner2026platonicbrain	Alignment of EEG models depends on the modality and on the criterion.		
 Evidence beyond captioned images	arasteh2026medicalfoundation	Label supervision reduces the convergence of medical image models.	https://github.com/tayebiarasteh/convergence	
-Evidence beyond captioned images	edamadaka2025universallyconverging	Scientific foundation models agree on aspects of molecular structure.		
+Evidence beyond captioned images	edamadaka2025universallyconverging	Scientific foundation models are aligned on aspects of molecular structure.		
 Evidence beyond captioned images	li2025platonicrepresentation	A shared chemical geometry for interatomic potentials helps diagnose broken symmetry.	https://github.com/WMD-group/PlatonicRep	
 Evidence beyond captioned images	universetbd2025platonicuniverse	In astronomy, models with stronger local alignment can also predict physical properties better.	https://github.com/UniverseTBD/platonic-universe	
 Evidence beyond captioned images	duraphe2026sharedgeometry	A redshift readout fitted on one survey fails on another despite shared geometry.	https://anonymous.4open.science/r/hidden-topology-3DC3/	
