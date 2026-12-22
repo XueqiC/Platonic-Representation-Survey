@@ -17,9 +17,9 @@ As models become more capable, do their representations converge toward a shared
 
 In this repository, the **structure** of a representation is how a model arranges its inputs: the features it encodes, the nearest neighbors of each input, and the distances between inputs. **Alignment** is the similarity between the structures of two models. The survey asks three questions:
 
-1. *Which parts of their structure (features, nearest neighbors, or distances) do independently trained models share, and do all models share them or only some pairs?*
-2. *Under which conditions does alignment increase as models become more capable, and how far does this trend depend on the measure and the models compared?*
-3. *What does the shared structure reflect: the external world, meaning that is independent of the observer, human language, or the goals and environment of the learner?*
+1. *What structure is universal across independently trained models?*
+2. *When and why do representations converge as models become more capable?*
+3. *What does this structure reveal about the world beyond the data?*
 
 ## Contents
 
