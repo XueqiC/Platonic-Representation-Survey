@@ -1,0 +1,554 @@
+{
+ "abdou2021color": {
+  "title": "Can Language Models Encode Perceptual Structure Without Grounding? A Case Study in Color",
+  "authors": "Abdou et al.",
+  "venue": "CoNLL 2021",
+  "url": "https://arxiv.org/abs/2109.06129"
+ },
+ "arasteh2026medicalfoundation": {
+  "title": "Medical foundation models converge less under label supervision",
+  "authors": "Arasteh et al.",
+  "venue": "arXiv 2026",
+  "url": "https://arxiv.org/abs/2607.20274"
+ },
+ "armstrong2026notmodelspecific": {
+  "title": "Interpretability Is Not Model-Specific",
+  "authors": "Armstrong et al.",
+  "venue": "arXiv 2026",
+  "url": "https://arxiv.org/abs/2611.12675"
+ },
+ "armstrong2026thinking": {
+  "title": "Thinking in Different Spaces: Domain-Specific Latent Geometry Survives Cross-Architecture Translation",
+  "authors": "Armstrong et al.",
+  "venue": "EMNLP 2026",
+  "url": "https://arxiv.org/abs/2603.20406"
+ },
+ "balestriero2026platonicreasoning": {
+  "title": "Platonic Reasoning: Open-World Multimodal Reasoning Without Training on Paired Data",
+  "authors": "Balestriero and LeCun",
+  "venue": "arXiv 2026",
+  "url": "https://arxiv.org/abs/2611.41696"
+ },
+ "balestriero2026provingimproving": {
+  "title": "Proving and Improving the Platonic Representation Hypothesis with JEPAs",
+  "authors": "Balestriero and LeCun",
+  "venue": "arXiv 2026",
+  "url": "https://arxiv.org/abs/2610.39302"
+ },
+ "bangachev2026representationalignment": {
+  "title": "Representation Alignment Rests on Linear Structure",
+  "authors": "Bangachev et al.",
+  "venue": "arXiv 2026",
+  "url": "https://arxiv.org/abs/2605.28870"
+ },
+ "benartzy2026globaldivergence": {
+  "title": "Global Divergence, Local Convergence: Representation Geometry in SSMs and Transformers",
+  "authors": "Ben-Artzy and Schwartz",
+  "venue": "arXiv 2026",
+  "url": "https://arxiv.org/abs/2609.08692"
+ },
+ "bender2020climbing": {
+  "title": "Climbing towards NLU: On Meaning, Form, and Understanding in the Age of Data",
+  "authors": "Bender and Koller",
+  "venue": "ACL 2020",
+  "url": "https://aclanthology.org/2020.acl-main.463/"
+ },
+ "bosch2026umweltrepresentation": {
+  "title": "The Umwelt Representation Hypothesis: Rethinking Universality",
+  "authors": "Bosch et al.",
+  "venue": "arXiv 2026",
+  "url": "https://arxiv.org/abs/2604.17960"
+ },
+ "boucherie2026life": {
+  "title": "Testing the Platonic Representation Hypothesis with Life-Event Models",
+  "authors": "Boucherie and Lehmann",
+  "venue": "arXiv 2026",
+  "url": "https://arxiv.org/abs/2612.30490"
+ },
+ "chen2024universaldimensions": {
+  "title": "Universal dimensions of visual representation",
+  "authors": "Chen and Bonner",
+  "venue": "arXiv 2024",
+  "url": "https://arxiv.org/abs/2408.12804"
+ },
+ "cheng2026latentaudit": {
+  "title": "When Does Latent Communication Pay? A Causal Audit of Relayed KV Caches in Multi-Agent LLMs",
+  "authors": "Cheng et al.",
+  "venue": "arXiv 2026",
+  "url": "https://arxiv.org/abs/2608.04893"
+ },
+ "cheng2026platoskey": {
+  "title": "Plato's Key",
+  "authors": "Cheng et al.",
+  "venue": "Research blog 2026",
+  "url": "https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key"
+ },
+ "ciernik2025objectivedrives": {
+  "title": "Objective drives the consistency of representational similarity across datasets",
+  "authors": "Ciernik et al.",
+  "venue": "ICML 2025",
+  "url": "https://arxiv.org/abs/2411.05561"
+ },
+ "conneau2017wordtranslation": {
+  "title": "Word Translation Without Parallel Data",
+  "authors": "Conneau et al.",
+  "venue": "arXiv 2017",
+  "url": "https://arxiv.org/abs/1710.04087"
+ },
+ "daunhawer2023identifiabilityresults": {
+  "title": "Identifiability Results for Multimodal Contrastive Learning",
+  "authors": "Daunhawer et al.",
+  "venue": "arXiv 2023",
+  "url": "https://arxiv.org/abs/2303.09166"
+ },
+ "doshi2026theoryplatonic": {
+  "title": "A theory of platonic representations in language models",
+  "authors": "Doshi et al.",
+  "venue": "arXiv 2026",
+  "url": "https://arxiv.org/abs/2610.07168"
+ },
+ "dravid2023rosettaneurons": {
+  "title": "Rosetta Neurons: Mining the Common Units in a Model Zoo",
+  "authors": "Dravid et al.",
+  "venue": "arXiv 2023",
+  "url": "https://arxiv.org/abs/2306.09346"
+ },
+ "dravid2026neuronpopulations": {
+  "title": "Neuron Populations Exhibit Divergent Selectivity with Scale",
+  "authors": "Dravid et al.",
+  "venue": "arXiv 2026",
+  "url": "https://arxiv.org/abs/2606.03990"
+ },
+ "duraphe2026sharedgeometry": {
+  "title": "Shared Geometry Is Not Shared Physics: A Layerwise Test of the Platonic Representation Hypothesis in Astronomy",
+  "authors": "Duraphe et al.",
+  "venue": "arXiv 2026",
+  "url": "https://arxiv.org/abs/2610.04130"
+ },
+ "edamadaka2025universallyconverging": {
+  "title": "Universally Converging Representations of Matter Across Scientific Foundation Models",
+  "authors": "Edamadaka et al.",
+  "venue": "arXiv 2025",
+  "url": "https://arxiv.org/abs/2512.03750"
+ },
+ "fung2026stress": {
+  "title": "Stress-Testing Plato's Key Across Training Corpora",
+  "authors": "Fung and Omidvar",
+  "venue": "arXiv 2026",
+  "url": "https://arxiv.org/abs/2612.12233"
+ },
+ "gaynanova2019slide": {
+  "title": "Structural Learning and Integrative Decomposition of Multi-View Data",
+  "authors": "Gaynanova and Li",
+  "venue": "Biometrics 2019",
+  "url": "https://arxiv.org/abs/1707.06573"
+ },
+ "groger2026revisitingplatonic": {
+  "title": "Revisiting the Platonic Representation Hypothesis: An Aristotelian View",
+  "authors": "Gröger et al.",
+  "venue": "ICML 2026",
+  "url": "https://arxiv.org/abs/2602.14486"
+ },
+ "gurnee2024universalneurons": {
+  "title": "Universal Neurons in GPT2 Language Models",
+  "authors": "Gurnee et al.",
+  "venue": "arXiv 2024",
+  "url": "https://arxiv.org/abs/2401.12181"
+ },
+ "herbst2026wheredoes": {
+  "title": "Where Does Alignment Emerge and What Does It Mean? A Closer Look at the Platonic Representation Hypothesis",
+  "authors": "Herbst et al.",
+  "venue": "arXiv 2026",
+  "url": "https://arxiv.org/abs/2611.12869"
+ },
+ "hosseini2026modulatingcross": {
+  "title": "Modulating Cross-Modal Convergence with Single-Stimulus, Intra-Modal Dispersion",
+  "authors": "Hosseini et al.",
+  "venue": "arXiv 2026",
+  "url": "https://arxiv.org/abs/2604.21836"
+ },
+ "huang2025crossmodel": {
+  "title": "Cross-model transferability among large language models on the platonic representations of concepts",
+  "authors": "Huang et al.",
+  "venue": "ACL 2025",
+  "url": "https://arxiv.org/abs/2501.02009"
+ },
+ "huh2024platonic": {
+  "title": "Position: The Platonic Representation Hypothesis",
+  "authors": "Huh et al.",
+  "venue": "ICML 2024",
+  "url": "https://arxiv.org/abs/2405.07987"
+ },
+ "jha2025harnessinguniversal": {
+  "title": "Harnessing the universal geometry of embeddings",
+  "authors": "Jha et al.",
+  "venue": "NeurIPS 2025",
+  "url": "https://arxiv.org/abs/2505.12540"
+ },
+ "karkada2026symmetrylanguage": {
+  "title": "Symmetry in language statistics shapes the geometry of model representations",
+  "authors": "Karkada et al.",
+  "venue": "arXiv 2026",
+  "url": "https://arxiv.org/abs/2602.15029"
+ },
+ "klabunde2025similarity": {
+  "title": "Similarity of Neural Network Models: A Survey of Functional and Representational Measures",
+  "authors": "Klabunde et al.",
+  "venue": "ACM Computing Surveys 2025",
+  "url": "https://arxiv.org/abs/2305.06329"
+ },
+ "koepke2026backinto": {
+  "title": "Back into Plato's Cave: Examining Cross-modal Representational Convergence at Scale",
+  "authors": "Koepke et al.",
+  "venue": "arXiv 2026",
+  "url": "https://arxiv.org/abs/2604.18572"
+ },
+ "kornblith2019similarityneural": {
+  "title": "Similarity of neural network representations revisited",
+  "authors": "Kornblith et al.",
+  "venue": "ICML 2019",
+  "url": "https://arxiv.org/abs/1905.00414"
+ },
+ "kumar2025questioningrepresentational": {
+  "title": "Questioning Representational Optimism in Deep Learning: The Fractured Entangled Representation Hypothesis",
+  "authors": "Kumar et al.",
+  "venue": "arXiv 2025",
+  "url": "https://arxiv.org/abs/2505.11581"
+ },
+ "kutlu2026convergingrepresentations": {
+  "title": "What Do Converging Representations Share? A Channel-Theoretic Content Decomposition of Cross-Modal Alignment",
+  "authors": "Kutlu",
+  "venue": "arXiv 2026",
+  "url": "https://arxiv.org/abs/2612.08354"
+ },
+ "kutlu2026platonicrepresentations": {
+  "title": "Platonic Representations under Lossy Observations: Reliability-Corrected Estimation of Cross-Modal Alignment",
+  "authors": "Kutlu",
+  "venue": "arXiv 2026",
+  "url": "https://arxiv.org/abs/2611.37526"
+ },
+ "lan2024quantifyingfeature": {
+  "title": "Quantifying Feature Space Universality Across Large Language Models via Sparse Autoencoders",
+  "authors": "Lan et al.",
+  "venue": "arXiv 2024",
+  "url": "https://arxiv.org/abs/2410.06981"
+ },
+ "lee2025sharedglobal": {
+  "title": "Shared Global and Local Geometry of Language Model Embeddings",
+  "authors": "Lee et al.",
+  "venue": "arXiv 2025",
+  "url": "https://arxiv.org/abs/2503.21073"
+ },
+ "levine2025cave": {
+  "title": "Language Models in Plato’s Cave",
+  "authors": "Levine",
+  "venue": "Essay 2025",
+  "url": "https://sergeylevine.substack.com/p/language-models-in-platos-cave"
+ },
+ "li2015convergentlearning": {
+  "title": "Convergent learning: Do different neural networks learn the same representations?",
+  "authors": "Li et al.",
+  "venue": "NIPS Workshop on Feature Extraction 2015",
+  "url": "https://arxiv.org/abs/1511.07543"
+ },
+ "li2024visionlanguage": {
+  "title": "Do vision and language models share concepts? A vector space alignment study",
+  "authors": "Li et al.",
+  "venue": "TACL 2024",
+  "url": "https://arxiv.org/abs/2302.06555"
+ },
+ "li2025causesconsequences": {
+  "title": "Causes and Consequences of Representational Similarity in Machine Learning Models",
+  "authors": "Li et al.",
+  "venue": "arXiv 2025",
+  "url": "https://arxiv.org/abs/2505.13899"
+ },
+ "li2025platonicrepresentation": {
+  "title": "Platonic representation of foundation machine learning interatomic potentials",
+  "authors": "Li and Walsh",
+  "venue": "arXiv 2025",
+  "url": "https://arxiv.org/abs/2512.05349"
+ },
+ "li2026platonicrepresentation": {
+  "title": "Platonic Representation Hypothesis on World Models",
+  "authors": "Li et al.",
+  "venue": "arXiv 2026",
+  "url": "https://arxiv.org/abs/2608.23720"
+ },
+ "li2026samestate": {
+  "title": "Same-State Pairs Make One JEPA Proof of the Platonic Representation Hypothesis Vacuous",
+  "authors": "Li",
+  "venue": "arXiv 2026",
+  "url": "https://arxiv.org/abs/2611.16182"
+ },
+ "litman2026chess": {
+  "title": "All Strong Chess AIs Are Alike: Evidence for the Platonic Representation Hypothesis",
+  "authors": "Litman and Sejnowski",
+  "venue": "arXiv 2026",
+  "url": "https://arxiv.org/abs/2612.09309"
+ },
+ "lu2025alignmentreview": {
+  "title": "Representation Potentials of Foundation Models for Multimodal Alignment: A Survey",
+  "authors": "Lu et al.",
+  "venue": "EMNLP 2025",
+  "url": "https://arxiv.org/abs/2510.05184"
+ },
+ "lu2025indrarepresentation": {
+  "title": "The indra representation hypothesis for multimodal alignment",
+  "authors": "Lu et al.",
+  "venue": "NeurIPS 2025",
+  "url": "https://arxiv.org/abs/2604.04496"
+ },
+ "mahner2026characterizinguniversal": {
+  "title": "Characterizing universal object representations across vision models",
+  "authors": "Mahner et al.",
+  "venue": "arXiv 2026",
+  "url": "https://arxiv.org/abs/2605.13675"
+ },
+ "maniparambil2024visionlanguage": {
+  "title": "Do Vision and Language Encoders Represent the World Similarly?",
+  "authors": "Maniparambil et al.",
+  "venue": "arXiv 2024",
+  "url": "https://arxiv.org/abs/2401.05224"
+ },
+ "marconato2025allor": {
+  "title": "All or none: Identifiable linear properties of next-token predictors in language modeling",
+  "authors": "Marconato et al.",
+  "venue": "AISTATS 2025",
+  "url": "https://arxiv.org/abs/2410.23501"
+ },
+ "marcosmanchon2026platonicrepresentations": {
+  "title": "Platonic Representations in the Human Brain: Unsupervised Recovery of Universal Geometry",
+  "authors": "Marcos-Manchón et al.",
+  "venue": "arXiv 2026",
+  "url": "https://arxiv.org/abs/2605.20496"
+ },
+ "mashiah2026unimodalaugmentation": {
+  "title": "Unimodal Augmentation-based SSL Objectives Induce Cross-Modal Alignment",
+  "authors": "Mashiah et al.",
+  "venue": "arXiv 2026",
+  "url": "https://arxiv.org/abs/2611.02917"
+ },
+ "mikolov2013exploitingsimilarities": {
+  "title": "Exploiting Similarities among Languages for Machine Translation",
+  "authors": "Mikolov et al.",
+  "venue": "arXiv 2013",
+  "url": "https://arxiv.org/abs/1309.4168"
+ },
+ "moschella2022relativerepresentations": {
+  "title": "Relative representations enable zero-shot latent space communication",
+  "authors": "Moschella et al.",
+  "venue": "arXiv 2022",
+  "url": "https://arxiv.org/abs/2209.15430"
+ },
+ "murphy2024correcting": {
+  "title": "Correcting Biased Centered Kernel Alignment Measures in Biological and Artificial Neural Networks",
+  "authors": "Murphy et al.",
+  "venue": "Re-Align Workshop at ICLR 2024",
+  "url": "https://arxiv.org/abs/2405.01012"
+ },
+ "murphy2026platonicrepresentation": {
+  "title": "The Platonic Representation Hypothesis in Jacobian-Space: Language and Vision Models Agree Approximately Up to a Rotation",
+  "authors": "Murphy and Brostow",
+  "venue": "arXiv 2026",
+  "url": "https://arxiv.org/abs/2611.33304"
+ },
+ "nava2026hierarchicalconcept": {
+  "title": "Hierarchical Concept Geometry in Language Models Emerges from Word Co-occurrence",
+  "authors": "Nava and Wyart",
+  "venue": "arXiv 2026",
+  "url": "https://arxiv.org/abs/2605.23821"
+ },
+ "norelli2023asif": {
+  "title": "ASIF: Coupled data turns unimodal models to multimodal without training",
+  "authors": "Norelli et al.",
+  "venue": "NeurIPS 2023",
+  "url": "https://arxiv.org/abs/2210.01738"
+ },
+ "onoe2024": {
+  "title": "DOCCI: Descriptions of Connected and Contrasting Images",
+  "authors": "Onoe et al.",
+  "venue": "arXiv 2024",
+  "url": "https://arxiv.org/abs/2404.19753"
+ },
+ "park2026platonictask": {
+  "title": "Platonic Task Arithmetic",
+  "authors": "Park and Cho",
+  "venue": "arXiv 2026",
+  "url": "https://arxiv.org/abs/2610.00929"
+ },
+ "piepereit2026architecturedependent": {
+  "title": "Architecture-Dependent Causal Transfer of Activation States Across Large Language Models",
+  "authors": "Piepereit",
+  "venue": "arXiv 2026",
+  "url": "https://arxiv.org/abs/2608.16347"
+ },
+ "ramidi2026representationalalignment": {
+  "title": "The Representational Alignment Hypothesis: Evidence for and Consequences of Invariant Semantic Structure Across Embedding Modalities",
+  "authors": "Ramidi and Scharp",
+  "venue": "arXiv 2026",
+  "url": "https://arxiv.org/abs/2602.16584"
+ },
+ "roeder2021linearidentifiability": {
+  "title": "On linear identifiability of learned representations",
+  "authors": "Roeder et al.",
+  "venue": "ICML 2021",
+  "url": "https://arxiv.org/abs/2007.00810"
+ },
+ "schnaus2026sharedgeometry": {
+  "title": "Shared Geometry As A Rosetta Stone: Cross-Modal Alignment Without Paired Data",
+  "authors": "Schnaus et al.",
+  "venue": "arXiv 2026",
+  "url": "https://arxiv.org/abs/2610.09411"
+ },
+ "sgaard2018limitationsunsupervised": {
+  "title": "On the limitations of unsupervised bilingual dictionary induction",
+  "authors": "Søgaard et al.",
+  "venue": "ACL 2018",
+  "url": "https://arxiv.org/abs/1805.03620"
+ },
+ "shang2026displacementgeometry": {
+  "title": "Displacement Geometry Captures Platonic Shared Reality Across Models and Modalities",
+  "authors": "Shang et al.",
+  "venue": "arXiv 2026",
+  "url": "https://arxiv.org/abs/2609.24209"
+ },
+ "shen2026opportunitieschallenges": {
+  "title": "On the Opportunities and Challenges of Prefill-to-Autoregressive Cross-Model Transfer",
+  "authors": "Shen et al.",
+  "venue": "arXiv 2026",
+  "url": "https://arxiv.org/abs/2611.06976"
+ },
+ "shi2026platoaristotle": {
+  "title": "From Plato to Aristotle: Toward a General Theory of Representation Hypotheses",
+  "authors": "Shi et al.",
+  "venue": "arXiv 2026",
+  "url": "https://arxiv.org/abs/2610.20286"
+ },
+ "smith2025functionalalignment": {
+  "title": "Functional alignment can mislead: Examining model stitching",
+  "authors": "Smith et al.",
+  "venue": "ICML 2025",
+  "url": "https://proceedings.mlr.press/v267/smith25a.html"
+ },
+ "srinivasan2021": {
+  "title": "WIT: Wikipedia-based Image Text Dataset for Multimodal Multilingual Machine Learning",
+  "authors": "Srinivasan et al.",
+  "venue": "arXiv 2021",
+  "url": "https://arxiv.org/abs/2103.01913"
+ },
+ "sucholutsky2023gettingaligned": {
+  "title": "Getting aligned on representational alignment",
+  "authors": "Sucholutsky et al.",
+  "venue": "arXiv 2023",
+  "url": "https://arxiv.org/abs/2310.13018"
+ },
+ "sun2026matterscross": {
+  "title": "What Matters for Cross-Modal Alignment",
+  "authors": "Sun et al.",
+  "venue": "arXiv 2026",
+  "url": "https://arxiv.org/abs/2611.20000"
+ },
+ "syrota2026identifiablealignment": {
+  "title": "Identifiable alignment of unpaired representations",
+  "authors": "Syrota et al.",
+  "venue": "arXiv 2026",
+  "url": "https://arxiv.org/abs/2611.11460"
+ },
+ "tjandrasuwita2025understandingemergence": {
+  "title": "Understanding the emergence of multimodal representation alignment",
+  "authors": "Tjandrasuwita et al.",
+  "venue": "ICML 2025",
+  "url": "https://arxiv.org/abs/2502.16282"
+ },
+ "universetbd2025platonicuniverse": {
+  "title": "The Platonic Universe: Do Foundation Models See the Same Sky?",
+  "authors": "UniverseTBD et al.",
+  "venue": "arXiv 2025",
+  "url": "https://arxiv.org/abs/2509.19453"
+ },
+ "usama2026convergencewithout": {
+  "title": "Convergence Without Understanding: When Language Models Agree on Representations but Disagree on Reasoning",
+  "authors": "Usama and Chang",
+  "venue": "arXiv 2026",
+  "url": "https://arxiv.org/abs/2605.23315"
+ },
+ "waehner2026platonicbrain": {
+  "title": "The Platonic Brain: Representational Convergence in EEG Foundation Models",
+  "authors": "Waehner et al.",
+  "venue": "arXiv 2026",
+  "url": "https://arxiv.org/abs/2611.05097"
+ },
+ "wang2025wordsthat": {
+  "title": "Words That Make Language Models Perceive",
+  "authors": "Wang et al.",
+  "venue": "arXiv 2025",
+  "url": "https://arxiv.org/abs/2510.02425"
+ },
+ "wang2026debates": {
+  "title": "Debates of the Platonic Representation Hypothesis",
+  "authors": "Wang et al.",
+  "venue": "Essay 2026",
+  "url": "https://sophielwang.com/prh-debates.pdf"
+ },
+ "williams2021generalizedshape": {
+  "title": "Generalized shape metrics on neural representations",
+  "authors": "Williams et al.",
+  "venue": "NeurIPS 2021",
+  "url": "https://arxiv.org/abs/2110.14739"
+ },
+ "xie2026sensorimotoralignment": {
+  "title": "Sensorimotor Alignment: A Platonic Proxy for Embodied Policy Success",
+  "authors": "Xie et al.",
+  "venue": "arXiv 2026",
+  "url": "https://arxiv.org/abs/2610.31670"
+ },
+ "xu2026goodviews": {
+  "title": "Good Views Are Not Enough: Global Counterexamples for Gaussian-Regularized JEPAs",
+  "authors": "Xu",
+  "venue": "arXiv 2026",
+  "url": "https://arxiv.org/abs/2611.12137"
+ },
+ "yashwante2026timeseries": {
+  "title": "Time series, vision, and language: Exploring the limits of alignment in contrastive representation spaces",
+  "authors": "Yashwante and Yu",
+  "venue": "ICML 2026",
+  "url": "https://arxiv.org/abs/2602.19367"
+ },
+ "yin2026pairwisecollective": {
+  "title": "From Pairwise to Collective: Encoder Collections Make Unpaired Vision-Language Alignment Reliable",
+  "authors": "Yin et al.",
+  "venue": "arXiv 2026",
+  "url": "https://arxiv.org/abs/2611.28753"
+ },
+ "you2026convergesplatonic": {
+  "title": "What Converges in the Platonic Representation Hypothesis? Structure over Geometry",
+  "authors": "You et al.",
+  "venue": "arXiv 2026",
+  "url": "https://arxiv.org/abs/2609.27252"
+ },
+ "zhang2026wittgensteinianrepresentation": {
+  "title": "The Wittgensteinian Representation Hypothesis: Is Language the Attractor of Multimodal Convergence?",
+  "authors": "Zhang et al.",
+  "venue": "arXiv 2026",
+  "url": "https://arxiv.org/abs/2605.09352"
+ },
+ "zimmermann2021contrastivelearning": {
+  "title": "Contrastive learning inverts the data generating process",
+  "authors": "Zimmermann et al.",
+  "venue": "ICML 2021",
+  "url": "https://arxiv.org/abs/2102.08850"
+ },
+ "ziyin2025neuralthermodynamics": {
+  "title": "Neural Thermodynamics: Entropic Forces in Deep and Universal Representation Learning",
+  "authors": "Ziyin et al.",
+  "venue": "arXiv 2025",
+  "url": "https://arxiv.org/abs/2505.12387"
+ },
+ "ziyin2025perfect": {
+  "title": "Proof of a Perfect Platonic Representation Hypothesis",
+  "authors": "Ziyin and Chuang",
+  "venue": "arXiv 2025",
+  "url": "https://arxiv.org/abs/2507.01098"
+ }
+}

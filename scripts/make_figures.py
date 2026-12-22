@@ -1,0 +1,190 @@
+"""Draw the panels of Figures 2 to 5 from data/ (published values) and results/ (our comparison).
+Usage: python scripts/make_figures.py OUT_DIR [--results DIR] [--format pdf] [--panels NAME ...]
+"""
+import argparse, sys
+from pathlib import Path
+import numpy as np, pandas as pd
+from matplotlib.lines import Line2D
+from matplotlib.patches import Patch
+from style import *
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from prh_common.panel import LANGUAGE, VISION, short
+PANELS = ["bench_levels", "bench_size", "bench_gallery", "metric_null", "metric_trend", "core", "rewrites", "use_transfer", "use_retrieval"]
+ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+ap.add_argument("out", type=Path); ap.add_argument("--results", type=Path, default=ROOT / "results")
+ap.add_argument("--format", default="pdf", choices=["pdf", "png", "svg"]); ap.add_argument("--panels", nargs="+", default=PANELS, choices=PANELS, metavar="NAME")
+args = ap.parse_args()
+OUT, PUB, RES = args.out, ROOT / "data", args.results
+OUT.mkdir(parents=True, exist_ok=True)
+mk = lambda m, f, e, ls="": Line2D([], [], marker=m, ls=ls, ms=5, mfc=f, mec=e, mew=.8, color=e, lw=1)
+
+
+def save(fig, name):
+    fig.savefig(OUT / f"{name}.{args.format}", dpi=300); plt.close(fig); print("drew", name)
+
+
+def bench_levels():
+    d = pd.read_csv(PUB / "published_levels.csv")
+    rows = [("Shuffled pairs", 10 / 1023, 10 / 1023, (GRAY, GRAY_E))]
+    for lab, kind, c in (("Unaligned", "Unaligned vision and language", (BLUE, BLUE_E)), ("Text JEPA", "Good-view text encoder", (GREEN, GREEN_E)),
+                         ("Trained jointly", "Jointly trained", (PURPLE, PURPLE_E)), ("Within vision", "Within vision", (CORAL, CORAL_E))):
+        s = d[d.kind == kind]; rows.append((lab, s.low.min(), s.high.max(), c))
+    fig, ax = axes(2.06, 1.52, .88, .12, .38, .10)
+    for i, (lab, lo, hi, c) in enumerate(rows):
+        if hi - lo > .005:
+            ax.barh(i, hi - lo, .5, left=lo, facecolor=c[0], edgecolor=c[1], lw=.8)
+        else:
+            ax.scatter(hi, i, s=30, facecolor=c[0], edgecolor=c[1], lw=.8, zorder=3)
+        ax.annotate(f"{hi:.2f}", (hi, i), xytext=(4 if hi - lo > .005 else 6, 0), textcoords="offset points", va="center", fontsize=FS - 1)
+    ax.set(yticks=range(len(rows)), yticklabels=[r[0] for r in rows], ylim=(len(rows) - .45, -.55), xlim=(0, .66), xticks=[0, .2, .4, .6])
+    ax.set_xlabel("Mutual 10-NN overlap", labelpad=2); ax.grid(axis="x", color=GRID, lw=.6); ax.tick_params(axis="y", length=0)
+    save(fig, "bench_levels")
+
+
+def bench_size():
+    t = pd.read_csv(PUB / "published_overlap_by_model.csv").rename(columns={"total_B": "nominal_B", "active_B": "active"}); t["moe"] = t["sparse"].astype(bool)
+    v = t.dinov2_B; rho = lambda a, b: a.rank().corr(b.rank())
+    fig, ax = axes(2.06, 1.52, .42, .16, .38, .10)
+    ax.set_xscale("log"); ax.grid(color=GRID, lw=.6)
+    for _, r in t[t.moe].iterrows():
+        ax.plot([r.active, r.nominal_B], [r.dinov2_B] * 2, color=PURPLE_E, lw=.7, ls=(0, (3, 2)), zorder=2)
+    ax.scatter(t.nominal_B[~t.moe], v[~t.moe], s=20, facecolor=BLUE, edgecolor=BLUE_E, lw=.8, zorder=4)
+    ax.scatter(t.nominal_B[t.moe], v[t.moe], s=18, marker="D", facecolor="white", edgecolor=PURPLE_E, lw=.8, zorder=3)
+    ax.scatter(t.active[t.moe], v[t.moe], s=18, marker="D", facecolor=PURPLE, edgecolor=PURPLE_E, lw=.8, zorder=5)
+    ax.set(xlim=(.36, 420), ylim=(.06, .21), yticks=[.06, .1, .14, .18]); ax.set_xticks([1, 10, 100], ["1", "10", "100"]); ax.minorticks_off()
+    ax.set_xlabel("Parameters (billions)", labelpad=2)
+    print("rho total", rho(t.nominal_B, v), "active", rho(t.active, v), "dense", rho(t.nominal_B[~t.moe], v[~t.moe]))
+    ax.legend([mk("o", BLUE, BLUE_E), mk("D", PURPLE, PURPLE_E), mk("D", "white", PURPLE_E)], ["Dense", "Sparse, active size", "Sparse, total size"],
+              loc="upper left", fontsize=FS - 1.5, labelspacing=.12, handletextpad=.1, borderaxespad=0)
+    save(fig, "bench_size")
+
+
+NAMES = {"mknn": "Mutual 10-NN", "cka": "CKA", "cka_unbiased": "Debiased CKA"}
+SEED0 = "--untrained0"
+
+
+def panel_info():
+    return {short(n): (f, z) for n, f, z in LANGUAGE}, dict(VISION)
+
+
+def metric_null():
+    """Mean best-layer score for shuffled pairs, untrained pairs, and trained pairs."""
+    d = pd.read_csv(RES / "scores.csv"); lt, vt = d.language.str.endswith(SEED0), d.vision.str.endswith(SEED0)
+    base = d[lt].language.str.removesuffix(SEED0).unique()
+    tr = d[~lt & ~vt & d.language.isin(base)]
+    fig, ax = axes(2.06, 1.52, .46, .04, .38, .24)
+    for i, m in enumerate(NAMES):
+        for j, (v, c) in enumerate(((tr[tr.measure == m].null_mean, (GRAY, GRAY_E)), (d[lt & vt & (d.measure == m)].raw, (CORAL, CORAL_E)), (tr[tr.measure == m].raw, (BLUE, BLUE_E)))):
+            x = i + (j - 1) * .27
+            ax.bar(x, v.mean(), .27, facecolor=c[0], edgecolor=c[1], lw=.7)
+            ax.vlines(x, v.quantile(.1), v.quantile(.9), color=c[1], lw=1)
+            print("metric_null", m, ("shuffled", "untrained", "trained")[j], len(v), round(v.mean(), 4))
+    ax.set(xticks=range(3), xticklabels=["10-NN", "CKA", "Debiased\nCKA"]); ax.tick_params(axis="x", length=0); ax.set_ylabel("Raw score", labelpad=2)
+    ax.grid(axis="y", color=GRID, lw=.6)
+    fig.legend([Patch(facecolor=c[0], edgecolor=c[1], lw=.7) for c in ((GRAY, GRAY_E), (CORAL, CORAL_E), (BLUE, BLUE_E))], ["Shuffled", "Untrained", "Trained"],
+               loc="upper center", bbox_to_anchor=(.54, 1.01), ncol=3, handlelength=.9, columnspacing=.7, fontsize=FS - 1)
+    save(fig, "metric_null")
+
+
+def metric_trend():
+    L, V = panel_info()
+    d = pd.read_csv(RES / "scores.csv"); d = d[d.language.isin(L) & d.vision.isin(V)]
+    fig, ax = axes(2.06, 1.52, .46, .08, .38, .24)
+    ax.set_xscale("log"); ax.grid(color=GRID, lw=.6)
+    for m, c, k in (("cka", (CORAL, CORAL_E), "^"), ("mknn", (BLUE, BLUE_E), "o"), ("cka_unbiased", None, None)):
+        t = d[d.measure == m].groupby("language")[["raw", "calibrated"]].mean(); size = t.index.map(lambda n: L[n][1]).to_numpy(float)
+        rk = lambda z: pd.Series(np.asarray(z)).rank()
+        print("metric_trend", m, "spearman size raw", round(rk(size).corr(rk(t.raw)), 3), "calibrated", round(rk(size).corr(rk(t.calibrated)), 3), "n", len(t))
+        for f in sorted({v[0] for v in L.values()}):
+            q = [n for n in t.index if L[n][0] == f]
+            if len(q) > 2:
+                z = [L[n][1] for n in q]; print("   ", f, len(q), "raw", round(rk(z).corr(rk(t.raw[q])), 2), "cal", round(rk(z).corr(rk(t.calibrated[q])), 2))
+        if c is None: continue
+        xs = np.digitize(size, [1.3, 2.5, 5, 10, 20]); gm = [np.exp(np.log(size[xs == i]).mean()) for i in np.unique(xs)]
+        for col, fc, ls in (("raw", "white", (0, (3, 2))), ("calibrated", c[0], "-")):
+            ax.plot(gm, [t[col][xs == i].mean() for i in np.unique(xs)], color=c[1], lw=.9, ls=ls, zorder=2)
+            ax.scatter(size, t[col], s=15, marker=k, facecolor=fc, edgecolor=c[1], lw=.7, zorder=3)
+    ax.set_xticks([1, 10], ["1", "10"]); ax.minorticks_off(); ax.set_xlabel("Parameters (billions)", labelpad=2); ax.set_ylabel("Score", labelpad=2); ax.set_ylim(0)
+    fig.legend([mk("o", BLUE, BLUE_E), mk("^", CORAL, CORAL_E), mk("^", "white", CORAL_E)], ["10-NN", "CKA", "Raw CKA"], loc="upper center", bbox_to_anchor=(.54, 1.01), ncol=3, columnspacing=.5, handletextpad=0, fontsize=FS - 1)
+    save(fig, "metric_trend")
+
+
+def core():
+    """Share of neighbor links on which every model in a set agrees, against the mean over pairs of the same set."""
+    d = pd.read_csv(RES / "core.csv")
+    fig, ax = axes(2.06, 1.52, .46, .08, .38, .24)
+    ax.grid(color=GRID, lw=.6)
+    for name, c, k in (("Vision", (CORAL, CORAL_E), "^"), ("Language", (GREEN, GREEN_E), "s"), ("Mixed", (BLUE, BLUE_E), "o")):
+        g = d[d.pool == name].groupby("size")[["all_models", "mean_pair", "mean_cross"]].mean()
+        ax.plot(g.index, g.mean_cross if name == "Mixed" else g.mean_pair, color=c[1], lw=.9, ls=(0, (3, 2)), zorder=2)
+        ax.plot(g.index, g.all_models, color=c[1], lw=1, marker=k, ms=4.5, mfc=c[0], mec=c[1], mew=.8, zorder=3)
+        print("core", name, g.round(4).to_dict("index"))
+    ax.set_xticks(range(2, d["size"].max() + 1, 2)); ax.set_xlabel("Number of models", labelpad=2); ax.set_ylabel("Shared links", labelpad=2); ax.set_ylim(0)
+    fig.legend([mk("^", CORAL, CORAL_E), mk("s", GREEN, GREEN_E), mk("o", BLUE, BLUE_E)], ["Vision", "Language", "Both"], loc="upper center", bbox_to_anchor=(.54, 1.01), ncol=3, columnspacing=.5, handletextpad=0, fontsize=FS - 1)
+    save(fig, "core")
+
+
+def bench_gallery():
+    d = pd.read_csv(RES / "gallery.csv"); d = d[~d.same_family]
+    fig, ax = axes(2.06, 1.52, .42, .16, .38, .24)
+    ax.set_xscale("log", base=2); ax.grid(color=GRID, lw=.6)
+    for kind, c, k in (("Vision-vision", (CORAL, CORAL_E), "^"), ("Language-language", (GREEN, GREEN_E), "s"), ("Language-vision", (BLUE, BLUE_E), "o")):
+        for rule, ls in (("fixed", "-"), ("scaled", (0, (3, 2)))):
+            g = d[(d.kind == kind) & (d.rule == rule)].groupby("n").score.mean()
+            if len(g):
+                ax.plot(g.index, g, color=c[1], lw=1, ls=ls, marker=k, ms=4.5, mfc=c[0] if rule == "fixed" else "white", mec=c[1], mew=.8); print("gallery", kind, rule, g.round(4).to_dict())
+    ax.set_xticks([256, 1024, 4096], ["256", "1,024", "4,096"]); ax.minorticks_off(); ax.set_ylim(0); ax.set_xlabel("Number of candidates", labelpad=2)
+    fig.legend([mk("^", CORAL, CORAL_E), mk("s", GREEN, GREEN_E), mk("o", BLUE, BLUE_E)], ["Vision", "Language", "Both"], loc="upper center", bbox_to_anchor=(.54, 1.01), ncol=3, columnspacing=.5, handletextpad=0, fontsize=FS - 1)
+    save(fig, "bench_gallery")
+
+
+def rewrites():
+    d = pd.read_csv(RES / "rewrites.csv"); L, V = panel_info(); d = d[d.vision.isin([v for v in V if V[v] == "DINOv2"])]
+    order = [("full", "Original"), ("shuffled", "Shuffled words"), ("nouns", "Nouns only"), ("no_nouns", "Without nouns"), ("function", "Function words")]
+    fig, ax = axes(3.03, 1.45, 1.02, .30, .38, .22)
+    un = d.language.str.endswith(SEED0)
+    for off, s, c in ((-.2, d[~un], (BLUE, BLUE_E)), (.2, d[un], (CORAL, CORAL_E))):
+        if s.empty:
+            continue
+        per = s.groupby(["language", "variant"]).score.mean().unstack()
+        for i, (k, _) in enumerate(order):
+            ax.barh(i + off, per[k].mean(), .38, facecolor=c[0], edgecolor=c[1], lw=.7); ax.hlines(i + off, per[k].min(), per[k].max(), color=c[1], lw=1)
+        print("rewrites", len(per), per.mean()[[k for k, _ in order]].round(4).to_dict())
+    chance = d.null.mean(); ax.axvline(chance, color=INK, lw=.7, ls=(0, (3, 2))); print("rewrites chance", chance)
+    ax.set(yticks=range(5), yticklabels=[n for _, n in order], ylim=(4.55, -.55)); ax.set_xlabel("Mutual 10-NN overlap with DINOv2", labelpad=2); ax.grid(axis="x", color=GRID, lw=.6); ax.tick_params(axis="y", length=0)
+    fig.legend([Patch(facecolor=BLUE, edgecolor=BLUE_E, lw=.7), Patch(facecolor=CORAL, edgecolor=CORAL_E, lw=.7), Line2D([], [], color=INK, lw=.7, ls=(0, (3, 2)))], ["Trained", "Untrained", "Shuffled pairs"],
+               loc="upper center", bbox_to_anchor=(.55, 1.01), ncol=3, handlelength=1.1, columnspacing=.9, fontsize=FS - 1)
+    save(fig, "rewrites")
+
+
+def bars(rows, name, xlabel, xlim, fmt):
+    """Short horizontal bars with the value printed at the end. Rows: label, value, low, high, colors."""
+    fig, ax = axes(1.49, 1.08, .74, .05, .34, .04)
+    for i, (lab, v, lo, hi, c) in enumerate(rows):
+        ax.barh(i, v, .62, facecolor=c[0], edgecolor=c[1], lw=.7)
+        if hi is not None: ax.hlines(i, lo, hi, color=c[1], lw=1)
+        ax.annotate(fmt.format(v), (max(v, hi or 0), i), xytext=(3, 0), textcoords="offset points", va="center", fontsize=FS - 1)
+    ax.set(yticks=range(len(rows)), yticklabels=[r[0] for r in rows], ylim=(len(rows) - .5, -.5), xlim=xlim)
+    ax.set_xlabel(xlabel, labelpad=2); ax.tick_params(axis="y", length=0); ax.grid(axis="x", color=GRID, lw=.6)
+    save(fig, name)
+
+
+def use_transfer():
+    """Median transfer accuracy published by Cheng et al. (2026), in percent."""
+    bars([("Same model", 55, None, None, (GRAY, GRAY_E)), ("Best layer", 41, None, None, (BLUE, BLUE_E)), ("Most aligned", 4.5, None, None, (CORAL, CORAL_E))], "use_transfer", "Success (%)", (0, 88), "{:g}")
+
+
+def use_retrieval():
+    """Recall at 10 through a fitted linear map, for the last layers, the layers with most overlap, and the best layers."""
+    d = pd.read_csv(RES / "mapping.csv"); rows = []
+    for (m, v), g in d.groupby(["language", "vision"]):
+        a, b, e = g.loc[g["align"].idxmax()], g.loc[g.r10.idxmax()], g.loc[g.text_layer.eq(g.text_layer.max()) & g.vision_layer.eq(g.vision_layer.max())].iloc[0]
+        rows.append(dict(language=m, vision=v, aligned=a.r10, best=b.r10, last=e.r10, rho=g["align"].rank().corr(g.r10.rank()), text_a=a.text_layer, text_b=b.text_layer, vis_a=a.vision_layer, vis_b=b.vision_layer))
+    r = pd.DataFrame(rows); r.to_csv(RES / "layers_summary.csv", index=False); print(r[["aligned", "best", "last", "rho"]].agg(["mean", "min", "max"]).round(4).to_string())
+    q = lambda k: (100 * r[k].mean(), 100 * r[k].quantile(.1), 100 * r[k].quantile(.9))
+    bars([("Last layer", *q("last"), (GRAY, GRAY_E)), ("Best layer", *q("best"), (BLUE, BLUE_E)), ("Most aligned", *q("aligned"), (CORAL, CORAL_E))], "use_retrieval", "Recall (%)", (0, 135 * r.best.quantile(.9)), "{:.0f}")
+
+
+for name in args.panels:
+    globals()[name]()

@@ -1,0 +1,93 @@
+section	key	summary	code	project
+The proposal and its critics	huh2024platonic	Proposes that stronger models converge toward a shared statistical model of reality, with evidence within vision and across vision and language.	https://github.com/minyoungg/platonic-rep	https://phillipi.github.io/prh/
+The proposal and its critics	wang2026debates	Revisits five debates that followed the hypothesis.		
+The proposal and its critics	groger2026revisitingplatonic	Calibrates similarity scores against shuffled pairings. Local neighborhoods keep their trend, while most of the global trend disappears.	https://github.com/mlbio-epfl/Aristotelian	https://brbiclab.epfl.ch/projects/aristotelian/
+The proposal and its critics	koepke2026backinto	Neighbor agreement weakens in larger candidate sets, and the size trend predicts newer language models poorly.	https://github.com/akoepke/cave_umwelten	https://akoepke.github.io/cave_umwelten
+The proposal and its critics	you2026convergesplatonic	Separates who is related from how far apart they are, and finds agreement in minimum spanning trees.	https://github.com/junwon0/what-converges-prh	
+The proposal and its critics	shi2026platoaristotle	Orders the proposed hypotheses by which one implies another, in a lattice of criteria.	https://github.com/EEthanShi/LRH	https://eethanshi.github.io/LRH
+The proposal and its critics	herbst2026wheredoes	Tests captions, layers, and benchmarks across 21 language models. Clean and informative captions give stronger trends.	https://github.com/ExplainableML/prh-closer-look	
+Before the hypothesis	mikolov2013exploitingsimilarities	A linear map between word-embedding spaces extends a small bilingual dictionary.		
+Before the hypothesis	conneau2017wordtranslation	Learns such a map without parallel data.	https://github.com/facebookresearch/MUSE	
+Before the hypothesis	sgaard2018limitationsunsupervised	Shows how unsupervised dictionary induction depends on the language pair and the corpora.		
+Before the hypothesis	li2015convergentlearning	Asks which features recur when the same network is trained again.	https://github.com/YixuanLi/convergent_learning	
+Before the hypothesis	dravid2023rosettaneurons	Finds units that recur across vision models with different tasks and architectures.	https://github.com/yossigandelsman/rosetta_neurons	https://yossigandelsman.github.io/rosetta_neurons/
+Before the hypothesis	li2024visionlanguage	Partial correspondences between image and word concepts depend on polysemy, frequency, and visual spread.	https://github.com/jiaangli/ViLA	
+Before the hypothesis	maniparambil2024visionlanguage	Frozen vision and language encoders can be partly matched without paired training.	https://github.com/mayug/0-shot-llm-vision	
+Before the hypothesis	abdou2021color	Text-only language models recover part of the perceptual organization of colors.		
+Before the hypothesis	bender2020climbing	Argues that form alone does not provide meaning.		
+Why representations might converge	li2025causesconsequences	Overlapping data and overlapping tasks each raise similarity in models trained from scratch.	https://anonymous.4open.science/r/ReprSimCauses-5D26	
+Why representations might converge	tjandrasuwita2025understandingemergence	Relates alignment to the balance of redundant and unique information across modalities.	https://github.com/MeganTj/multimodal_alignment	
+Why representations might converge	ciernik2025objectivedrives	The training objective helps determine whether similarity persists across datasets.	https://github.com/lciernik/similarity_consistency	
+Why representations might converge	zimmermann2021contrastivelearning	Gives conditions under which contrastive learning inverts the data-generating process.	https://github.com/brendel-group/cl-ica	
+Why representations might converge	daunhawer2023identifiabilityresults	Identifies the factors shared across modalities, up to stated transformations.	https://github.com/imantdaunhawer/multimodal-contrastive-learning	
+Why representations might converge	roeder2021linearidentifiability	Models with the same conditional distribution share representations up to a linear map, under stated conditions.		
+Why representations might converge	marconato2025allor	Asks which linear properties are shared by all next-token predictors with the same distribution.		
+Why representations might converge	karkada2026symmetrylanguage	Symmetries in co-occurrence statistics shape the geometry of learned representations.	https://github.com/dkarkada/symmetry-stats-repgeom	
+Why representations might converge	nava2026hierarchicalconcept	Hierarchical concept geometry can arise from word co-occurrence.		
+Why representations might converge	doshi2026theoryplatonic	Synthetic languages with a shared upper grammar predict similarity in intermediate layers.	https://github.com/d-doshi/platonic	
+Why representations might converge	ziyin2025perfect	Minima favored by a model of stochastic gradient descent agree up to rotation and scale in deep linear networks.		
+Why representations might converge	ziyin2025neuralthermodynamics	Treats training dynamics as entropic forces that favor related solutions.		
+Why representations might converge	kumar2025questioningrepresentational	Networks with the same output can organize information very differently.	https://github.com/akarshkumar0101/fer	
+Why representations might converge	balestriero2026provingimproving	Links the choice of positive views in JEPAs to a common representation up to rotation.	https://github.com/galilai-group/prh-proof	https://huggingface.co/spaces/galilai-group/prh_demo
+Why representations might converge	xu2026goodviews	Constructs global optima of Gaussian-regularized JEPAs that keep private variation.		
+Why representations might converge	li2026samestate	Shows a case in which same-state pairs cannot select a unique subspace.		
+What structure is shared	kornblith2019similarityneural	Introduces centered kernel alignment (CKA) for comparing networks.	https://github.com/google-research/google-research/tree/master/representation_similarity	
+What structure is shared	williams2021generalizedshape	Defines shape metrics with explicit invariances for comparing representations.	https://github.com/ahwillia/netrep	
+What structure is shared	murphy2024correcting	Shows that biased CKA is inflated when features outnumber examples.	https://github.com/Alxmrphi/correcting_CKA_alignment	
+What structure is shared	gurnee2024universalneurons	A small minority of neurons recur across GPT-2 models trained from different seeds.	https://github.com/wesg52/universal-neurons	
+What structure is shared	lan2024quantifyingfeature	Sparse autoencoder features show similar spatial relations across language models.	https://github.com/wlg1/univ_feat_geom	
+What structure is shared	bangachev2026representationalignment	Sparse object and attribute representations often align better across modalities than dense ones.	https://github.com/BangachevKiril/L2PRH	
+What structure is shared	chen2024universaldimensions	Many vision models share a small set of latent dimensions, which are also the most brain-aligned.	https://github.com/zche377/universal_dimensions	
+What structure is shared	mahner2026characterizinguniversal	Compares decomposed object dimensions across trained and untrained vision models.	https://github.com/florianmahner/universal-representations	
+What structure is shared	lu2025indrarepresentation	Describes an example by its relations to other examples.	https://github.com/Jianglin954/Indra	
+What structure is shared	benartzy2026globaldivergence	Transformers and state-space models share local neighborhoods while differing in global geometry.	https://github.com/schwartz-lab-NLP/ssm-vs-transformer-geometry	
+What structure is shared	lee2025sharedglobal	Finds shared global and local geometry in the embeddings of language models.		
+What structure is shared	shang2026displacementgeometry	Differences between items can agree across modalities more strongly than the items themselves.	https://github.com/BreuerLabs/Platonic_Representation_Displacement	https://BreuerLabs.github.io/Platonic_Representation_Displacement
+What structure is shared	gaynanova2019slide	Separates structure shared by all views from structure shared by some of them.		
+When agreement grows	dravid2026neuronpopulations	Recurring neurons grow in number but shrink as a fraction of the network as models scale.	https://github.com/avdravid/rosetta-neuron-scaling	https://avdravid.github.io/rosetta-neuron-scaling
+When agreement grows	usama2026convergencewithout	Under CKA, randomly initialized language models can agree more than trained ones.	https://github.com/Usama1002/convergence-without-understanding	
+When agreement grows	hosseini2026modulatingcross	Choosing stimuli on which vision models agree changes cross-modal alignment.		
+When agreement grows	mashiah2026unimodalaugmentation	Augmentation-based objectives within one modality promote alignment across modalities.	https://github.com/shaham-lab/Aug-SSL-Implicit-Alignment	
+Evidence beyond captioned images	boucherie2026life	Compares life-event models with text. Local agreement grows with model size and global agreement levels off.		
+Evidence beyond captioned images	litman2026chess	Strong chess models agree and can be stitched together.	https://github.com/David-31415/Sejnowski_Litman	
+Evidence beyond captioned images	li2026platonicrepresentation	Tests the hypothesis on world models that share a prediction objective.		https://sellerbubble.github.io/platonic-representation-hypothesis-on-world-models
+Evidence beyond captioned images	yashwante2026timeseries	Images can link time series and text in contrastive spaces.		
+Evidence beyond captioned images	marcosmanchon2026platonicrepresentations	Aligns learned fMRI embeddings across people without paired trials.		
+Evidence beyond captioned images	waehner2026platonicbrain	Alignment of EEG models depends on the modality and on the criterion.		
+Evidence beyond captioned images	arasteh2026medicalfoundation	Label supervision reduces the convergence of medical image models.	https://github.com/tayebiarasteh/convergence	
+Evidence beyond captioned images	edamadaka2025universallyconverging	Scientific foundation models agree on aspects of molecular structure.		
+Evidence beyond captioned images	li2025platonicrepresentation	A shared chemical geometry for interatomic potentials helps diagnose broken symmetry.	https://github.com/WMD-group/PlatonicRep	
+Evidence beyond captioned images	universetbd2025platonicuniverse	In astronomy, models with stronger local alignment can also predict physical properties better.	https://github.com/UniverseTBD/platonic-universe	
+Evidence beyond captioned images	duraphe2026sharedgeometry	A redshift readout fitted on one survey fails on another despite shared geometry.	https://anonymous.4open.science/r/hidden-topology-3DC3/	
+Evidence beyond captioned images	xie2026sensorimotoralignment	Measures how well a robot model's sensory representation matches the geometry of motion, and relates this to task success.	https://github.com/yunfeixie233/sensorimotor-alignment	https://yunfeixie233.github.io/s2
+What the shared structure represents	wang2025wordsthat	Prompts that invite sensory imagery change how language models align with perception.	https://github.com/sophicle/sensory	
+What the shared structure represents	kutlu2026convergingrepresentations	Attributes most of the gain over a function-word skeleton to object nouns.	https://github.com/fatihkutlu/converging-representations	
+What the shared structure represents	kutlu2026platonicrepresentations	Corrects alignment estimates for variation among captions of the same image.	https://github.com/fatihkutlu/lossy-platonic-alignment	
+What the shared structure represents	ramidi2026representationalalignment	Asks how invariant semantic relations could support an account of meaning.		
+What the shared structure represents	zhang2026wittgensteinianrepresentation	Proposes that the semantic organization of language attracts multimodal representations.		
+What the shared structure represents	bosch2026umweltrepresentation	Ties common structure to the perceptual and action constraints that learners face.		
+What the shared structure represents	levine2025cave	An essay on what language models can learn from human descriptions of the world.		
+What shared structure can do	moschella2022relativerepresentations	Describes examples by their similarity to anchors, so that separate models can communicate.	https://github.com/lucmos/relreps	
+What shared structure can do	norelli2023asif	Connects frozen encoders with paired examples and no further training.	https://github.com/noranta4/ASIF	
+What shared structure can do	jha2025harnessinguniversal	Translates between text embedding spaces without paired data.	https://github.com/rjha18/vec2vec	
+What shared structure can do	schnaus2026sharedgeometry	Matches vision and language encoders without paired data.	https://github.com/dominik-schnaus/unpaired-rosetta	https://dominik-schnaus.github.io/unpaired-rosetta
+What shared structure can do	syrota2026identifiablealignment	Asks when an alignment of unpaired representations is identifiable.	https://github.com/mustass/identifiable-alignment	
+What shared structure can do	sun2026matterscross	A zero-pair procedure works on COCO and fails on four other datasets.	https://github.com/sypsyp97/lightalign	https://sypsyp97.github.io/lightalign
+What shared structure can do	yin2026pairwisecollective	Pooling several encoders per modality makes unpaired matching reliable.	https://github.com/xuanhuayin/ConsensusAlign	https://xuanhuayin.github.io/ConsensusAlign
+What shared structure can do	balestriero2026platonicreasoning	A few correspondences let a language model reason about scientific observations.	https://github.com/galilai-group/platonic-reasoning	https://huggingface.co/spaces/galilai-group/platonic-reasoning
+What shared structure can do	huang2025crossmodel	Maps concept directions between language models.		
+What shared structure can do	cheng2026platoskey	Moves hidden states between language models after rotation and rescaling.		
+What shared structure can do	fung2026stress	Tests Plato's Key on English and Korean models and reports a transfer gap.		
+What shared structure can do	piepereit2026architecturedependent	Transfer of activation states depends on the receiving architecture.	https://doi.org/10.5281/zenodo.24088479	
+What shared structure can do	armstrong2026thinking	Translation between architectures depends on the reasoning domain.		
+What shared structure can do	armstrong2026notmodelspecific	Prompts that cover the behavior let a linear map recover nearly all of a refusal-steering effect.		
+What shared structure can do	murphy2026platonicrepresentation	Aligns directions derived from output Jacobians and uses them for interventions.		
+What shared structure can do	park2026platonictask	Builds transferable descriptions of task edits.	https://github.com/jhpark-ai/Platonic-Task-Arithmetic	
+What shared structure can do	smith2025functionalalignment	Shows that success after stitching two models can mislead.		
+What shared structure can do	shen2026opportunitieschallenges	Some gains from cross-model transfer survive an uninformative sender.	https://github.com/zhenyi4/platour	
+What shared structure can do	cheng2026latentaudit	Audits relayed key-value caches by swapping in the cache of another example.		
+Related surveys	sucholutsky2023gettingaligned	Gives a common language for representational alignment across fields.		
+Related surveys	klabunde2025similarity	Reviews functional and representational similarity measures.	https://github.com/mklabunde/resi	
+Related surveys	lu2025alignmentreview	Reviews the potential of foundation models for multimodal alignment.	https://github.com/Jianglin954/Representation-Alignment-Survey	
+Datasets used in our comparison	srinivasan2021	Wikipedia-based image-text pairs. The shared benchmark uses 1,024 of them.	https://github.com/google-research-datasets/wit	
+Datasets used in our comparison	onoe2024	Long and detailed human descriptions of images.		https://google.github.io/docci

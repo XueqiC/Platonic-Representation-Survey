@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: If you use this list or this code, please cite the survey.
+title: "Seeing the World Beyond the Shadows: A Survey of the Platonic Representation Hypothesis"
+authors:
+  - family-names: Cheng
+    given-names: Xueqi
+  - family-names: Dong
+    given-names: Yushun
+license: MIT
+repository-code: "https://github.com/XueqiC/Platonic-Representation-Survey"
+date-released: 2026-12-22
