@@ -17,16 +17,16 @@ Earlier evidence	abdou2021color	Text-only language models recover part of the pe
 Earlier evidence	bender2020climbing	Argues that form alone does not provide meaning.		
 Shared representational structure (RQ1)	kornblith2019similarityneural	Introduces centered kernel alignment (CKA) for comparing representations.	https://github.com/google-research/google-research/tree/master/representation_similarity	
 Shared representational structure (RQ1)	williams2021generalizedshape	Defines similarity measures with explicit invariances for comparing representations.	https://github.com/ahwillia/netrep	
-Shared representational structure (RQ1)	murphy2024correcting	Shows that biased CKA is inflated when features outnumber inputs.	https://github.com/Alxmrphi/correcting_CKA_alignment	
+Shared representational structure (RQ1)	murphy2024correcting	Shows that biased CKA is inflated when features outnumber samples.	https://github.com/Alxmrphi/correcting_CKA_alignment	
 Shared representational structure (RQ1)	gurnee2024universalneurons	A small minority of neurons recur across GPT-2 models trained from different seeds.	https://github.com/wesg52/universal-neurons	
 Shared representational structure (RQ1)	lan2024quantifyingfeature	Sparse autoencoder features show similar spatial relations across language models.	https://github.com/wlg1/univ_feat_geom	
 Shared representational structure (RQ1)	bangachev2026representationalignment	Sparse object and attribute representations often align better across modalities than dense ones.	https://github.com/BangachevKiril/L2PRH	
 Shared representational structure (RQ1)	chen2024universaldimensions	Many vision models share a small set of latent dimensions, which are also the most brain-aligned.	https://github.com/zche377/universal_dimensions	
 Shared representational structure (RQ1)	mahner2026characterizinguniversal	Compares decomposed object dimensions across trained and untrained vision models.	https://github.com/florianmahner/universal-representations	
-Shared representational structure (RQ1)	lu2025indrarepresentation	Represents each input by its relations to all others.	https://github.com/Jianglin954/Indra	
+Shared representational structure (RQ1)	lu2025indrarepresentation	Represents each sample by its relations to all others.	https://github.com/Jianglin954/Indra	
 Shared representational structure (RQ1)	benartzy2026globaldivergence	Transformers and state-space models are similar locally but differ globally.	https://github.com/schwartz-lab-NLP/ssm-vs-transformer-geometry	
 Shared representational structure (RQ1)	lee2025sharedglobal	Finds shared global and local representational structure in the embeddings of language models.		
-Shared representational structure (RQ1)	shang2026displacementgeometry	Differences between inputs can align across modalities more closely than the inputs themselves.	https://github.com/BreuerLabs/Platonic_Representation_Displacement	https://BreuerLabs.github.io/Platonic_Representation_Displacement
+Shared representational structure (RQ1)	shang2026displacementgeometry	Differences between samples can align across modalities more closely than the samples themselves.	https://github.com/BreuerLabs/Platonic_Representation_Displacement	https://BreuerLabs.github.io/Platonic_Representation_Displacement
 Shared representational structure (RQ1)	gaynanova2019slide	Separates what all views share from what only some of them share.		
 Representational convergence: evidence and factors (RQ2)	dravid2026neuronpopulations	Recurring neurons grow in number but shrink as a fraction of all neurons as models scale.	https://github.com/avdravid/rosetta-neuron-scaling	https://avdravid.github.io/rosetta-neuron-scaling
 Representational convergence: evidence and factors (RQ2)	usama2026convergencewithout	Under CKA, untrained language models can be more aligned with each other than trained ones.	https://github.com/Usama1002/convergence-without-understanding	
@@ -67,8 +67,8 @@ Interpretations of convergence (RQ3)	ramidi2026representationalalignment	Asks ho
 Interpretations of convergence (RQ3)	zhang2026wittgensteinianrepresentation	Proposes that the semantic organization of language attracts multimodal representations.		
 Interpretations of convergence (RQ3)	bosch2026umweltrepresentation	Ties shared representational structure to the perceptual and action constraints that learners face.		
 Interpretations of convergence (RQ3)	levine2025cave	An essay on what language models can learn from human descriptions of the world.		
-Applications	moschella2022relativerepresentations	Describes inputs by their similarity to anchors, so that separate models can communicate.	https://github.com/lucmos/relreps	
-Applications	norelli2023asif	Connects frozen encoders with paired inputs and no further training.	https://github.com/noranta4/ASIF	
+Applications	moschella2022relativerepresentations	Describes samples by their similarity to anchors, so that separate models can communicate.	https://github.com/lucmos/relreps	
+Applications	norelli2023asif	Connects frozen encoders with image–caption pairs and no further training.	https://github.com/noranta4/ASIF	
 Applications	jha2025harnessinguniversal	Translates between text embedding spaces without paired data.	https://github.com/rjha18/vec2vec	
 Applications	schnaus2026sharedgeometry	Matches vision and language encoders without paired data.	https://github.com/dominik-schnaus/unpaired-rosetta	https://dominik-schnaus.github.io/unpaired-rosetta
 Applications	syrota2026identifiablealignment	Asks when an alignment of unpaired representations is identifiable.	https://github.com/mustass/identifiable-alignment	
@@ -85,7 +85,7 @@ Applications	murphy2026platonicrepresentation	Aligns directions derived from out
 Applications	park2026platonictask	Builds transferable descriptions of task edits.	https://github.com/jhpark-ai/Platonic-Task-Arithmetic	
 Applications	smith2025functionalalignment	Shows that success after stitching two models can mislead.		
 Applications	shen2026opportunitieschallenges	Some gains from cross-model transfer survive an uninformative sender.	https://github.com/zhenyi4/platour	
-Applications	cheng2026latentaudit	Audits relayed key-value caches by swapping in the cache of another input.		
+Applications	cheng2026latentaudit	Audits relayed key-value caches by swapping in the cache of another sample.		
 Related surveys	sucholutsky2023gettingaligned	Gives a common language for representational alignment across fields.		
 Related surveys	klabunde2025similarity	Reviews functional and representational similarity measures.	https://github.com/mklabunde/resi	
 Related surveys	lu2025alignmentreview	Reviews the potential of foundation models for multimodal alignment.	https://github.com/Jianglin954/Representation-Alignment-Survey	

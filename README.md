@@ -15,7 +15,7 @@
 
 As models become more capable, do their representations converge toward a shared statistical model of reality? This repository accompanies our survey of the **Platonic Representation Hypothesis**. It lists the papers by the sections of the survey, with links to their code, and it places their results on a shared benchmark side by side. It also holds the code for a few small checks that we added where the published results leave a gap.
 
-We follow the terms of the literature. **Representational structure** is how a model arranges its inputs: which inputs are neighbors (*relational structure*) and how far apart they are (*metric geometry*). **Representational alignment** is the similarity between the representational structures of two models, and **representational convergence** is an increase in alignment as models become more capable. The survey asks three research questions:
+We follow the terms of the literature. **Representational structure** is how a model arranges data samples, such as images or sentences: which samples are neighbors (*relational structure*) and how far apart they are (*metric geometry*). **Representational alignment** is the similarity between the representational structures of two models, and **representational convergence** is an increase in alignment as models become more capable. The survey asks three research questions:
 
 - **RQ1:** *What representational structure do independently trained models share?*
 - **RQ2:** *When and why do representations converge as models become more capable?*
@@ -27,12 +27,12 @@ We follow the terms of the literature. **Representational structure** is how a m
 |:--|:--|--:|
 | [The hypothesis and its revisions](#the-hypothesis-and-its-revisions) | The hypothesis joins a direction of change to an endpoint. These papers state it, test it, or replace it with a narrower claim. | 7 |
 | [Earlier evidence](#earlier-evidence) | Word embeddings, vision models, and language models showed shared representational structure before 2024. | 9 |
-| [Shared representational structure (RQ1)](#shared-representational-structure-rq1) | Models can share features, relations among inputs, or distances, and pairs of models can share more than larger groups do. | 13 |
-| [Representational convergence: evidence and factors (RQ2)](#representational-convergence-evidence-and-factors-rq2) | The trend depends on the similarity measure, the models, and the inputs that are compared. | 4 |
+| [Shared representational structure (RQ1)](#shared-representational-structure-rq1) | Models can share features, relations among samples, or distances, and pairs of models can share more than larger groups do. | 13 |
+| [Representational convergence: evidence and factors (RQ2)](#representational-convergence-evidence-and-factors-rq2) | The trend depends on the similarity measure, the models, and the data that are compared. | 4 |
 | [Representational convergence: explanations (RQ2)](#representational-convergence-explanations-rq2) | Shared data, shared tasks, capacity, and training dynamics can each lead to alignment, under different assumptions. | 16 |
 | [Representational convergence: other domains (RQ2)](#representational-convergence-other-domains-rq2) | Life events, chess, brains, materials, medicine, and astronomy offer independent tests of the hypothesis. | 12 |
 | [Interpretations of convergence (RQ3)](#interpretations-of-convergence-rq3) | Shared representational structure may come from the underlying reality, from meaning, from language, or from the environment of the learner. | 7 |
-| [Applications](#applications) | Shared representational structure can be used to match inputs across models and to transfer interventions. | 19 |
+| [Applications](#applications) | Shared representational structure can be used to match samples across models and to transfer interventions. | 19 |
 | [Related surveys](#related-surveys) | Reviews of representational alignment and similarity measures. | 3 |
 | [Datasets behind the shared benchmark](#datasets-behind-the-shared-benchmark) | Image and caption sources for the shared benchmark. | 2 |
 
@@ -74,29 +74,29 @@ Word embeddings, vision models, and language models showed shared representation
 
 ### Shared representational structure (RQ1)
 
-Models can share features, relations among inputs, or distances, and pairs of models can share more than larger groups do.
+Models can share features, relations among samples, or distances, and pairs of models can share more than larger groups do.
 
 | Paper | In one sentence | Links |
 |:--|:--|:--|
 | **[Similarity of neural network representations revisited](https://arxiv.org/abs/1905.00414)**<br><sub>Kornblith et al. · ICML 2019</sub> | Introduces centered kernel alignment (CKA) for comparing representations. | <a href="https://github.com/google-research/google-research/tree/master/representation_similarity"><img alt="Code" src="https://img.shields.io/badge/code-link-5B7FA3?style=flat-square"></a> |
 | **[Generalized shape metrics on neural representations](https://arxiv.org/abs/2110.14739)**<br><sub>Williams et al. · NeurIPS 2021</sub> | Defines similarity measures with explicit invariances for comparing representations. | <a href="https://github.com/ahwillia/netrep"><img alt="Code" src="https://img.shields.io/github/stars/ahwillia/netrep?style=flat-square&logo=github&label=code&color=5B7FA3"></a> |
-| **[Correcting Biased Centered Kernel Alignment Measures in Biological and Artificial Neural Networks](https://arxiv.org/abs/2405.01012)**<br><sub>Murphy et al. · Re-Align Workshop at ICLR 2024</sub> | Shows that biased CKA is inflated when features outnumber inputs. | <a href="https://github.com/Alxmrphi/correcting_CKA_alignment"><img alt="Code" src="https://img.shields.io/github/stars/Alxmrphi/correcting_CKA_alignment?style=flat-square&logo=github&label=code&color=5B7FA3"></a> |
+| **[Correcting Biased Centered Kernel Alignment Measures in Biological and Artificial Neural Networks](https://arxiv.org/abs/2405.01012)**<br><sub>Murphy et al. · Re-Align Workshop at ICLR 2024</sub> | Shows that biased CKA is inflated when features outnumber samples. | <a href="https://github.com/Alxmrphi/correcting_CKA_alignment"><img alt="Code" src="https://img.shields.io/github/stars/Alxmrphi/correcting_CKA_alignment?style=flat-square&logo=github&label=code&color=5B7FA3"></a> |
 | **[Universal Neurons in GPT2 Language Models](https://arxiv.org/abs/2401.12181)**<br><sub>Gurnee et al. · arXiv 2024</sub> | A small minority of neurons recur across GPT-2 models trained from different seeds. | <a href="https://github.com/wesg52/universal-neurons"><img alt="Code" src="https://img.shields.io/github/stars/wesg52/universal-neurons?style=flat-square&logo=github&label=code&color=5B7FA3"></a> |
 | **[Quantifying Feature Space Universality Across Large Language Models via Sparse Autoencoders](https://arxiv.org/abs/2410.06981)**<br><sub>Lan et al. · arXiv 2024</sub> | Sparse autoencoder features show similar spatial relations across language models. | <a href="https://github.com/wlg1/univ_feat_geom"><img alt="Code" src="https://img.shields.io/github/stars/wlg1/univ_feat_geom?style=flat-square&logo=github&label=code&color=5B7FA3"></a> |
 | **[Representation Alignment Rests on Linear Structure](https://arxiv.org/abs/2605.28870)**<br><sub>Bangachev et al. · arXiv 2026</sub> | Sparse object and attribute representations often align better across modalities than dense ones. | <a href="https://github.com/BangachevKiril/L2PRH"><img alt="Code" src="https://img.shields.io/github/stars/BangachevKiril/L2PRH?style=flat-square&logo=github&label=code&color=5B7FA3"></a> |
 | **[Universal dimensions of visual representation](https://arxiv.org/abs/2408.12804)**<br><sub>Chen and Bonner · arXiv 2024</sub> | Many vision models share a small set of latent dimensions, which are also the most brain-aligned. | <a href="https://github.com/zche377/universal_dimensions"><img alt="Code" src="https://img.shields.io/github/stars/zche377/universal_dimensions?style=flat-square&logo=github&label=code&color=5B7FA3"></a> |
 | **[Characterizing universal object representations across vision models](https://arxiv.org/abs/2605.13675)**<br><sub>Mahner et al. · arXiv 2026</sub> | Compares decomposed object dimensions across trained and untrained vision models. | <a href="https://github.com/florianmahner/universal-representations"><img alt="Code" src="https://img.shields.io/github/stars/florianmahner/universal-representations?style=flat-square&logo=github&label=code&color=5B7FA3"></a> |
-| **[The indra representation hypothesis for multimodal alignment](https://arxiv.org/abs/2604.04496)**<br><sub>Lu et al. · NeurIPS 2025</sub> | Represents each input by its relations to all others. | <a href="https://github.com/Jianglin954/Indra"><img alt="Code" src="https://img.shields.io/github/stars/Jianglin954/Indra?style=flat-square&logo=github&label=code&color=5B7FA3"></a> |
+| **[The indra representation hypothesis for multimodal alignment](https://arxiv.org/abs/2604.04496)**<br><sub>Lu et al. · NeurIPS 2025</sub> | Represents each sample by its relations to all others. | <a href="https://github.com/Jianglin954/Indra"><img alt="Code" src="https://img.shields.io/github/stars/Jianglin954/Indra?style=flat-square&logo=github&label=code&color=5B7FA3"></a> |
 | **[Global Divergence, Local Convergence: Representation Geometry in SSMs and Transformers](https://arxiv.org/abs/2609.08692)**<br><sub>Ben-Artzy and Schwartz · arXiv 2026</sub> | Transformers and state-space models are similar locally but differ globally. | <a href="https://github.com/schwartz-lab-NLP/ssm-vs-transformer-geometry"><img alt="Code" src="https://img.shields.io/github/stars/schwartz-lab-NLP/ssm-vs-transformer-geometry?style=flat-square&logo=github&label=code&color=5B7FA3"></a> |
 | **[Shared Global and Local Geometry of Language Model Embeddings](https://arxiv.org/abs/2503.21073)**<br><sub>Lee et al. · arXiv 2025</sub> | Finds shared global and local representational structure in the embeddings of language models. |  |
-| **[Displacement Geometry Captures Platonic Shared Reality Across Models and Modalities](https://arxiv.org/abs/2609.24209)**<br><sub>Shang et al. · arXiv 2026</sub> | Differences between inputs can align across modalities more closely than the inputs themselves. | <a href="https://github.com/BreuerLabs/Platonic_Representation_Displacement"><img alt="Code" src="https://img.shields.io/github/stars/BreuerLabs/Platonic_Representation_Displacement?style=flat-square&logo=github&label=code&color=5B7FA3"></a> <a href="https://BreuerLabs.github.io/Platonic_Representation_Displacement"><img alt="Page" src="https://img.shields.io/badge/page-link-5B7FA3?style=flat-square"></a> |
+| **[Displacement Geometry Captures Platonic Shared Reality Across Models and Modalities](https://arxiv.org/abs/2609.24209)**<br><sub>Shang et al. · arXiv 2026</sub> | Differences between samples can align across modalities more closely than the samples themselves. | <a href="https://github.com/BreuerLabs/Platonic_Representation_Displacement"><img alt="Code" src="https://img.shields.io/github/stars/BreuerLabs/Platonic_Representation_Displacement?style=flat-square&logo=github&label=code&color=5B7FA3"></a> <a href="https://BreuerLabs.github.io/Platonic_Representation_Displacement"><img alt="Page" src="https://img.shields.io/badge/page-link-5B7FA3?style=flat-square"></a> |
 | **[Structural Learning and Integrative Decomposition of Multi-View Data](https://arxiv.org/abs/1707.06573)**<br><sub>Gaynanova and Li · Biometrics 2019</sub> | Separates what all views share from what only some of them share. |  |
 
 <div align="right"><a href="#contents">Back to contents</a></div>
 
 ### Representational convergence: evidence and factors (RQ2)
 
-The trend depends on the similarity measure, the models, and the inputs that are compared.
+The trend depends on the similarity measure, the models, and the data that are compared.
 
 | Paper | In one sentence | Links |
 |:--|:--|:--|
@@ -171,12 +171,12 @@ Shared representational structure may come from the underlying reality, from mea
 
 ### Applications
 
-Shared representational structure can be used to match inputs across models and to transfer interventions.
+Shared representational structure can be used to match samples across models and to transfer interventions.
 
 | Paper | In one sentence | Links |
 |:--|:--|:--|
-| **[Relative representations enable zero-shot latent space communication](https://arxiv.org/abs/2209.15430)**<br><sub>Moschella et al. · arXiv 2022</sub> | Describes inputs by their similarity to anchors, so that separate models can communicate. | <a href="https://github.com/lucmos/relreps"><img alt="Code" src="https://img.shields.io/github/stars/lucmos/relreps?style=flat-square&logo=github&label=code&color=5B7FA3"></a> |
-| **[ASIF: Coupled data turns unimodal models to multimodal without training](https://arxiv.org/abs/2210.01738)**<br><sub>Norelli et al. · NeurIPS 2023</sub> | Connects frozen encoders with paired inputs and no further training. | <a href="https://github.com/noranta4/ASIF"><img alt="Code" src="https://img.shields.io/github/stars/noranta4/ASIF?style=flat-square&logo=github&label=code&color=5B7FA3"></a> |
+| **[Relative representations enable zero-shot latent space communication](https://arxiv.org/abs/2209.15430)**<br><sub>Moschella et al. · arXiv 2022</sub> | Describes samples by their similarity to anchors, so that separate models can communicate. | <a href="https://github.com/lucmos/relreps"><img alt="Code" src="https://img.shields.io/github/stars/lucmos/relreps?style=flat-square&logo=github&label=code&color=5B7FA3"></a> |
+| **[ASIF: Coupled data turns unimodal models to multimodal without training](https://arxiv.org/abs/2210.01738)**<br><sub>Norelli et al. · NeurIPS 2023</sub> | Connects frozen encoders with image–caption pairs and no further training. | <a href="https://github.com/noranta4/ASIF"><img alt="Code" src="https://img.shields.io/github/stars/noranta4/ASIF?style=flat-square&logo=github&label=code&color=5B7FA3"></a> |
 | **[Harnessing the universal geometry of embeddings](https://arxiv.org/abs/2505.12540)**<br><sub>Jha et al. · NeurIPS 2025</sub> | Translates between text embedding spaces without paired data. | <a href="https://github.com/rjha18/vec2vec"><img alt="Code" src="https://img.shields.io/github/stars/rjha18/vec2vec?style=flat-square&logo=github&label=code&color=5B7FA3"></a> |
 | **[Shared Geometry As A Rosetta Stone: Cross-Modal Alignment Without Paired Data](https://arxiv.org/abs/2610.09411)**<br><sub>Schnaus et al. · arXiv 2026</sub> | Matches vision and language encoders without paired data. | <a href="https://github.com/dominik-schnaus/unpaired-rosetta"><img alt="Code" src="https://img.shields.io/github/stars/dominik-schnaus/unpaired-rosetta?style=flat-square&logo=github&label=code&color=5B7FA3"></a> <a href="https://dominik-schnaus.github.io/unpaired-rosetta"><img alt="Page" src="https://img.shields.io/badge/page-link-5B7FA3?style=flat-square"></a> |
 | **[Identifiable alignment of unpaired representations](https://arxiv.org/abs/2611.11460)**<br><sub>Syrota et al. · arXiv 2026</sub> | Asks when an alignment of unpaired representations is identifiable. | <a href="https://github.com/mustass/identifiable-alignment"><img alt="Code" src="https://img.shields.io/github/stars/mustass/identifiable-alignment?style=flat-square&logo=github&label=code&color=5B7FA3"></a> |
@@ -193,7 +193,7 @@ Shared representational structure can be used to match inputs across models and 
 | **[Platonic Task Arithmetic](https://arxiv.org/abs/2610.00929)**<br><sub>Park and Cho · arXiv 2026</sub> | Builds transferable descriptions of task edits. | <a href="https://github.com/jhpark-ai/Platonic-Task-Arithmetic"><img alt="Code" src="https://img.shields.io/github/stars/jhpark-ai/Platonic-Task-Arithmetic?style=flat-square&logo=github&label=code&color=5B7FA3"></a> |
 | **[Functional alignment can mislead: Examining model stitching](https://proceedings.mlr.press/v267/smith25a.html)**<br><sub>Smith et al. · ICML 2025</sub> | Shows that success after stitching two models can mislead. |  |
 | **[On the Opportunities and Challenges of Prefill-to-Autoregressive Cross-Model Transfer](https://arxiv.org/abs/2611.06976)**<br><sub>Shen et al. · arXiv 2026</sub> | Some gains from cross-model transfer survive an uninformative sender. | <a href="https://github.com/zhenyi4/platour"><img alt="Code" src="https://img.shields.io/github/stars/zhenyi4/platour?style=flat-square&logo=github&label=code&color=5B7FA3"></a> |
-| **[When Does Latent Communication Pay? A Causal Audit of Relayed KV Caches in Multi-Agent LLMs](https://arxiv.org/abs/2608.04893)**<br><sub>Cheng et al. · arXiv 2026</sub> | Audits relayed key-value caches by swapping in the cache of another input. |  |
+| **[When Does Latent Communication Pay? A Causal Audit of Relayed KV Caches in Multi-Agent LLMs](https://arxiv.org/abs/2608.04893)**<br><sub>Cheng et al. · arXiv 2026</sub> | Audits relayed key-value caches by swapping in the cache of another sample. |  |
 
 <div align="right"><a href="#contents">Back to contents</a></div>
 
@@ -233,7 +233,7 @@ Many papers on the hypothesis measure alignment in the same way, so their number
 |:--|:--|:--|
 | [Huh et al. (2024)](https://arxiv.org/abs/2405.07987), App. C.2 | Language and vision models of different performance | Overlap rises with language performance and reaches about 0.16 |
 | [Gröger et al. (2026)](https://arxiv.org/abs/2602.14486), Table 2 | Calibration against shuffled pairs | The correlation with performance rank stays at 0.84 for overlap and falls from 0.86 to 0.45 for CKA |
-| [Koepke et al. (2026)](https://arxiv.org/abs/2604.18572), Figs. 2 and 7 | Gallery size, newer models | Overlap falls from 0.135 with 1,024 inputs to 0.008 with 15 million |
+| [Koepke et al. (2026)](https://arxiv.org/abs/2604.18572), Figs. 2 and 7 | Gallery size, newer models | Overlap falls from 0.135 with 1,024 samples to 0.008 with 15 million |
 | [You et al. (2026)](https://arxiv.org/abs/2609.27252), Fig. 2 | Neighbors or spanning trees | The two calibrated scores have a rank correlation of 0.97 |
 | [Shi et al. (2026)](https://arxiv.org/abs/2610.20286), Table F.2 | Choice of layers within a family | After calibration, the size trend of CKA falls from 0.89 to −0.02 for BLOOMZ |
 | [Balestriero and LeCun (2026b)](https://arxiv.org/abs/2610.39302), Table 16 | Objective of the language encoder | A 109M text encoder reaches 0.184 with DINOv2-B and 0.197 with DINOv2-g |
@@ -254,7 +254,7 @@ The panels below redraw results from these and two related papers. The alignment
 <tr>
 <td valign="top"><b>The trend depends on the measure.</b> <a href="https://arxiv.org/abs/2602.14486">Gröger et al. (2026)</a> calibrate scores against shuffled pairs. The correlation with language performance then weakens for CKA and persists for local neighborhoods.</td>
 <td valign="top"><b>It also depends on the model family.</b> <a href="https://arxiv.org/abs/2610.20286">Shi et al. (2026)</a> find that the size trend of CKA disappears after calibration in some families and persists in others.</td>
-<td valign="top"><b>A larger gallery asks a harder question.</b> <a href="https://arxiv.org/abs/2604.18572">Koepke et al. (2026)</a> find that overlap at ten neighbors (solid) falls as the gallery, the set of inputs searched for neighbors, grows, whereas overlap within the nearest 1% (dashed) stays stable. Values are read from their plot.</td>
+<td valign="top"><b>A larger gallery asks a harder question.</b> <a href="https://arxiv.org/abs/2604.18572">Koepke et al. (2026)</a> find that overlap at ten neighbors (solid) falls as the gallery, the set of samples searched for neighbors, grows, whereas overlap within the nearest 1% (dashed) stays stable. Values are read from their plot.</td>
 </tr>
 <tr>
 <td width="33%"><img src="assets/figures/bench_size.png" alt="Published overlap against model size for dense and sparse models"></td>
@@ -281,7 +281,7 @@ The survey relies on published results wherever they exist. We ran a few small c
 <tr>
 <td valign="top"><b>References for raw scores.</b> In line with Gröger et al., shuffled pairs already reach a CKA of 0.18, against 0.39 for true pairs. Untrained pairs reach an overlap of 0.02, as <a href="https://arxiv.org/abs/2611.12869">Herbst et al. (2026)</a> report.</td>
 <td valign="top"><b>Trend with size.</b> In line with Gröger et al. and Shi et al., calibration lowers the rank correlation with size from 0.74 to 0.36 for CKA and leaves it at 0.70 for overlap. Among the 14 models with at least 7B parameters, the trend for overlap is flat (ρ = 0.07).</td>
-<td valign="top"><b>Gallery size.</b> As Koepke et al. first reported, overlap at ten neighbors falls in a larger gallery (from 0.22 to 0.10 between 256 and 4,096 inputs), and overlap within the nearest 1% stays between 0.14 and 0.18.</td>
+<td valign="top"><b>Gallery size.</b> As Koepke et al. first reported, overlap at ten neighbors falls in a larger gallery (from 0.22 to 0.10 between 256 and 4,096 samples), and overlap within the nearest 1% stays between 0.14 and 0.18.</td>
 </tr>
 <tr>
 <td width="33%"><img src="assets/figures/core.png" alt="Share of neighbor links common to all models in a group"></td>
