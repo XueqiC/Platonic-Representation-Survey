@@ -5,8 +5,8 @@
 
 **Xueqi Cheng** and **Yushun Dong** · Florida State University
 
-![Papers](https://img.shields.io/badge/papers-92-5B7FA3?style=flat-square)
-![With code](https://img.shields.io/badge/with_code-57-5F9072?style=flat-square)
+![Papers](https://img.shields.io/badge/papers-93-5B7FA3?style=flat-square)
+![With code](https://img.shields.io/badge/with_code-58-5F9072?style=flat-square)
 ![Contributions welcome](https://img.shields.io/badge/contributions-welcome-B9755A?style=flat-square)
 
 [Papers](#papers) · [Shared benchmark](#what-the-studies-report-on-a-shared-benchmark) · [Supplementary checks](#supplementary-checks) · [Reproduce](#reproduce) · [Contribute](#contribute) · [Cite](#cite)
@@ -32,7 +32,7 @@ We follow the terms of the literature. **Representational structure** is the set
 | [Representational convergence: explanations (RQ2)](#representational-convergence-explanations-rq2) | Shared data, shared tasks, capacity, and training dynamics can each lead to alignment, under different assumptions. | 16 |
 | [Representational convergence: other domains (RQ2)](#representational-convergence-other-domains-rq2) | Life events, chess, brains, materials, medicine, and astronomy offer independent tests of the hypothesis. | 12 |
 | [Interpretations of convergence (RQ3)](#interpretations-of-convergence-rq3) | Shared representational structure may come from the underlying reality, from human experience, from language, or from the environment and goals of the learner. | 7 |
-| [Applications](#applications) | Shared representational structure can be used to match samples across models and to transfer interventions. | 19 |
+| [Applications](#applications) | Shared representational structure can be used to match samples across models and to transfer interventions. | 20 |
 | [Related surveys](#related-surveys) | Reviews of representational alignment and similarity measures. | 3 |
 | [Datasets behind the shared benchmark](#datasets-behind-the-shared-benchmark) | Image and caption sources for the shared benchmark. | 2 |
 
@@ -177,6 +177,7 @@ Shared representational structure can be used to match samples across models and
 |:--|:--|:--|
 | **[Relative representations enable zero-shot latent space communication](https://arxiv.org/abs/2209.15430)**<br><sub>Moschella et al. · arXiv 2022</sub> | Describes samples by their similarity to anchors, so that separate models can communicate. | <a href="https://github.com/lucmos/relreps"><img alt="Code" src="https://img.shields.io/github/stars/lucmos/relreps?style=flat-square&logo=github&label=code&color=5B7FA3"></a> |
 | **[ASIF: Coupled data turns unimodal models to multimodal without training](https://arxiv.org/abs/2210.01738)**<br><sub>Norelli et al. · NeurIPS 2023</sub> | Connects frozen encoders with image–caption pairs and no further training. | <a href="https://github.com/noranta4/ASIF"><img alt="Code" src="https://img.shields.io/github/stars/noranta4/ASIF?style=flat-square&logo=github&label=code&color=5B7FA3"></a> |
+| **[With Limited Data for Multimodal Alignment, Let the STRUCTURE Guide You](https://arxiv.org/abs/2506.16895)**<br><sub>Gröger et al. · NeurIPS 2025</sub> | Links frozen encoders with little paired data and finds that layers with higher mutual *k*-NN overlap work better. | <a href="https://github.com/mlbio-epfl/STRUCTURE"><img alt="Code" src="https://img.shields.io/github/stars/mlbio-epfl/STRUCTURE?style=flat-square&logo=github&label=code&color=5B7FA3"></a> <a href="https://brbiclab.epfl.ch/projects/structure"><img alt="Page" src="https://img.shields.io/badge/page-link-5B7FA3?style=flat-square"></a> |
 | **[Harnessing the universal geometry of embeddings](https://arxiv.org/abs/2505.12540)**<br><sub>Jha et al. · NeurIPS 2025</sub> | Translates between text embedding spaces without paired data. | <a href="https://github.com/rjha18/vec2vec"><img alt="Code" src="https://img.shields.io/github/stars/rjha18/vec2vec?style=flat-square&logo=github&label=code&color=5B7FA3"></a> |
 | **[Shared Geometry As A Rosetta Stone: Cross-Modal Alignment Without Paired Data](https://arxiv.org/abs/2610.09411)**<br><sub>Schnaus et al. · arXiv 2026</sub> | Matches vision and language encoders without paired data. | <a href="https://github.com/dominik-schnaus/unpaired-rosetta"><img alt="Code" src="https://img.shields.io/github/stars/dominik-schnaus/unpaired-rosetta?style=flat-square&logo=github&label=code&color=5B7FA3"></a> <a href="https://dominik-schnaus.github.io/unpaired-rosetta"><img alt="Page" src="https://img.shields.io/badge/page-link-5B7FA3?style=flat-square"></a> |
 | **[Identifiable alignment of unpaired representations](https://arxiv.org/abs/2611.11460)**<br><sub>Syrota et al. · arXiv 2026</sub> | Asks when an alignment of unpaired representations is identifiable. | <a href="https://github.com/mustass/identifiable-alignment"><img alt="Code" src="https://img.shields.io/github/stars/mustass/identifiable-alignment?style=flat-square&logo=github&label=code&color=5B7FA3"></a> |
@@ -291,7 +292,7 @@ The survey relies on published results wherever they exist. We ran a few small c
 <tr>
 <td valign="top"><b>Beyond pairwise alignment.</b> Published comparisons mostly report pairs. A vision model and a language model share 13.3% of the edges in their nearest-neighbor graphs, whereas 12 models from different families share only 1.6%. Dashed lines show the average pair.</td>
 <td valign="top"><b>Rewritten captions.</b> In line with Kutlu, nouns alone keep 67% of the overlap above chance, and captions without nouns keep 25%.</td>
-<td valign="top"><b>A different use of layers.</b> When a linear map only has to retrieve the matching image, the most aligned layers reach a recall at 10 of 40%, close to 41% for the best layers in hindsight.</td>
+<td valign="top"><b>Usefulness may depend on the task.</b> When a linear map only has to retrieve the matching image, the most aligned layers reach a recall at 10 of 40%, close to 41% for the best layers in hindsight.</td>
 </tr>
 </table>
 

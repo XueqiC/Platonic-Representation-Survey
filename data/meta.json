@@ -143,6 +143,12 @@
   "venue": "Biometrics 2019",
   "url": "https://arxiv.org/abs/1707.06573"
  },
+ "groger2025limiteddata": {
+  "title": "With Limited Data for Multimodal Alignment, Let the STRUCTURE Guide You",
+  "authors": "Gröger et al.",
+  "venue": "NeurIPS 2025",
+  "url": "https://arxiv.org/abs/2506.16895"
+ },
  "groger2026revisitingplatonic": {
   "title": "Revisiting the Platonic Representation Hypothesis: An Aristotelian View",
   "authors": "Gröger et al.",

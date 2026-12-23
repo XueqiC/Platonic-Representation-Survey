@@ -68,7 +68,7 @@ The survey relies on published results wherever they exist. We ran a few small c
 <tr>
 <td valign="top"><b>Beyond pairwise alignment.</b> Published comparisons mostly report pairs. A vision model and a language model share {pair} of the edges in their nearest-neighbor graphs, whereas {size} models from different families share only {all}. Dashed lines show the average pair.</td>
 <td valign="top"><b>Rewritten captions.</b> In line with Kutlu, nouns alone keep {nouns} of the overlap above chance, and captions without nouns keep {no_nouns}.</td>
-<td valign="top"><b>A different use of layers.</b> When a linear map only has to retrieve the matching image, the most aligned layers reach a recall at 10 of {aligned}, close to {best} for the best layers in hindsight.</td>
+<td valign="top"><b>Usefulness may depend on the task.</b> When a linear map only has to retrieve the matching image, the most aligned layers reach a recall at 10 of {aligned}, close to {best} for the best layers in hindsight.</td>
 </tr>
 </table>
 

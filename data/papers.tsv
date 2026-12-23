@@ -69,6 +69,7 @@ Interpretations of convergence (RQ3)	bosch2026umweltrepresentation	Argues that s
 Interpretations of convergence (RQ3)	levine2025cave	An essay on what language models can learn from human descriptions of the world.		
 Applications	moschella2022relativerepresentations	Describes samples by their similarity to anchors, so that separate models can communicate.	https://github.com/lucmos/relreps	
 Applications	norelli2023asif	Connects frozen encoders with image–caption pairs and no further training.	https://github.com/noranta4/ASIF	
+Applications	groger2025limiteddata	Links frozen encoders with little paired data and finds that layers with higher mutual *k*-NN overlap work better.	https://github.com/mlbio-epfl/STRUCTURE	https://brbiclab.epfl.ch/projects/structure
 Applications	jha2025harnessinguniversal	Translates between text embedding spaces without paired data.	https://github.com/rjha18/vec2vec	
 Applications	schnaus2026sharedgeometry	Matches vision and language encoders without paired data.	https://github.com/dominik-schnaus/unpaired-rosetta	https://dominik-schnaus.github.io/unpaired-rosetta
 Applications	syrota2026identifiablealignment	Asks when an alignment of unpaired representations is identifiable.	https://github.com/mustass/identifiable-alignment	
