@@ -58,5 +58,10 @@ for _, q in p.groupby(["language", "vision"]):
     rows.append(dict(aligned=q.r10[q["align"].idxmax()], best=q.r10.max(), last=last.r10))
 out["layers"] = pd.DataFrame(rows).mean().to_dict()
 
+m = pd.read_csv(R / "results/multilingual.csv")
+m = m[m.model.eq("group")].set_index(["dataset", "language"])
+out["multilingual"] = dict(wit=m.overlap["wit", "en"], wit_all=m.all_twelve["wit", "en"], english_all=m.all_twelve["xm", "en"],
+                           **{n: m.overlap["xm", c] for n, c in (("english", "en"), ("spanish", "es"), ("hindi", "hi"), ("swahili", "sw"))})
+
 (R / "results/summary.json").write_text(json.dumps(out, indent=1, default=float) + "\n")
 print(json.dumps(out, indent=1, default=float))

@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from prh_common.panel import LANGUAGE, VISION, short
 PUBLISHED = ["calibration_measure", "calibration_family", "bench_levels", "bench_size", "bench_candidates", "content_coco", "use_transfer"]
-CHECKS = ["groups_shared", "groups_recur", "swap_control", "content_wit", "use_retrieval", "metric_null", "metric_trend", "bench_gallery"]
+CHECKS = ["groups_shared", "groups_recur", "swap_control", "content_wit", "use_retrieval", "metric_null", "metric_trend", "bench_gallery", "multilingual"]
 PANELS = PUBLISHED + CHECKS
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 ap.add_argument("out", type=Path); ap.add_argument("--results", type=Path, default=ROOT / "results")
@@ -162,6 +162,24 @@ def groups_shared():
     ax.set_xlabel("Number of models", labelpad=2); ax.set_ylabel("Shared edges", labelpad=2)
     fig.legend([mk("^", CORAL, CORAL_E), mk("s", GREEN, GREEN_E), mk("o", BLUE, BLUE_E), Patch(facecolor=BLUE, alpha=.75, lw=0)], ["Vision", "Language", "Both", "Simulated"], loc="upper center", bbox_to_anchor=(.54, 1.01), ncol=4, columnspacing=.8, handletextpad=.2, handlelength=1.2, fontsize=FS - 1)
     save(fig, "groups_shared")
+
+
+def multilingual():
+    """Overlap on the same images with captions in six languages, next to English captions on WIT."""
+    d = pd.read_csv(RES / "multilingual.csv"); d = d[d.model.ne("group")]
+    fig, ax = axes(3.08, 1.5, .47, .02, .32, .24); ax.grid(axis="y", color=GRID, lw=.6)
+    names = [("wit", "en", "English\n(WIT)")] + [("xm", c, n) for c, n in zip(("en", "es", "de", "zh", "hi", "sw"), ("English", "Spanish", "German", "Chinese", "Hindi", "Swahili"))]
+    for i, (s, c, n) in enumerate(names):
+        g = d[(d.dataset == s) & (d.language == c)].sort_values("overlap"); face, edge = (GRAY, GRAY_E) if s == "wit" else (BLUE, BLUE_E)
+        ax.bar(i, g.overlap.mean(), width=.7, color=face, edgecolor=edge, lw=.8); print("multilingual", s, c, g.overlap.mean().round(3), g.shuffled.mean().round(3), g.set_index("model").overlap.round(3).to_dict())
+        x, z = i + np.linspace(-.23, .23, len(g)), g.model.eq("bloomz-7b1").to_numpy()
+        ax.plot(x[~z], g.overlap[~z], ls="", marker="o", ms=2.8, mfc="white", mec=edge, mew=.7, zorder=3)
+        ax.plot(x[z], g.overlap[z], ls="", marker="D", ms=3.2, mfc=CORAL, mec=CORAL_E, mew=.7, zorder=4)
+        ax.plot([i - .35, i + .35], [g.shuffled.mean()] * 2, color=INK, lw=1, ls=(0, (2, 1)), zorder=4)
+    ax.set_xticks(range(len(names)), [n for *_, n in names], fontsize=FS - 2.4); ax.tick_params(axis="x", length=0); ax.set_xlim(-.5, len(names) - .5)
+    ax.set_ylim(0, .2); ax.set_yticks([0, .05, .1, .15, .2], ["0", "0.05", "0.10", "0.15", "0.20"]); ax.set_ylabel("10-NN overlap", labelpad=1)
+    fig.legend([mk("D", CORAL, CORAL_E), mk("o", "white", BLUE_E), Line2D([], [], color=INK, lw=1, ls=(0, (2, 1)))], ["BLOOMZ", "Other models", "Shuffled pairs"], loc="upper center", bbox_to_anchor=(.55, 1.01), ncol=3, columnspacing=.9, handletextpad=.3, handlelength=1.4, fontsize=FS - 1)
+    save(fig, "multilingual")
 
 
 def groups_recur():

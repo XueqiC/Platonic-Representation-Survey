@@ -70,7 +70,7 @@ Representational convergence: other domains (RQ2)	li2025platonicrepresentation	A
 Representational convergence: other domains (RQ2)	universetbd2025platonicuniverse	In astronomy, models with stronger local alignment can also predict physical properties better.	https://github.com/UniverseTBD/platonic-universe	
 Representational convergence: other domains (RQ2)	duraphe2026sharedgeometry	A linear predictor of redshift fitted on one survey fails on another.	https://anonymous.4open.science/r/hidden-topology-3DC3/	
 Representational convergence: other domains (RQ2)	xie2026sensorimotoralignment	Measures how well a robot model's sensory representation matches the geometry of motion, and relates this to task success.	https://github.com/yunfeixie233/sensorimotor-alignment	https://yunfeixie233.github.io/s2
-Interpretations of convergence (RQ3)	wang2025wordsthat	Prompts that ask a language model to see or hear bring it closer to vision or audio models.	https://github.com/sophicle/sensory	
+Interpretations of convergence (RQ3)	wang2025wordsthat	A prompt that asks a language model to see or hear brings it closer to vision or audio models through the text that it then generates.	https://github.com/sophicle/sensory	
 Interpretations of convergence (RQ3)	kutlu2026convergingrepresentations	Object nouns account for most of the alignment that words add to a skeleton of mainly function words.	https://github.com/fatihkutlu/converging-representations	
 Interpretations of convergence (RQ3)	kutlu2026platonicrepresentations	Corrects alignment estimates for variation among captions of the same image.	https://github.com/fatihkutlu/lossy-platonic-alignment	
 Interpretations of convergence (RQ3)	ramidi2026representationalalignment	Explains shared semantic relations by patterns in human experience, not by a fundamental level of reality.		
@@ -102,5 +102,6 @@ Applications	cheng2026latentaudit	Audits relayed key-value caches by swapping in
 Related surveys	sucholutsky2023gettingaligned	Gives a common language for representational alignment across fields.		
 Related surveys	klabunde2025similarity	Reviews functional and representational similarity measures.	https://github.com/mklabunde/resi	
 Related surveys	lu2025alignmentreview	Reviews the potential of foundation models for multimodal alignment.	https://github.com/Jianglin954/Representation-Alignment-Survey	
-Datasets behind the shared benchmark	srinivasan2021	Wikipedia-based image-text pairs. The shared benchmark uses 1,024 of them.	https://github.com/google-research-datasets/wit	
-Datasets behind the shared benchmark	onoe2024	Long and detailed human descriptions of images.		https://google.github.io/docci
+Datasets	srinivasan2021	Wikipedia-based image-text pairs. The shared benchmark uses 1,024 of them.	https://github.com/google-research-datasets/wit	
+Datasets	onoe2024	Long and detailed human descriptions of images.		https://google.github.io/docci
+Datasets	thapliyal2022	3,600 images with human captions in 36 languages, written separately in each language.		https://google.github.io/crossmodal-3600/

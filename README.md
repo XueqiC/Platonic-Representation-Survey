@@ -5,7 +5,7 @@
 
 **Xueqi Cheng** and **Yushun Dong** · Florida State University
 
-![Papers](https://img.shields.io/badge/papers-105-5B7FA3?style=flat-square)
+![Papers](https://img.shields.io/badge/papers-106-5B7FA3?style=flat-square)
 ![With code](https://img.shields.io/badge/with_code-62-5F9072?style=flat-square)
 ![Contributions welcome](https://img.shields.io/badge/contributions-welcome-B9755A?style=flat-square)
 
@@ -34,7 +34,7 @@ We follow the terms of the literature. **Representational structure** is the set
 | [Interpretations of convergence (RQ3)](#interpretations-of-convergence-rq3) | Shared representational structure may come from the underlying reality, from human experience, from language, or from the environment and goals of the learner. | 7 |
 | [Applications](#applications) | Shared representational structure can be used to match samples across models and to transfer interventions. | 22 |
 | [Related surveys](#related-surveys) | Reviews of representational alignment and similarity measures. | 3 |
-| [Datasets behind the shared benchmark](#datasets-behind-the-shared-benchmark) | Image and caption sources for the shared benchmark. | 2 |
+| [Datasets](#datasets) | Image and caption sources for the shared benchmark and for our checks. | 3 |
 
 ## Papers
 
@@ -169,7 +169,7 @@ Shared representational structure may come from the underlying reality, from hum
 
 | Paper | In one sentence | Links |
 |:--|:--|:--|
-| **[Words That Make Language Models Perceive](https://arxiv.org/abs/2510.02425)**<br><sub>Wang et al. · arXiv 2025</sub> | Prompts that ask a language model to see or hear bring it closer to vision or audio models. | <a href="https://github.com/sophicle/sensory"><img alt="Code" src="https://img.shields.io/github/stars/sophicle/sensory?style=flat-square&logo=github&label=code&color=5B7FA3"></a> |
+| **[Words That Make Language Models Perceive](https://arxiv.org/abs/2510.02425)**<br><sub>Wang et al. · arXiv 2025</sub> | A prompt that asks a language model to see or hear brings it closer to vision or audio models through the text that it then generates. | <a href="https://github.com/sophicle/sensory"><img alt="Code" src="https://img.shields.io/github/stars/sophicle/sensory?style=flat-square&logo=github&label=code&color=5B7FA3"></a> |
 | **[What Do Converging Representations Share? A Channel-Theoretic Content Decomposition of Cross-Modal Alignment](https://arxiv.org/abs/2612.08354)**<br><sub>Kutlu · arXiv 2026</sub> | Object nouns account for most of the alignment that words add to a skeleton of mainly function words. | <a href="https://github.com/fatihkutlu/converging-representations"><img alt="Code" src="https://img.shields.io/github/stars/fatihkutlu/converging-representations?style=flat-square&logo=github&label=code&color=5B7FA3"></a> |
 | **[Platonic Representations under Lossy Observations: Reliability-Corrected Estimation of Cross-Modal Alignment](https://arxiv.org/abs/2611.37526)**<br><sub>Kutlu · arXiv 2026</sub> | Corrects alignment estimates for variation among captions of the same image. | <a href="https://github.com/fatihkutlu/lossy-platonic-alignment"><img alt="Code" src="https://img.shields.io/github/stars/fatihkutlu/lossy-platonic-alignment?style=flat-square&logo=github&label=code&color=5B7FA3"></a> |
 | **[The Representational Alignment Hypothesis: Evidence for and Consequences of Invariant Semantic Structure Across Embedding Modalities](https://arxiv.org/abs/2602.16584)**<br><sub>Ramidi and Scharp · arXiv 2026</sub> | Explains shared semantic relations by patterns in human experience, not by a fundamental level of reality. |  |
@@ -222,14 +222,15 @@ Reviews of representational alignment and similarity measures.
 
 <div align="right"><a href="#contents">Back to contents</a></div>
 
-### Datasets behind the shared benchmark
+### Datasets
 
-Image and caption sources for the shared benchmark.
+Image and caption sources for the shared benchmark and for our checks.
 
 | Paper | In one sentence | Links |
 |:--|:--|:--|
 | **[WIT: Wikipedia-based Image Text Dataset for Multimodal Multilingual Machine Learning](https://arxiv.org/abs/2103.01913)**<br><sub>Srinivasan et al. · arXiv 2021</sub> | Wikipedia-based image-text pairs. The shared benchmark uses 1,024 of them. | <a href="https://github.com/google-research-datasets/wit"><img alt="Code" src="https://img.shields.io/github/stars/google-research-datasets/wit?style=flat-square&logo=github&label=code&color=5B7FA3"></a> |
 | **[DOCCI: Descriptions of Connected and Contrasting Images](https://arxiv.org/abs/2404.19753)**<br><sub>Onoe et al. · arXiv 2024</sub> | Long and detailed human descriptions of images. | <a href="https://google.github.io/docci"><img alt="Page" src="https://img.shields.io/badge/page-link-5B7FA3?style=flat-square"></a> |
+| **[Crossmodal-3600: A Massively Multilingual Multimodal Evaluation Dataset](https://aclanthology.org/2022.emnlp-main.45/)**<br><sub>Thapliyal et al. · EMNLP 2022</sub> | 3,600 images with human captions in 36 languages, written separately in each language. | <a href="https://google.github.io/crossmodal-3600/"><img alt="Page" src="https://img.shields.io/badge/page-link-5B7FA3?style=flat-square"></a> |
 
 <div align="right"><a href="#contents">Back to contents</a></div>
 
@@ -321,6 +322,15 @@ The survey relies on published results wherever they exist. We ran a few small c
 </tr>
 </table>
 
+**Another dataset and other languages.** The checks above use one set of English captions. [Crossmodal-3600](https://aclanthology.org/2022.emnlp-main.45/) has human captions of the same images in 36 languages, so we repeat the main comparison on 1,024 of its images with seven language models and five vision transformers.
+
+<table>
+<tr>
+<td width="50%"><img src="assets/figures/multilingual.png" alt="Overlap between vision and language models for captions in six languages"></td>
+<td width="50%" valign="top">With English captions, the results are close to those of the same models on WIT: the mean overlap is 0.15 rather than 0.13, and all twelve models share 1.3% rather than 1.6% of the edges. Overlap ranges from 0.16 for Spanish to 0.07 for Swahili. BLOOMZ was trained on Spanish, Chinese, Hindi, and Swahili but not on German. It has the highest overlap of the seven models for these four languages and the lowest for German, a pattern that we noticed only after seeing the results. The captions of an image are not translations of each other, so this check cannot separate the effect of the language from that of the captions.</td>
+</tr>
+</table>
+
 > **Correction (December 23, 2026).** An earlier version of this page read the small shared fraction as a sign that groups share little. The simulations show that this conclusion does not follow.
 
 All scores are in [`results/`](results), and `scripts/summarize.py` computes the numbers in this section from them.
@@ -343,12 +353,16 @@ for task in scores core gallery rewrites mapping recurrence common_edges swaps; 
 done
 python -m prh_common.simulate --core results/core.csv --out results
 
+# Captions in six languages (captions.jsonl and the images come from the Crossmodal-3600 page)
+python -m prh_common.multilingual extract --data data/xm3600 --images data/xm3600/images --features features
+python -m prh_common.multilingual analyze --features features --out results
+
 # 3. Numbers and panels of the paper
 python scripts/summarize.py
 python scripts/make_figures.py figures
 ```
 
-Finished feature files are skipped, so an interrupted run can be restarted with the same command. The models are listed in [`prh_common/panel.py`](prh_common/panel.py), and the image and caption pairs come from [`minhuh/prh`](https://huggingface.co/datasets/minhuh/prh).
+Finished feature files are skipped, so an interrupted run can be restarted with the same command. The models are listed in [`prh_common/panel.py`](prh_common/panel.py), and the image and caption pairs come from [`minhuh/prh`](https://huggingface.co/datasets/minhuh/prh). The multilingual captions and their images come from [Crossmodal-3600](https://google.github.io/crossmodal-3600/).
 
 | File | Purpose |
 |:--|:--|
@@ -356,6 +370,7 @@ Finished feature files are skipped, so an interrupted run can be restarted with 
 | `prh_common/metrics.py` | Mutual nearest neighbors, linear CKA, and debiased CKA |
 | `prh_common/analyze.py` | The eight analyses, including shuffled baselines that repeat the layer search |
 | `prh_common/simulate.py` | Simulated groups of models that share one common part and differ by noise |
+| `prh_common/multilingual.py` | The check on Crossmodal-3600 with captions in six languages |
 | `prh_common/data.py` | Loading the pairs and rewriting the captions |
 | `data/papers.tsv`, `data/meta.json` | The paper list behind this page |
 | `data/published_*.csv` | Values taken from published tables, text, and figures, with their sources |

@@ -16,7 +16,7 @@ INTRO = {
     "Interpretations of convergence (RQ3)": "Shared representational structure may come from the underlying reality, from human experience, from language, or from the environment and goals of the learner.",
     "Applications": "Shared representational structure can be used to match samples across models and to transfer interventions.",
     "Related surveys": "Reviews of representational alignment and similarity measures.",
-    "Datasets behind the shared benchmark": "Image and caption sources for the shared benchmark.",
+    "Datasets": "Image and caption sources for the shared benchmark and for our checks.",
 }
 slug = lambda s: re.sub(r"[^a-z0-9 -]", "", s.lower()).replace(" ", "-")
 esc = lambda s: s.replace("|", "\\|")
@@ -50,7 +50,8 @@ bench = (R / "scripts/benchmark.template.md").read_text(encoding="utf-8").strip(
     cka_raw=f2(k["cka"]["size_raw"]), cka_cal=f2(k["cka"]["size_calibrated"]), mknn_cal=f2(k["mknn"]["size_calibrated"]), n_big=k["mknn"]["n_from_7b"], mknn_big="ρ = " + f2(k["mknn"]["size_raw_from_7b"]),
     pair=pc1(k["core"]["pair"]), all=pc1(k["core"]["all"]), size=k["core"]["size"], sim_low=pc1(k["groups"]["sim_low"]), sim_high=pc1(k["groups"]["sim_high"]), **{x: pct(k["groups"][x]) for x in ("one", "many", "cross_one", "cross_many")},
     swap_trained=pct(k["swaps"]["trained"]), swap_untrained=pct(k["swaps"]["untrained"]), swap_wrong=pct(k["swaps"]["trained_wrong"]), **{x: pct(v) for x, v in k["rewrites"].items()},
-    **{x: f2(v) for x, v in k["gallery"].items()}, aligned=pct(k["layers"]["aligned"]), best=pct(k["layers"]["best"]))
+    **{x: f2(v) for x, v in k["gallery"].items()}, aligned=pct(k["layers"]["aligned"]), best=pct(k["layers"]["best"]),
+    **{"ml_" + x: (pc1 if x.endswith("all") else f2)(v) for x, v in k["multilingual"].items()})
 page = (R / "scripts/README.template.md").read_text(encoding="utf-8")
 out = page.replace("{{N}}", str(len(rows))).replace("{{NCODE}}", str(sum(bool(r["code"]) for r in rows))).replace("{{TOC}}", "\n".join(toc)).replace("{{PAPERS}}", "\n".join(body)).replace("{{BENCHMARK}}", bench)
 (R / "README.md").write_text(out, encoding="utf-8")

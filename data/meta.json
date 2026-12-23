@@ -473,6 +473,12 @@
   "venue": "arXiv 2026",
   "url": "https://arxiv.org/abs/2611.11460"
  },
+ "thapliyal2022": {
+  "title": "Crossmodal-3600: A Massively Multilingual Multimodal Evaluation Dataset",
+  "authors": "Thapliyal et al.",
+  "venue": "EMNLP 2022",
+  "url": "https://aclanthology.org/2022.emnlp-main.45/"
+ },
  "tjandrasuwita2025understandingemergence": {
   "title": "Understanding the emergence of multimodal representation alignment",
   "authors": "Tjandrasuwita et al.",

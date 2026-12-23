@@ -85,6 +85,15 @@ The survey relies on published results wherever they exist. We ran a few small c
 </tr>
 </table>
 
+**Another dataset and other languages.** The checks above use one set of English captions. [Crossmodal-3600]({thapliyal2022}) has human captions of the same images in 36 languages, so we repeat the main comparison on 1,024 of its images with seven language models and five vision transformers.
+
+<table>
+<tr>
+<td width="50%"><img src="assets/figures/multilingual.png" alt="Overlap between vision and language models for captions in six languages"></td>
+<td width="50%" valign="top">With English captions, the results are close to those of the same models on WIT: the mean overlap is {ml_english} rather than {ml_wit}, and all twelve models share {ml_english_all} rather than {ml_wit_all} of the edges. Overlap ranges from {ml_spanish} for Spanish to {ml_swahili} for Swahili. BLOOMZ was trained on Spanish, Chinese, Hindi, and Swahili but not on German. It has the highest overlap of the seven models for these four languages and the lowest for German, a pattern that we noticed only after seeing the results. The captions of an image are not translations of each other, so this check cannot separate the effect of the language from that of the captions.</td>
+</tr>
+</table>
+
 > **Correction (December 23, 2026).** An earlier version of this page read the small shared fraction as a sign that groups share little. The simulations show that this conclusion does not follow.
 
 All scores are in [`results/`](results), and `scripts/summarize.py` computes the numbers in this section from them.

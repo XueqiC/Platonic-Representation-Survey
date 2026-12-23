@@ -51,12 +51,16 @@ for task in scores core gallery rewrites mapping recurrence common_edges swaps; 
 done
 python -m prh_common.simulate --core results/core.csv --out results
 
+# Captions in six languages (captions.jsonl and the images come from the Crossmodal-3600 page)
+python -m prh_common.multilingual extract --data data/xm3600 --images data/xm3600/images --features features
+python -m prh_common.multilingual analyze --features features --out results
+
 # 3. Numbers and panels of the paper
 python scripts/summarize.py
 python scripts/make_figures.py figures
 ```
 
-Finished feature files are skipped, so an interrupted run can be restarted with the same command. The models are listed in [`prh_common/panel.py`](prh_common/panel.py), and the image and caption pairs come from [`minhuh/prh`](https://huggingface.co/datasets/minhuh/prh).
+Finished feature files are skipped, so an interrupted run can be restarted with the same command. The models are listed in [`prh_common/panel.py`](prh_common/panel.py), and the image and caption pairs come from [`minhuh/prh`](https://huggingface.co/datasets/minhuh/prh). The multilingual captions and their images come from [Crossmodal-3600](https://google.github.io/crossmodal-3600/).
 
 | File | Purpose |
 |:--|:--|
@@ -64,6 +68,7 @@ Finished feature files are skipped, so an interrupted run can be restarted with 
 | `prh_common/metrics.py` | Mutual nearest neighbors, linear CKA, and debiased CKA |
 | `prh_common/analyze.py` | The eight analyses, including shuffled baselines that repeat the layer search |
 | `prh_common/simulate.py` | Simulated groups of models that share one common part and differ by noise |
+| `prh_common/multilingual.py` | The check on Crossmodal-3600 with captions in six languages |
 | `prh_common/data.py` | Loading the pairs and rewriting the captions |
 | `data/papers.tsv`, `data/meta.json` | The paper list behind this page |
 | `data/published_*.csv` | Values taken from published tables, text, and figures, with their sources |
