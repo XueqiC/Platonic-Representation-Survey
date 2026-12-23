@@ -5,6 +5,18 @@
   "venue": "CoNLL 2021",
   "url": "https://arxiv.org/abs/2109.06129"
  },
+ "achara2026multiway": {
+  "title": "Multi-Way Representation Alignment",
+  "authors": "Achara et al.",
+  "venue": "ICML 2026",
+  "url": "https://arxiv.org/abs/2602.06205"
+ },
+ "anthonio2026fivearchitectures": {
+  "title": "Five Architectures, One Shared Space: Cross-Model Representational Alignment Without Weight Merging",
+  "authors": "Anthonio et al.",
+  "venue": "arXiv 2026",
+  "url": "https://arxiv.org/abs/2610.33495"
+ },
  "arasteh2026medicalfoundation": {
   "title": "Medical foundation models converge less under label supervision",
   "authors": "Arasteh et al.",
@@ -503,6 +515,12 @@
   "venue": "NeurIPS 2021",
   "url": "https://arxiv.org/abs/2110.14739"
  },
+ "wu2025semantichub": {
+  "title": "The Semantic Hub Hypothesis: Language Models Share Semantic Representations Across Languages and Modalities",
+  "authors": "Wu et al.",
+  "venue": "ICLR 2025",
+  "url": "https://arxiv.org/abs/2411.04986"
+ },
  "xie2026sensorimotoralignment": {
   "title": "Sensorimotor Alignment: A Platonic Proxy for Embodied Policy Success",
   "authors": "Xie et al.",
@@ -538,6 +556,12 @@
   "authors": "Zhang et al.",
   "venue": "arXiv 2026",
   "url": "https://arxiv.org/abs/2605.09352"
+ },
+ "zhou2026crosslingual": {
+  "title": "Cross-Lingual Alignment Without Joint Training: Do Monolingual Language Models Converge on Universal Representations?",
+  "authors": "Zhou et al.",
+  "venue": "arXiv 2026",
+  "url": "https://arxiv.org/abs/2608.27115"
  },
  "zimmermann2021contrastivelearning": {
   "title": "Contrastive learning inverts the data generating process",

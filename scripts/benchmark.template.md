@@ -61,15 +61,30 @@ The survey relies on published results wherever they exist. We ran a few small c
 <td valign="top"><b>Gallery size.</b> As Koepke et al. first reported, overlap at ten neighbors falls in a larger gallery (from {small} to {large} between 256 and 4,096 samples), and overlap within the nearest 1% stays between {low} and {high}.</td>
 </tr>
 <tr>
-<td width="33%"><img src="assets/figures/core.png" alt="Share of nearest-neighbor edges common to all models in a group"></td>
 <td width="33%"><img src="assets/figures/content_wit.png" alt="Share of the overlap kept after rewriting captions"></td>
 <td width="33%"><img src="assets/figures/use_retrieval.png" alt="Retrieval recall for three ways to choose layers"></td>
+<td width="33%"><img src="assets/figures/swap_control.png" alt="Retrieval recall with correct and wrong pairs for trained and untrained language models"></td>
 </tr>
 <tr>
-<td valign="top"><b>Beyond pairwise alignment.</b> Published comparisons mostly report pairs. A vision model and a language model share {pair} of the edges in their nearest-neighbor graphs, whereas {size} models from different families share only {all}. Dashed lines show the average pair.</td>
-<td valign="top"><b>Rewritten captions.</b> In line with Kutlu, nouns alone keep {nouns} of the overlap above chance, and captions without nouns keep {no_nouns}.</td>
+<td valign="top"><b>Rewritten captions.</b> In line with Kutlu, nouns alone keep {nouns} of the overlap above chance, and captions without nouns keep {no_nouns}. Captions with shuffled words also keep {shuffled}, so word choice matters more than word order.</td>
 <td valign="top"><b>Usefulness may depend on the task.</b> When a linear map only has to retrieve the matching image, the most aligned layers reach a recall at 10 of {aligned}, close to {best} for the best layers in hindsight.</td>
+<td valign="top"><b>What a control with wrong pairs shows.</b> Fitting the map on wrong pairs lowers recall from {swap_trained} to {swap_wrong}. The same happens for untrained language models, which start at {swap_untrained}. The control shows that a map needs the correct pairs, but not that training produced the alignment.</td>
 </tr>
 </table>
+
+**Groups of models.** Published comparisons mostly report pairs, but alignment between every pair does not show that a whole group shares the same representational structure.
+
+<table>
+<tr>
+<td width="50%"><img src="assets/figures/groups_shared.png" alt="Share of nearest-neighbor edges common to all models in a group, observed and simulated"></td>
+<td width="50%"><img src="assets/figures/groups_recur.png" alt="How often an edge that several families share recurs in a new family"></td>
+</tr>
+<tr>
+<td valign="top"><b>The shared fraction falls for any group.</b> A vision model and a language model share {pair} of the edges in their nearest-neighbor graphs, and {size} models from different families share {all}. This decrease alone says little, because every added model can only lower the fraction. Simulated models with one part common to all and independent noise share a similar {sim_low} to {sim_high} (bands).</td>
+<td valign="top"><b>Shared edges recur in new models.</b> An edge of one language model also occurs in a model of another family in {one} of cases, and an edge that six families share in {many}. From language to vision, the rate rises only from {cross_one} to {cross_many}.</td>
+</tr>
+</table>
+
+> **Correction (December 23, 2026).** An earlier version of this page read the small shared fraction as a sign that groups share little. The simulations show that this conclusion does not follow.
 
 All scores are in [`results/`](results), and `scripts/summarize.py` computes the numbers in this section from them.

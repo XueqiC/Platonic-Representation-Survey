@@ -31,6 +31,17 @@ c = pd.read_csv(R / "results/core.csv")
 c = c[c.pool.eq("Mixed")].groupby("size")[["all_models", "mean_cross"]].mean()
 out["core"] = dict(pair=c.all_models[2], all=c.all_models.iloc[-1], size=int(c.index[-1]), cross=c.mean_cross.iloc[-1])
 
+r = pd.read_csv(R / "results/recurrence.csv").groupby(["source", "target", "size"])[["shared", "kept"]].sum()
+r = r.kept / r.shared
+sim = pd.read_csv(R / "results/simulated_groups.csv").groupby("size").all_models.agg(["min", "max"]).iloc[-1]
+out["groups"] = dict(sim_low=sim["min"], sim_high=sim["max"], one=r["language", "language"].iloc[0], many=r["language", "language"].iloc[-1],
+                     cross_one=r["language", "vision"].iloc[0], cross_many=r["language", "vision"].iloc[-1])
+
+s = pd.read_csv(R / "results/swaps.csv")
+s = s[s.vision_trained]
+s = s.loc[s.groupby(["language", "vision", "language_trained"]).true.idxmax()].groupby("language_trained")[["true", "shuffled"]].mean()
+out["swaps"] = dict(trained=s.true[True], trained_wrong=s.shuffled[True], untrained=s.true[False], untrained_wrong=s.shuffled[False])
+
 g = pd.read_csv(R / "results/gallery.csv")
 g = g[~g.same_family & g.kind.eq("Language-vision")].groupby(["rule", "n"]).score.mean()
 out["gallery"] = dict(small=g["fixed"][256], large=g["fixed"][4096], low=g["scaled"].min(), high=g["scaled"].max())

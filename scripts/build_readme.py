@@ -9,7 +9,7 @@ meta = json.load(open(R / "data/meta.json", encoding="utf-8"))
 INTRO = {
     "The hypothesis and its revisions": "The hypothesis makes two claims: models are becoming more alike, and they are approaching a model of reality. These papers state, test, or narrow these claims.",
     "Earlier evidence": "Word embeddings, vision models, and language models showed shared representational structure before 2024.",
-    "Shared representational structure (RQ1)": "Models can share features, relations among samples, or distances, and pairs of models can share more than larger groups do.",
+    "Shared representational structure (RQ1)": "Models can share features, relations among samples, or distances. Alignment between every pair of models does not show that the whole group shares the same representational structure.",
     "Representational convergence: evidence and factors (RQ2)": "Evidence for convergence depends on the similarity measure, the models, and the data that are compared.",
     "Representational convergence: explanations (RQ2)": "Shared data, shared tasks, capacity, and training dynamics can each lead to alignment, under different assumptions.",
     "Representational convergence: other domains (RQ2)": "Life events, chess, brains, materials, medicine, and astronomy offer independent tests of the hypothesis.",
@@ -48,7 +48,8 @@ bench = (R / "scripts/benchmark.template.md").read_text(encoding="utf-8").strip(
     **{r["key"]: meta[r["key"]]["url"] for r in rows}, n_language=k["n_language"], n_vision=k["n_vision"],
     cka_shuffled=f2(k["cka"]["shuffled"]), cka_trained=f2(k["cka"]["trained"]), mknn_shuffled=f2(k["mknn"]["shuffled"]), mknn_untrained=f2(k["mknn"]["untrained"]),
     cka_raw=f2(k["cka"]["size_raw"]), cka_cal=f2(k["cka"]["size_calibrated"]), mknn_cal=f2(k["mknn"]["size_calibrated"]), n_big=k["mknn"]["n_from_7b"], mknn_big="ρ = " + f2(k["mknn"]["size_raw_from_7b"]),
-    pair=pc1(k["core"]["pair"]), all=pc1(k["core"]["all"]), size=k["core"]["size"], **{x: pct(v) for x, v in k["rewrites"].items()},
+    pair=pc1(k["core"]["pair"]), all=pc1(k["core"]["all"]), size=k["core"]["size"], sim_low=pc1(k["groups"]["sim_low"]), sim_high=pc1(k["groups"]["sim_high"]), **{x: pct(k["groups"][x]) for x in ("one", "many", "cross_one", "cross_many")},
+    swap_trained=pct(k["swaps"]["trained"]), swap_untrained=pct(k["swaps"]["untrained"]), swap_wrong=pct(k["swaps"]["trained_wrong"]), **{x: pct(v) for x, v in k["rewrites"].items()},
     **{x: f2(v) for x, v in k["gallery"].items()}, aligned=pct(k["layers"]["aligned"]), best=pct(k["layers"]["best"]))
 page = (R / "scripts/README.template.md").read_text(encoding="utf-8")
 out = page.replace("{{N}}", str(len(rows))).replace("{{NCODE}}", str(sum(bool(r["code"]) for r in rows))).replace("{{TOC}}", "\n".join(toc)).replace("{{PAPERS}}", "\n".join(body)).replace("{{BENCHMARK}}", bench)

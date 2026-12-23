@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from prh_common.panel import LANGUAGE, VISION, short
 PUBLISHED = ["calibration_measure", "calibration_family", "bench_levels", "bench_size", "bench_candidates", "content_coco", "use_transfer"]
-CHECKS = ["core", "content_wit", "use_retrieval", "metric_null", "metric_trend", "bench_gallery"]
+CHECKS = ["groups_shared", "groups_recur", "swap_control", "content_wit", "use_retrieval", "metric_null", "metric_trend", "bench_gallery"]
 PANELS = PUBLISHED + CHECKS
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 ap.add_argument("out", type=Path); ap.add_argument("--results", type=Path, default=ROOT / "results")
@@ -148,19 +148,43 @@ def metric_trend():
     save(fig, "metric_trend")
 
 
-def core():
-    """Share of 10-NN edges on which every model in a set agrees, against the mean over pairs of the same set."""
-    d = pd.read_csv(RES / "core.csv")
-    fig, ax = axes(2.06, 1.52, .46, .08, .38, .24)
-    ax.grid(color=GRID, lw=.6)
+def groups_shared():
+    """Share of 10-NN edges common to every model of a set. The band spans simulations with one structure shared by all models."""
+    d, sim = pd.read_csv(RES / "core.csv"), pd.read_csv(RES / "simulated_groups.csv").groupby("size").all_models.agg(["min", "max"])
+    fig, ax = axes(3.03, 1.6, .5, .1, .38, .26)
+    ax.set_yscale("log"); ax.grid(color=GRID, lw=.6)
+    ax.fill_between(sim.index, sim["min"], sim["max"], color=BLUE, lw=0, alpha=.75, zorder=1)
     for name, c, k in (("Vision", (CORAL, CORAL_E), "^"), ("Language", (GREEN, GREEN_E), "s"), ("Mixed", (BLUE, BLUE_E), "o")):
-        g = d[d.pool == name].groupby("size")[["all_models", "mean_pair", "mean_cross"]].mean()
-        ax.plot(g.index, g.mean_cross if name == "Mixed" else g.mean_pair, color=c[1], lw=.9, ls=(0, (3, 2)), zorder=2)
-        ax.plot(g.index, g.all_models, color=c[1], lw=1, marker=k, ms=4.5, mfc=c[0], mec=c[1], mew=.8, zorder=3)
-        print("core", name, g.round(4).to_dict("index"))
-    ax.set_xticks(range(2, d["size"].max() + 1, 2)); ax.set_xlabel("Number of models", labelpad=2); ax.set_ylabel("Shared edges", labelpad=2); ax.set_ylim(0)
-    fig.legend([mk("^", CORAL, CORAL_E), mk("s", GREEN, GREEN_E), mk("o", BLUE, BLUE_E)], ["Vision", "Language", "Both"], loc="upper center", bbox_to_anchor=(.54, 1.01), ncol=3, columnspacing=.5, handletextpad=0, fontsize=FS - 1)
-    save(fig, "core")
+        g = d[d.pool == name].groupby("size").all_models.mean()
+        ax.plot(g.index, g, color=c[1], lw=1, marker=k, ms=4.5, mfc=c[0], mec=c[1], mew=.8, zorder=3); print("groups", name, g.round(4).to_dict())
+    print("simulated", sim.round(4).to_dict("index"))
+    ax.set_xticks(range(2, d["size"].max() + 1, 2)); ax.set_yticks([.01, .03, .1, .3], ["1%", "3%", "10%", "30%"]); ax.minorticks_off(); ax.set_ylim(.007, .75)
+    ax.set_xlabel("Number of models", labelpad=2); ax.set_ylabel("Shared edges", labelpad=2)
+    fig.legend([mk("^", CORAL, CORAL_E), mk("s", GREEN, GREEN_E), mk("o", BLUE, BLUE_E), Patch(facecolor=BLUE, alpha=.75, lw=0)], ["Vision", "Language", "Both", "Simulated"], loc="upper center", bbox_to_anchor=(.54, 1.01), ncol=4, columnspacing=.8, handletextpad=.2, handlelength=1.2, fontsize=FS - 1)
+    save(fig, "groups_shared")
+
+
+def groups_recur():
+    """How often an edge shared by several families also occurs in a model of a further family."""
+    d = pd.read_csv(RES / "recurrence.csv").groupby(["source", "target", "size"])[["shared", "kept"]].sum(); d["rate"] = d.kept / d.shared
+    sim = pd.read_csv(RES / "simulated_recurrence.csv")
+    fig, ax = axes(3.03, 1.6, .58, .1, .38, .26); ax.grid(color=GRID, lw=.6)
+    for (a, b), c, k in ((("vision", "vision"), (CORAL, CORAL_E), "^"), (("language", "language"), (GREEN, GREEN_E), "s"), (("language", "vision"), (BLUE, BLUE_E), "o")):
+        g = d.loc[(a, b)].rate; print("recurrence", a, "->", b, g.round(3).to_dict())
+        ax.plot(g.index, 100 * g, color=c[1], lw=1, marker=k, ms=4.5, mfc=c[0], mec=c[1], mew=.8, zorder=3)
+        z = sim[(sim.source == a) & (sim.target == b)].groupby("size").rate.agg(["min", "max"]); print("  simulated", z.round(3).to_dict("index"))
+        ax.fill_between(z.index, 100 * z["min"], 100 * z["max"], color=c[0], lw=0, alpha=.75, zorder=1)
+    ax.set_xticks(range(1, 8)); ax.set_ylim(0, 100); ax.set_yticks([0, 25, 50, 75, 100], ["0%", "25%", "50%", "75%", "100%"]); ax.set_xlabel("Families that share the edge", labelpad=2); ax.set_ylabel("Recurrence", labelpad=2)
+    fig.legend([mk("^", CORAL, CORAL_E), mk("s", GREEN, GREEN_E), mk("o", BLUE, BLUE_E)], ["Vision", "Language", "Language to vision"], loc="upper center", bbox_to_anchor=(.52, 1.01), ncol=3, columnspacing=.8, handletextpad=0, fontsize=FS - 1)
+    save(fig, "groups_recur")
+
+
+def swap_control():
+    """Recall at 10 through a linear map fitted on true or on shuffled pairs, at the layers with the highest recall on true pairs."""
+    d = pd.read_csv(RES / "swaps.csv"); d = d[d.vision_trained]; b = d.loc[d.groupby(["language", "vision", "language_trained"]).true.idxmax()]
+    m = 100 * b.groupby("language_trained")[["true", "shuffled"]].mean(); print("swap", m.round(1).to_dict("index"), "pairs", len(b) // 2)
+    bars([("Trained", m.true[True], None, None, (BLUE, BLUE_E)), ("Wrong pairs", m.shuffled[True], None, None, (GRAY, GRAY_E)), ("Untrained", m.true[False], None, None, (CORAL, CORAL_E)), ("Wrong pairs", m.shuffled[False], None, None, (GRAY, GRAY_E))],
+         "swap_control", "Recall (%)", (0, 1.25 * m.true[True]), "{:.0f}", 1.52, .86, 2.06)
 
 
 def bench_gallery():

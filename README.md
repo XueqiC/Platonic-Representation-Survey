@@ -5,8 +5,8 @@
 
 **Xueqi Cheng** and **Yushun Dong** · Florida State University
 
-![Papers](https://img.shields.io/badge/papers-93-5B7FA3?style=flat-square)
-![With code](https://img.shields.io/badge/with_code-58-5F9072?style=flat-square)
+![Papers](https://img.shields.io/badge/papers-97-5B7FA3?style=flat-square)
+![With code](https://img.shields.io/badge/with_code-59-5F9072?style=flat-square)
 ![Contributions welcome](https://img.shields.io/badge/contributions-welcome-B9755A?style=flat-square)
 
 [Papers](#papers) · [Shared benchmark](#what-the-studies-report-on-a-shared-benchmark) · [Supplementary checks](#supplementary-checks) · [Reproduce](#reproduce) · [Contribute](#contribute) · [Cite](#cite)
@@ -27,7 +27,7 @@ We follow the terms of the literature. **Representational structure** is the set
 |:--|:--|--:|
 | [The hypothesis and its revisions](#the-hypothesis-and-its-revisions) | The hypothesis makes two claims: models are becoming more alike, and they are approaching a model of reality. These papers state, test, or narrow these claims. | 7 |
 | [Earlier evidence](#earlier-evidence) | Word embeddings, vision models, and language models showed shared representational structure before 2024. | 9 |
-| [Shared representational structure (RQ1)](#shared-representational-structure-rq1) | Models can share features, relations among samples, or distances, and pairs of models can share more than larger groups do. | 13 |
+| [Shared representational structure (RQ1)](#shared-representational-structure-rq1) | Models can share features, relations among samples, or distances. Alignment between every pair of models does not show that the whole group shares the same representational structure. | 17 |
 | [Representational convergence: evidence and factors (RQ2)](#representational-convergence-evidence-and-factors-rq2) | Evidence for convergence depends on the similarity measure, the models, and the data that are compared. | 4 |
 | [Representational convergence: explanations (RQ2)](#representational-convergence-explanations-rq2) | Shared data, shared tasks, capacity, and training dynamics can each lead to alignment, under different assumptions. | 16 |
 | [Representational convergence: other domains (RQ2)](#representational-convergence-other-domains-rq2) | Life events, chess, brains, materials, medicine, and astronomy offer independent tests of the hypothesis. | 12 |
@@ -74,7 +74,7 @@ Word embeddings, vision models, and language models showed shared representation
 
 ### Shared representational structure (RQ1)
 
-Models can share features, relations among samples, or distances, and pairs of models can share more than larger groups do.
+Models can share features, relations among samples, or distances. Alignment between every pair of models does not show that the whole group shares the same representational structure.
 
 | Paper | In one sentence | Links |
 |:--|:--|:--|
@@ -90,7 +90,11 @@ Models can share features, relations among samples, or distances, and pairs of m
 | **[Global Divergence, Local Convergence: Representation Geometry in SSMs and Transformers](https://arxiv.org/abs/2609.08692)**<br><sub>Ben-Artzy and Schwartz · arXiv 2026</sub> | Transformers and state-space models are similar locally but differ globally. | <a href="https://github.com/schwartz-lab-NLP/ssm-vs-transformer-geometry"><img alt="Code" src="https://img.shields.io/github/stars/schwartz-lab-NLP/ssm-vs-transformer-geometry?style=flat-square&logo=github&label=code&color=5B7FA3"></a> |
 | **[Shared Global and Local Geometry of Language Model Embeddings](https://arxiv.org/abs/2503.21073)**<br><sub>Lee et al. · arXiv 2025</sub> | Finds shared global and local representational structure in the embeddings of language models. |  |
 | **[Displacement Geometry Captures Platonic Shared Reality Across Models and Modalities](https://arxiv.org/abs/2609.24209)**<br><sub>Shang et al. · arXiv 2026</sub> | Differences between samples can align across modalities more closely than the samples themselves. | <a href="https://github.com/BreuerLabs/Platonic_Representation_Displacement"><img alt="Code" src="https://img.shields.io/github/stars/BreuerLabs/Platonic_Representation_Displacement?style=flat-square&logo=github&label=code&color=5B7FA3"></a> <a href="https://BreuerLabs.github.io/Platonic_Representation_Displacement"><img alt="Page" src="https://img.shields.io/badge/page-link-5B7FA3?style=flat-square"></a> |
+| **[Cross-Lingual Alignment Without Joint Training: Do Monolingual Language Models Converge on Universal Representations?](https://arxiv.org/abs/2608.27115)**<br><sub>Zhou et al. · arXiv 2026</sub> | Monolingual language models trained separately represent translated sentences similarly, more so for related languages and with more training data. |  |
+| **[The Semantic Hub Hypothesis: Language Models Share Semantic Representations Across Languages and Modalities](https://arxiv.org/abs/2411.04986)**<br><sub>Wu et al. · ICLR 2025</sub> | Middle layers of a language model represent samples with the same meaning similarly across languages and modalities. | <a href="https://github.com/ZhaofengWu/semantic-hub"><img alt="Code" src="https://img.shields.io/github/stars/ZhaofengWu/semantic-hub?style=flat-square&logo=github&label=code&color=5B7FA3"></a> |
 | **[Structural Learning and Integrative Decomposition of Multi-View Data](https://arxiv.org/abs/1707.06573)**<br><sub>Gaynanova and Li · Biometrics 2019</sub> | Separates what all views share from what only some of them share. |  |
+| **[Multi-Way Representation Alignment](https://arxiv.org/abs/2602.06205)**<br><sub>Achara et al. · ICML 2026</sub> | Aligns three or more models in one joint space instead of mapping each pair separately. |  |
+| **[Five Architectures, One Shared Space: Cross-Model Representational Alignment Without Weight Merging](https://arxiv.org/abs/2610.33495)**<br><sub>Anthonio et al. · arXiv 2026</sub> | One joint space for five language models matches sentences better than pairwise maps at the final layer, but worse in the middle layers. |  |
 
 <div align="right"><a href="#contents">Back to contents</a></div>
 
@@ -285,16 +289,31 @@ The survey relies on published results wherever they exist. We ran a few small c
 <td valign="top"><b>Gallery size.</b> As Koepke et al. first reported, overlap at ten neighbors falls in a larger gallery (from 0.22 to 0.10 between 256 and 4,096 samples), and overlap within the nearest 1% stays between 0.14 and 0.18.</td>
 </tr>
 <tr>
-<td width="33%"><img src="assets/figures/core.png" alt="Share of nearest-neighbor edges common to all models in a group"></td>
 <td width="33%"><img src="assets/figures/content_wit.png" alt="Share of the overlap kept after rewriting captions"></td>
 <td width="33%"><img src="assets/figures/use_retrieval.png" alt="Retrieval recall for three ways to choose layers"></td>
+<td width="33%"><img src="assets/figures/swap_control.png" alt="Retrieval recall with correct and wrong pairs for trained and untrained language models"></td>
 </tr>
 <tr>
-<td valign="top"><b>Beyond pairwise alignment.</b> Published comparisons mostly report pairs. A vision model and a language model share 13.3% of the edges in their nearest-neighbor graphs, whereas 12 models from different families share only 1.6%. Dashed lines show the average pair.</td>
-<td valign="top"><b>Rewritten captions.</b> In line with Kutlu, nouns alone keep 67% of the overlap above chance, and captions without nouns keep 25%.</td>
+<td valign="top"><b>Rewritten captions.</b> In line with Kutlu, nouns alone keep 67% of the overlap above chance, and captions without nouns keep 25%. Captions with shuffled words also keep 67%, so word choice matters more than word order.</td>
 <td valign="top"><b>Usefulness may depend on the task.</b> When a linear map only has to retrieve the matching image, the most aligned layers reach a recall at 10 of 40%, close to 41% for the best layers in hindsight.</td>
+<td valign="top"><b>What a control with wrong pairs shows.</b> Fitting the map on wrong pairs lowers recall from 37% to 1%. The same happens for untrained language models, which start at 12%. The control shows that a map needs the correct pairs, but not that training produced the alignment.</td>
 </tr>
 </table>
+
+**Groups of models.** Published comparisons mostly report pairs, but alignment between every pair does not show that a whole group shares the same representational structure.
+
+<table>
+<tr>
+<td width="50%"><img src="assets/figures/groups_shared.png" alt="Share of nearest-neighbor edges common to all models in a group, observed and simulated"></td>
+<td width="50%"><img src="assets/figures/groups_recur.png" alt="How often an edge that several families share recurs in a new family"></td>
+</tr>
+<tr>
+<td valign="top"><b>The shared fraction falls for any group.</b> A vision model and a language model share 13.3% of the edges in their nearest-neighbor graphs, and 12 models from different families share 1.6%. This decrease alone says little, because every added model can only lower the fraction. Simulated models with one part common to all and independent noise share a similar 0.9% to 1.5% (bands).</td>
+<td valign="top"><b>Shared edges recur in new models.</b> An edge of one language model also occurs in a model of another family in 53% of cases, and an edge that six families share in 89%. From language to vision, the rate rises only from 13% to 26%.</td>
+</tr>
+</table>
+
+> **Correction (December 23, 2026).** An earlier version of this page read the small shared fraction as a sign that groups share little. The simulations show that this conclusion does not follow.
 
 All scores are in [`results/`](results), and `scripts/summarize.py` computes the numbers in this section from them.
 
@@ -308,12 +327,13 @@ pip install -r requirements.txt && python -m spacy download en_core_web_sm
 # 1. Features: mean hidden states for language, class tokens for vision
 python -m prh_common.extract_text Qwen/Qwen2.5-0.5B bigscience/bloomz-560m --out features
 python -m prh_common.extract_vision vit_base_patch14_dinov2.lvd142m --out features
-python -m prh_common.extract_text bigscience/bloomz-560m --untrained --jobs wit_1024:all --out features
+python -m prh_common.extract_text bigscience/bloomz-560m --untrained --jobs wit_1024:all wit_4096:full --out features
 
-# 2. Scores, population overlap, gallery size, rewritten captions, and layer choice
-for task in scores core gallery rewrites mapping; do
+# 2. Scores, groups of models, gallery size, rewritten captions, layer choice, and wrong pairs
+for task in scores core gallery rewrites mapping recurrence common_edges swaps; do
   python -m prh_common.analyze $task --features features --out results/$task.csv --device cuda
 done
+python -m prh_common.simulate --core results/core.csv --out results
 
 # 3. Numbers and panels of the paper
 python scripts/summarize.py
@@ -326,7 +346,8 @@ Finished feature files are skipped, so an interrupted run can be restarted with 
 |:--|:--|
 | `prh_common/extract_text.py`, `extract_vision.py` | One feature file per model, with every layer |
 | `prh_common/metrics.py` | Mutual nearest neighbors, linear CKA, and debiased CKA |
-| `prh_common/analyze.py` | The five analyses, including shuffled baselines that repeat the layer search |
+| `prh_common/analyze.py` | The eight analyses, including shuffled baselines that repeat the layer search |
+| `prh_common/simulate.py` | Simulated groups of models that share one common part and differ by noise |
 | `prh_common/data.py` | Loading the pairs and rewriting the captions |
 | `data/papers.tsv`, `data/meta.json` | The paper list behind this page |
 | `data/published_*.csv` | Values taken from published tables, text, and figures, with their sources |

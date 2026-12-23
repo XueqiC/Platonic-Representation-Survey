@@ -27,7 +27,11 @@ Shared representational structure (RQ1)	lu2025indrarepresentation	Represents eac
 Shared representational structure (RQ1)	benartzy2026globaldivergence	Transformers and state-space models are similar locally but differ globally.	https://github.com/schwartz-lab-NLP/ssm-vs-transformer-geometry	
 Shared representational structure (RQ1)	lee2025sharedglobal	Finds shared global and local representational structure in the embeddings of language models.		
 Shared representational structure (RQ1)	shang2026displacementgeometry	Differences between samples can align across modalities more closely than the samples themselves.	https://github.com/BreuerLabs/Platonic_Representation_Displacement	https://BreuerLabs.github.io/Platonic_Representation_Displacement
+Shared representational structure (RQ1)	zhou2026crosslingual	Monolingual language models trained separately represent translated sentences similarly, more so for related languages and with more training data.		
+Shared representational structure (RQ1)	wu2025semantichub	Middle layers of a language model represent samples with the same meaning similarly across languages and modalities.	https://github.com/ZhaofengWu/semantic-hub	
 Shared representational structure (RQ1)	gaynanova2019slide	Separates what all views share from what only some of them share.		
+Shared representational structure (RQ1)	achara2026multiway	Aligns three or more models in one joint space instead of mapping each pair separately.		
+Shared representational structure (RQ1)	anthonio2026fivearchitectures	One joint space for five language models matches sentences better than pairwise maps at the final layer, but worse in the middle layers.		
 Representational convergence: evidence and factors (RQ2)	dravid2026neuronpopulations	Recurring neurons grow in number but shrink as a fraction of all neurons as models scale.	https://github.com/avdravid/rosetta-neuron-scaling	https://avdravid.github.io/rosetta-neuron-scaling
 Representational convergence: evidence and factors (RQ2)	usama2026convergencewithout	Under CKA, untrained language models can be more aligned with each other than trained ones.	https://github.com/Usama1002/convergence-without-understanding	
 Representational convergence: evidence and factors (RQ2)	hosseini2026modulatingcross	Choosing images that vision models represent similarly changes cross-modal alignment.		

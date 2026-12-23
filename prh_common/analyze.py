@@ -5,8 +5,12 @@ core        how much of the pairwise alignment is the same content for every mod
 gallery     alignment as the gallery grows, with k fixed or growing with it
 rewrites    alignment after words are shuffled or removed from the captions
 mapping     whether the best-aligned layers also give the best linear map
+recurrence  how often an edge shared by m models also occurs in a model from a further family
+common_edges  where the edges shared by all families lie, and what else explains them
+swaps       the linear map fitted on true or on shuffled pairs, for trained and untrained models
 """
-import argparse, itertools, random
+import argparse, itertools, random, re
+from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 from functools import partial
 from pathlib import Path
@@ -198,11 +202,121 @@ def mapping(a):
     return pd.DataFrame(rows)
 
 
+def recurrence(a):
+    """How often an edge shared by m models also occurs in a model from a further family. Unlike the shared fraction, this rate need not fall as m grows."""
+    layer = pd.read_csv(a.layers, index_col="model")["layer"]
+    n, G = 1024, {}
+    for m, l in layer.items():
+        idx = neighbors(load(path(a, m, "wit_1024"), a.device)[int(l)][None], K)[0]
+        G[m] = np.zeros((n, n), bool)
+        G[m][np.arange(n)[:, None], idx] = True
+    fam = {m: VM.get(m) or LM[m][0] for m in G}
+    side = {"language": sorted({fam[m] for m in G if m in LM}), "vision": sorted({fam[m] for m in G if m in VM})}
+    of = lambda f: [m for m in G if fam[m] == f]
+    rng, rows = random.Random(0), []
+    for source in ("language", "vision", "mixed"):
+        for target in ("language", "vision"):
+            for size in range(1, 12):
+                for draw in range(a.draws):
+                    ft = rng.choice(side[target])
+                    pool = {s: [f for f in side[s] if f != ft] for s in side}
+                    if source == "mixed":                                  # as even as the families allow
+                        nl = min(len(pool["language"]), max(size // 2 + (size % 2 and rng.random() < .5), size - len(pool["vision"])))
+                        if size < 2 or size > len(pool["language"]) + len(pool["vision"]):
+                            break
+                        pick = rng.sample(pool["language"], nl) + rng.sample(pool["vision"], size - nl)
+                    else:
+                        if size > len(pool[source]):
+                            break
+                        pick = rng.sample(pool[source], size)
+                    held = G[rng.choice(of(ft))]
+                    common = np.logical_and.reduce([G[rng.choice(of(f))] for f in pick])
+                    rows.append(dict(source=source, target=target, size=size, new_family=ft, draws=1, shared=common.sum(), kept=(common & held).sum()))
+    return pd.DataFrame(rows).groupby(["source", "target", "size", "new_family"], as_index=False).sum()
+
+
+def common_edges(a):
+    """Where the edges shared by one model of every family lie, and whether similar wording or untrained models already explain them."""
+    layer, n = pd.read_csv(a.layers, index_col="model")["layer"], 1024
+    def graph(m, l, keep=slice(None)):
+        idx = neighbors(load(path(a, m, "wit_1024"), a.device)[int(l)][keep][None], K)[0]
+        g = np.zeros((len(idx),) * 2, bool)
+        g[np.arange(len(idx))[:, None], idx] = True
+        return g
+    fam = {m: VM.get(m) or LM[m][0] for m in layer.index}
+    draw = lambda G, rng: np.logical_and.reduce([G[rng.choice([m for m in G if fam[m] == f])] for f in sorted(set(fam.values()))])
+    docs = [Counter(re.findall(r"\w\w+", c.lower())) for c in captions("wit_1024")]
+    vocab = {w: i for i, w in enumerate(sorted({w for d in docs for w in d}))}
+    T = np.zeros((n, len(vocab)), np.float32)
+    for i, d in enumerate(docs):
+        for w, c in d.items():
+            T[i, vocab[w]] = 1 + np.log(c)
+    T *= np.log((1 + n) / (1 + (T > 0).sum(0))) + 1
+    T /= np.maximum(np.linalg.norm(T, axis=1, keepdims=True), 1e-9)
+    S = T @ T.T
+    np.fill_diagonal(S, -1)
+    words = np.zeros((n, n), bool)
+    words[np.arange(n)[:, None], np.argsort(-S, 1)[:, :K]] = True
+    G = {m: graph(m, l) for m, l in layer.items()}
+    U = {m: graph(m + SEED0, l) for m, l in layer.items() if (Path(a.features) / (m + SEED0) / f"wit_1024.{'image' if m in VM else 'full'}.safetensors").exists()}
+    keep = []                                                               # drop captions worded much like an earlier one
+    for i in range(n):
+        if not keep or S[i, keep].max() < .5:
+            keep.append(i)
+    D = {m: graph(m, l, keep) for m, l in layer.items()}
+    rng, rows = random.Random(1), []
+    for _ in range(a.draws):
+        e = draw(G, rng)
+        per = np.sort(e.sum(1))[::-1]
+        rows.append(dict(shared=e.sum() / (n * K), samples_with_edge=(per > 0).mean(), edges_in_top_5pct=per[:n // 20].sum() / e.sum(), word_neighbors=(e & words).sum() / e.sum(),
+                         untrained_language=np.mean([(e & g).sum() for m, g in U.items() if m in LM]) / e.sum(), untrained_vision=np.mean([(e & g).sum() for m, g in U.items() if m in VM]) / e.sum(),
+                         shared_distinct_captions=draw(D, rng).sum() / (len(keep) * K)))
+    one = np.mean([(g & words).sum() / g.sum() for g in G.values()])
+    return pd.DataFrame(rows).assign(word_neighbors_one_model=one, distinct_captions=len(keep))
+
+
+def swaps(a):
+    """What a wrong pairing can and cannot show: the same map between trained and untrained models, fitted on true or on shuffled pairs."""
+    known = set(captions("wit_1024"))
+    train = np.flatnonzero([t not in known for t in captions("wit_4096")])
+    wrong = np.random.default_rng(0).permutation(len(train))
+    unit, rows = torch.nn.functional.normalize, []
+    ready = lambda m, kind: all((Path(a.features) / m / f"{s}.{kind}.safetensors").exists() for s in ("wit_1024", "wit_4096"))
+    for v, vu in itertools.product(a.vision, ("", SEED0)):
+        if not ready(v + vu, "image"):
+            continue
+        Vtr, Vte = (load(path(a, v + vu, s), a.device) for s in ("wit_4096", "wit_1024"))
+        Vtr = Vtr[:, train]
+        gv = edges(neighbors(Vte, K))
+        mu = Vtr.mean(1, keepdim=True)
+        Y, Yte = Vtr - mu, unit(Vte - mu, dim=-1)
+        for m, mu_ in itertools.product(a.language, ("", SEED0)):
+            if not ready(m + mu_, "full"):
+                continue
+            Ttr, Tte = (load(path(a, m + mu_, s), a.device) for s in ("wit_4096", "wit_1024"))
+            Ttr = Ttr[:, train]
+            align = overlap(edges(neighbors(Tte, K)), gv)
+            for l in range(len(Ttr)):
+                c = Ttr[l].mean(0)
+                X, Z = Ttr[l] - c, Tte[l] - c
+                Gm = X @ X.T
+                lam = a.ridge * Gm.diagonal().mean()
+                B = torch.cat([torch.cat(list(Y), 1), torch.cat(list(Y[:, wrong]), 1)], 1)
+                P = (Z @ X.T @ torch.linalg.solve(Gm + lam * torch.eye(len(Gm)), B)).view(len(Z), 2 * len(Y), -1).transpose(0, 1)
+                sim = unit(P, dim=-1) @ torch.cat([Yte, Yte]).transpose(1, 2)
+                r10 = ((sim > sim.diagonal(dim1=1, dim2=2).unsqueeze(-1)).sum(-1) < 10).float().mean(-1).view(2, -1)
+                for j in range(len(Y)):
+                    rows.append(dict(language=m, vision=v, language_trained=not mu_, vision_trained=not vu, text_layer=l, vision_layer=j, align=align[l, j], true=r10[0, j].item(), shuffled=r10[1, j].item()))
+            print(v + vu, m + mu_, flush=True)
+    return pd.DataFrame(rows)
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("what", choices=["scores", "core", "gallery", "rewrites", "mapping"])
+    p.add_argument("what", choices=["scores", "core", "gallery", "rewrites", "mapping", "recurrence", "common_edges", "swaps"])
     p.add_argument("--features", default="features")
     p.add_argument("--out")
+    p.add_argument("--layers", default="results/core_layers.csv", help="layer of each model, as written by core")
     p.add_argument("--device", default="cpu")
     p.add_argument("--threads", type=int, default=0)
     p.add_argument("--measures", nargs="+", default=["mknn", "cka", "cka_unbiased"])

@@ -43,12 +43,13 @@ pip install -r requirements.txt && python -m spacy download en_core_web_sm
 # 1. Features: mean hidden states for language, class tokens for vision
 python -m prh_common.extract_text Qwen/Qwen2.5-0.5B bigscience/bloomz-560m --out features
 python -m prh_common.extract_vision vit_base_patch14_dinov2.lvd142m --out features
-python -m prh_common.extract_text bigscience/bloomz-560m --untrained --jobs wit_1024:all --out features
+python -m prh_common.extract_text bigscience/bloomz-560m --untrained --jobs wit_1024:all wit_4096:full --out features
 
-# 2. Scores, population overlap, gallery size, rewritten captions, and layer choice
-for task in scores core gallery rewrites mapping; do
+# 2. Scores, groups of models, gallery size, rewritten captions, layer choice, and wrong pairs
+for task in scores core gallery rewrites mapping recurrence common_edges swaps; do
   python -m prh_common.analyze $task --features features --out results/$task.csv --device cuda
 done
+python -m prh_common.simulate --core results/core.csv --out results
 
 # 3. Numbers and panels of the paper
 python scripts/summarize.py
@@ -61,7 +62,8 @@ Finished feature files are skipped, so an interrupted run can be restarted with 
 |:--|:--|
 | `prh_common/extract_text.py`, `extract_vision.py` | One feature file per model, with every layer |
 | `prh_common/metrics.py` | Mutual nearest neighbors, linear CKA, and debiased CKA |
-| `prh_common/analyze.py` | The five analyses, including shuffled baselines that repeat the layer search |
+| `prh_common/analyze.py` | The eight analyses, including shuffled baselines that repeat the layer search |
+| `prh_common/simulate.py` | Simulated groups of models that share one common part and differ by noise |
 | `prh_common/data.py` | Loading the pairs and rewriting the captions |
 | `data/papers.tsv`, `data/meta.json` | The paper list behind this page |
 | `data/published_*.csv` | Values taken from published tables, text, and figures, with their sources |
