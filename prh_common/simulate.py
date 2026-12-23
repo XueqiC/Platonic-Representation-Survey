@@ -83,7 +83,11 @@ def main():
         print(info[-1], flush=True)
     out = Path(a.out)
     pd.DataFrame(info).round(4).to_csv(out / "simulated_shares.csv", index=False)
-    pd.DataFrame(shared).groupby(["kind", "d", "size"], as_index=False).all_models.mean().round(5).to_csv(out / "simulated_groups.csv", index=False)
+    runs = pd.DataFrame(shared).groupby(["kind", "d", "size", "run"], as_index=False).all_models.mean()
+    runs.round(5).to_csv(out / "simulated_groups_runs.csv", index=False)
+    runs.groupby(["kind", "d", "size"], as_index=False).all_models.agg(all_models="mean", sd_runs="std").round(5).to_csv(out / "simulated_groups.csv", index=False)
+    q = pd.DataFrame(recur).groupby(["kind", "d", "source", "target", "size", "run"], as_index=False)[["shared", "kept"]].sum()
+    q.assign(rate=(q.kept / q.shared).round(4)).to_csv(out / "simulated_recurrence_runs.csv", index=False)
     r = pd.DataFrame(recur).groupby(["kind", "d", "source", "target", "size"], as_index=False)[["shared", "kept"]].sum()
     r.assign(rate=(r.kept / r.shared).round(4)).to_csv(out / "simulated_recurrence.csv", index=False)
 

@@ -34,14 +34,14 @@ The panels below redraw results from these and two related papers. The alignment
 <td valign="top"><b>A larger gallery asks a harder question.</b> <a href="{koepke2026backinto}">Koepke et al. (2026)</a> find that overlap at ten neighbors (solid) falls as the gallery, the set of samples searched for neighbors, grows, whereas overlap within the nearest 1% (dashed) stays stable. Values are read from their plot.</td>
 </tr>
 <tr>
-<td width="33%"><img src="assets/figures/bench_size.png" alt="Published overlap against model size for dense and sparse models"></td>
-<td width="33%"><img src="assets/figures/content_coco.png" alt="Published contribution of each word class to the overlap"></td>
-<td width="33%"><img src="assets/figures/use_transfer.png" alt="Published success of transferring a hidden state for three ways to choose layers"></td>
+<td width="30%"><img src="assets/figures/bench_size.png" alt="Published overlap against model size for dense and sparse models"></td>
+<td width="42%"><img src="assets/figures/content_coco.png" alt="Published contribution of each word class to the overlap"></td>
+<td width="28%"><img src="assets/figures/use_transfer.png" alt="Published success of transferring a hidden state for three ways to choose layers"></td>
 </tr>
 <tr>
 <td valign="top"><b>Size needs a definition.</b> <a href="{balestriero2026platonicreasoning}">Balestriero and LeCun (2026a)</a> report overlap for 22 language models. Its relation to size is much clearer when sparse models are placed at their active size, which we take from the model cards.</td>
 <td valign="top"><b>Object nouns contribute the most.</b> <a href="{kutlu2026convergingrepresentations}">Kutlu (2026b)</a> decomposes the overlap on COCO by word class. The skeleton keeps mainly function words.</td>
-<td valign="top"><b>Aligned layers need not transfer.</b> <a href="{cheng2026platoskey}">Cheng et al. (2026b)</a> redirect factual recall with the hidden state of another model. The most aligned layers do much worse than the best ones.</td>
+<td valign="top"><b>Aligned layers need not transfer.</b> <a href="{cheng2026platoskey}">Cheng et al. (2026b)</a> redirect factual recall with the hidden state of another model. Over 132 model pairs, the most aligned layers succeed in a median 27.5% of cases and the best layers in 40.3%.</td>
 </tr>
 </table>
 
@@ -80,8 +80,8 @@ The survey relies on published results wherever they exist. We ran a few small c
 <td width="50%"><img src="assets/figures/groups_recur.png" alt="How often an edge that several families share recurs in a new family"></td>
 </tr>
 <tr>
-<td valign="top"><b>The shared fraction falls for any group.</b> A vision model and a language model share {pair} of the edges in their nearest-neighbor graphs, and {size} models from different families share {all}. This decrease alone says little, because every added model can only lower the fraction. Simulated models with one part common to all and independent noise share a similar {sim_low} to {sim_high} (bands).</td>
-<td valign="top"><b>Shared edges recur in new models.</b> An edge of one language model also occurs in a model of another family in {one} of cases, and an edge that six families share in {many}. From language to vision, the rate rises only from {cross_one} to {cross_many}.</td>
+<td valign="top"><b>The shared fraction falls for any group.</b> A vision model and a language model share {pair} of the edges in their nearest-neighbor graphs, and {size} models from different families share {all}. This decrease alone says little, because every added model can only lower the fraction. Simulated models with one part common to all and independent noise share a similar {sim_low} to {sim_high} (bands). The simulation is a plausibility check, not a full explanation.</td>
+<td valign="top"><b>Shared edges recur in new models.</b> An edge of one language model also occurs in a model of another family in {one} of cases, and an edge that six families share in {many}. From language to vision, the rate rises only from {cross_one} to {cross_many}, which is still more than the simulations predict.</td>
 </tr>
 </table>
 

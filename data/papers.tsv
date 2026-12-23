@@ -13,6 +13,7 @@ Earlier evidence	li2015convergentlearning	Asks which features recur when the sam
 Earlier evidence	dravid2023rosettaneurons	Finds units that recur across vision models with different tasks and architectures.	https://github.com/yossigandelsman/rosetta_neurons	https://yossigandelsman.github.io/rosetta_neurons/
 Earlier evidence	li2024visionlanguage	Partial correspondences between image and word concepts depend on polysemy, frequency, and visual spread.	https://github.com/jiaangli/ViLA	
 Earlier evidence	maniparambil2024visionlanguage	Frozen vision and language encoders can be partly matched without paired training.	https://github.com/mayug/0-shot-llm-vision	
+Earlier evidence	merullo2023linearly	Connects a frozen vision model to a frozen language model with a linear map.	https://github.com/jmerullo/limber	
 Earlier evidence	abdou2021color	Text-only language models recover part of the perceptual organization of colors.		
 Earlier evidence	bender2020climbing	Argues that form alone does not provide meaning.		
 Shared representational structure (RQ1)	kornblith2019similarityneural	Introduces centered kernel alignment (CKA) for comparing representations.	https://github.com/google-research/google-research/tree/master/representation_similarity	
@@ -39,10 +40,13 @@ Representational convergence: evidence and factors (RQ2)	mashiah2026unimodalaugm
 Representational convergence: explanations (RQ2)	li2025causesconsequences	Overlapping data and overlapping tasks each raise similarity in models trained from scratch.	https://anonymous.4open.science/r/ReprSimCauses-5D26	
 Representational convergence: explanations (RQ2)	tjandrasuwita2025understandingemergence	Alignment depends on how much information two modalities share and how much is unique to each.	https://github.com/MeganTj/multimodal_alignment	
 Representational convergence: explanations (RQ2)	ciernik2025objectivedrives	The training objective helps determine whether similarity persists across datasets.	https://github.com/lciernik/similarity_consistency	
+Representational convergence: explanations (RQ2)	kapoor2025bridging	Follows alignment during training and finds that nearly all of it arises within the first epoch.	https://github.com/NeuroML-Lab/representation-alignment	
 Representational convergence: explanations (RQ2)	zimmermann2021contrastivelearning	Gives conditions under which contrastive learning inverts the data-generating process.	https://github.com/brendel-group/cl-ica	
 Representational convergence: explanations (RQ2)	daunhawer2023identifiabilityresults	Identifies the factors shared across modalities, up to stated transformations.	https://github.com/imantdaunhawer/multimodal-contrastive-learning	
+Representational convergence: explanations (RQ2)	reizinger2025position	Argues that identifiability theory should explain why self-supervised models learn similar representations.		
 Representational convergence: explanations (RQ2)	roeder2021linearidentifiability	Models with the same conditional distribution share representations up to a linear map, under stated conditions.		
 Representational convergence: explanations (RQ2)	marconato2025allor	Asks which linear properties are shared by all next-token predictors with the same distribution.		
+Representational convergence: explanations (RQ2)	nielsen2025closeness	Shows that models with nearly equal output distributions can still have dissimilar representations.		
 Representational convergence: explanations (RQ2)	karkada2026symmetrylanguage	Symmetries in co-occurrence statistics shape representational structure in language models.	https://github.com/dkarkada/symmetry-stats-repgeom	
 Representational convergence: explanations (RQ2)	nava2026hierarchicalconcept	Hierarchical concept geometry can arise from word co-occurrence.		
 Representational convergence: explanations (RQ2)	doshi2026theoryplatonic	Synthetic languages with a shared upper grammar predict similarity in intermediate layers.	https://github.com/d-doshi/platonic	
@@ -58,6 +62,8 @@ Representational convergence: other domains (RQ2)	li2026platonicrepresentation	T
 Representational convergence: other domains (RQ2)	yashwante2026timeseries	Images can link time series and text in contrastive spaces.		
 Representational convergence: other domains (RQ2)	marcosmanchon2026platonicrepresentations	Aligns learned fMRI embeddings across people without paired trials.		
 Representational convergence: other domains (RQ2)	waehner2026platonicbrain	Alignment of EEG models depends on the modality and on the similarity measure.		
+Representational convergence: other domains (RQ2)	lopezcardona2025brainlanguage	Reviews 25 brain imaging studies that compare language models with the human brain.		
+Representational convergence: other domains (RQ2)	shen2025alignmentbrains	Compares more than 600 vision and language models with the human brain.	https://github.com/FloyedShen/BrainAlign	
 Representational convergence: other domains (RQ2)	arasteh2026medicalfoundation	Label supervision reduces the convergence of medical image models.	https://github.com/tayebiarasteh/convergence	
 Representational convergence: other domains (RQ2)	edamadaka2025universallyconverging	Scientific foundation models with different architectures and modalities are strongly aligned.		
 Representational convergence: other domains (RQ2)	li2025platonicrepresentation	A shared chemical geometry for interatomic potentials helps diagnose broken symmetry.	https://github.com/WMD-group/PlatonicRep	
@@ -81,6 +87,8 @@ Applications	sun2026matterscross	A zero-pair procedure works on COCO and fails o
 Applications	yin2026pairwisecollective	Pooling several encoders per modality makes unpaired matching reliable.	https://github.com/xuanhuayin/ConsensusAlign	https://xuanhuayin.github.io/ConsensusAlign
 Applications	balestriero2026platonicreasoning	A few correspondences let a language model reason about scientific observations.	https://github.com/galilai-group/platonic-reasoning	https://huggingface.co/spaces/galilai-group/platonic-reasoning
 Applications	huang2025crossmodel	Maps concept directions between language models.		
+Applications	oozeer2025activationspace	Transfers steering interventions between language models with learned maps.		
+Applications	chen2025transferringlinear	Transfers sparse autoencoder features and steering vectors between language models with affine maps.		
 Applications	cheng2026platoskey	Moves hidden states between language models after rotation and rescaling.		
 Applications	fung2026stress	Tests Plato's Key on English and Korean models and reports a transfer gap.		
 Applications	piepereit2026architecturedependent	Transfer of activation states depends on the receiving architecture.	https://doi.org/10.5281/zenodo.24088479	

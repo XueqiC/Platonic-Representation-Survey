@@ -2,6 +2,8 @@ kind,study,label,low,high,source
 Unaligned vision and language,Koepke et al. (2026),"OpenLLaMA, DINOv2",0.135,0.135,text of Section 3.2.1
 Unaligned vision and language,Herbst et al. (2026),"Qwen3-8B, DINOv3-L",0.143,0.143,Figure 1
 Unaligned vision and language,Balestriero and LeCun (2026a),"22 language models, DINOv2-B and DINOv2-g",0.074,0.169,Table 16
+Unaligned vision and language,Balestriero and LeCun (2026a),"4 language models, DINOv3-7B",0.172,0.179,Table 15
+Good-view text encoder,Balestriero and LeCun (2026a),"BERT trained on two views of a photograph, or on recaptions, DINOv2-g and DINOv3-7B",0.188,0.214,Table 15
 Good-view text encoder,Balestriero and LeCun (2026b),"109M text JEPA, DINOv2-B and DINOv2-g",0.184,0.197,Table 16
 Jointly trained,Herbst et al. (2026),"CLIP, SigLIP 2, Qwen3-VL-Embedding",0.079,0.224,Table 1
 Within vision,Herbst et al. (2026),"DINOv2, DINOv3",0.538,0.538,Figure 1

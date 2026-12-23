@@ -151,7 +151,7 @@ def metric_trend():
 def groups_shared():
     """Share of 10-NN edges common to every model of a set. The band spans simulations with one structure shared by all models."""
     d, sim = pd.read_csv(RES / "core.csv"), pd.read_csv(RES / "simulated_groups.csv").groupby("size").all_models.agg(["min", "max"])
-    fig, ax = axes(3.03, 1.6, .5, .1, .38, .26)
+    fig, ax = axes(3.03, 1.36, .58, .1, .38, .26)
     ax.set_yscale("log"); ax.grid(color=GRID, lw=.6)
     ax.fill_between(sim.index, sim["min"], sim["max"], color=BLUE, lw=0, alpha=.75, zorder=1)
     for name, c, k in (("Vision", (CORAL, CORAL_E), "^"), ("Language", (GREEN, GREEN_E), "s"), ("Mixed", (BLUE, BLUE_E), "o")):
@@ -168,7 +168,7 @@ def groups_recur():
     """How often an edge shared by several families also occurs in a model of a further family."""
     d = pd.read_csv(RES / "recurrence.csv").groupby(["source", "target", "size"])[["shared", "kept"]].sum(); d["rate"] = d.kept / d.shared
     sim = pd.read_csv(RES / "simulated_recurrence.csv")
-    fig, ax = axes(3.03, 1.6, .58, .1, .38, .26); ax.grid(color=GRID, lw=.6)
+    fig, ax = axes(3.03, 1.36, .58, .1, .38, .26); ax.grid(color=GRID, lw=.6)
     for (a, b), c, k in ((("vision", "vision"), (CORAL, CORAL_E), "^"), (("language", "language"), (GREEN, GREEN_E), "s"), (("language", "vision"), (BLUE, BLUE_E), "o")):
         g = d.loc[(a, b)].rate; print("recurrence", a, "->", b, g.round(3).to_dict())
         ax.plot(g.index, 100 * g, color=c[1], lw=1, marker=k, ms=4.5, mfc=c[0], mec=c[1], mew=.8, zorder=3)
@@ -184,7 +184,7 @@ def swap_control():
     d = pd.read_csv(RES / "swaps.csv"); d = d[d.vision_trained]; b = d.loc[d.groupby(["language", "vision", "language_trained"]).true.idxmax()]
     m = 100 * b.groupby("language_trained")[["true", "shuffled"]].mean(); print("swap", m.round(1).to_dict("index"), "pairs", len(b) // 2)
     bars([("Trained", m.true[True], None, None, (BLUE, BLUE_E)), ("Wrong pairs", m.shuffled[True], None, None, (GRAY, GRAY_E)), ("Untrained", m.true[False], None, None, (CORAL, CORAL_E)), ("Wrong pairs", m.shuffled[False], None, None, (GRAY, GRAY_E))],
-         "swap_control", "Recall (%)", (0, 1.25 * m.true[True]), "{:.0f}", 1.52, .86, 2.06)
+         "swap_control", "Recall (%)", (0, 1.3 * m.true[True]), "{:.0f}", 1.36, .82, 1.53)
 
 
 def bench_gallery():
@@ -216,7 +216,7 @@ def bars(rows, name, xlabel, xlim, fmt, height=1.08, left=.74, width=1.49):
 def content_coco():
     """Contribution of each word class to the overlap on COCO (Kutlu, 2026b)."""
     d = pd.read_csv(PUB / "published_content.csv")
-    bars([(r.label, r.contribution, None, None, (BLUE, BLUE_E) if r.label == "Object nouns" else (GRAY, GRAY_E)) for r in d.itertuples()], "content_coco", "Overlap", (0, .068), "{:.3f}", 1.36, .86, 3.03)
+    bars([(r.label, r.contribution, None, None, (BLUE, BLUE_E) if r.label == "Object nouns" else (GRAY, GRAY_E)) for r in d.itertuples()], "content_coco", "Overlap", (0, .068), "{:.3f}", 1.22, .86, 3.03)
 
 
 def content_wit():
@@ -224,12 +224,12 @@ def content_wit():
     d = pd.read_csv(RES / "rewrites.csv"); V = dict(VISION); d = d[d.vision.map(V).eq("DINOv2") & ~d.language.str.endswith(SEED0)]
     per = d.groupby(["language", "variant"]).score.mean().unstack() - d.null.mean(); m = 100 * per.mean() / per["full"].mean(); print("kept", len(per), m.round(1).to_dict())
     rows = [("Original", "full"), ("Nouns only", "nouns"), ("Shuffled", "shuffled"), ("No nouns", "no_nouns"), ("Function", "function")]
-    bars([(lab, m[k], None, None, (BLUE, BLUE_E) if k == "nouns" else (GRAY, GRAY_E)) for lab, k in rows], "content_wit", "Share kept (%)", (0, 125), "{:.0f}", 1.52, .74, 2.06)
+    bars([(lab, m[k], None, None, (BLUE, BLUE_E) if k == "nouns" else (GRAY, GRAY_E)) for lab, k in rows], "content_wit", "Share kept (%)", (0, 130), "{:.0f}", 1.36, .74, 1.53)
 
 
 def use_transfer():
-    """Median transfer accuracy published by Cheng et al. (2026), in percent."""
-    bars([("Same model", 55, None, None, (GRAY, GRAY_E)), ("Best layer", 41, None, None, (BLUE, BLUE_E)), ("Most aligned", 4.5, None, None, (CORAL, CORAL_E))], "use_transfer", "Success (%)", (0, 63), "{:g}", .86, .86, 3.03)
+    """Median transfer accuracy over 132 model pairs published by Cheng et al. (2026), in percent, as of December 23, 2026."""
+    bars([("Same model", 56.5, None, None, (GRAY, GRAY_E)), ("Best layer", 40.3, None, None, (BLUE, BLUE_E)), ("Most aligned", 27.5, None, None, (CORAL, CORAL_E))], "use_transfer", "Success (%)", (0, 92), "{:g}", 1.36, .82, 1.53)
 
 
 def use_retrieval():
@@ -240,7 +240,7 @@ def use_retrieval():
         rows.append(dict(language=m, vision=v, aligned=a.r10, best=b.r10, last=e.r10, rho=g["align"].rank().corr(g.r10.rank()), text_a=a.text_layer, text_b=b.text_layer, vis_a=a.vision_layer, vis_b=b.vision_layer))
     r = pd.DataFrame(rows); r.to_csv(RES / "layers_summary.csv", index=False); print(r[["aligned", "best", "last", "rho"]].agg(["mean", "min", "max"]).round(4).to_string())
     q = lambda k: (100 * r[k].mean(), 100 * r[k].quantile(.1), 100 * r[k].quantile(.9))
-    bars([("Last layer", *q("last"), (GRAY, GRAY_E)), ("Best layer", *q("best"), (BLUE, BLUE_E)), ("Most aligned", *q("aligned"), (CORAL, CORAL_E))], "use_retrieval", "Recall (%)", (0, 125 * r.best.quantile(.9)), "{:.0f}", 1.52, .82, 2.06)
+    bars([("Last layer", *q("last"), (GRAY, GRAY_E)), ("Best layer", *q("best"), (BLUE, BLUE_E)), ("Most aligned", *q("aligned"), (CORAL, CORAL_E))], "use_retrieval", "Recall (%)", (0, 130 * r.best.quantile(.9)), "{:.0f}", 1.36, .82, 1.53)
 
 
 for name in args.panels:

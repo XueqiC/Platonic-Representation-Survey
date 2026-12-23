@@ -580,5 +580,53 @@
   "authors": "Ziyin and Chuang",
   "venue": "arXiv 2025",
   "url": "https://arxiv.org/abs/2507.01098"
+ },
+ "merullo2023linearly": {
+  "title": "Linearly Mapping from Image to Text Space",
+  "authors": "Merullo et al.",
+  "venue": "ICLR 2023",
+  "url": "https://arxiv.org/abs/2209.15162"
+ },
+ "kapoor2025bridging": {
+  "title": "Bridging Critical Gaps in Convergent Learning: How Representational Alignment Evolves Across Layers, Training, and Distribution Shifts",
+  "authors": "Kapoor et al.",
+  "venue": "arXiv 2025",
+  "url": "https://arxiv.org/abs/2502.18710"
+ },
+ "reizinger2025position": {
+  "title": "Position: An Empirically Grounded Identifiability Theory Will Accelerate Self-Supervised Learning Research",
+  "authors": "Reizinger et al.",
+  "venue": "ICML 2025",
+  "url": "https://arxiv.org/abs/2504.13101"
+ },
+ "nielsen2025closeness": {
+  "title": "When Does Closeness in Distribution Imply Representational Similarity? An Identifiability Perspective",
+  "authors": "Nielsen et al.",
+  "venue": "arXiv 2025",
+  "url": "https://arxiv.org/abs/2506.03784"
+ },
+ "lopezcardona2025brainlanguage": {
+  "title": "Brain-Language Model Alignment: Insights into the Platonic Hypothesis and Intermediate-Layer Advantage",
+  "authors": "López-Cardona et al.",
+  "venue": "arXiv 2025",
+  "url": "https://arxiv.org/abs/2510.17833"
+ },
+ "shen2025alignmentbrains": {
+  "title": "Alignment between Brains and AI: Evidence for Convergent Evolution across Modalities, Scales and Training Trajectories",
+  "authors": "Shen et al.",
+  "venue": "arXiv 2025",
+  "url": "https://arxiv.org/abs/2507.01966"
+ },
+ "oozeer2025activationspace": {
+  "title": "Activation Space Interventions Can Be Transferred Between Large Language Models",
+  "authors": "Oozeer et al.",
+  "venue": "ICML 2025",
+  "url": "https://arxiv.org/abs/2503.04429"
+ },
+ "chen2025transferringlinear": {
+  "title": "Transferring Linear Features Across Language Models With Model Stitching",
+  "authors": "Chen et al.",
+  "venue": "NeurIPS 2025",
+  "url": "https://arxiv.org/abs/2506.06609"
  }
 }
