@@ -1,11 +1,11 @@
 section	key	summary	code	project
 The hypothesis and its revisions	huh2024platonic	Proposes that stronger models converge toward a shared statistical model of reality, with evidence within vision and across vision and language.	https://github.com/minyoungg/platonic-rep	https://phillipi.github.io/prh/
 The hypothesis and its revisions	wang2026debates	Revisits five debates that followed the hypothesis.		https://github.com/sophicle/prh-debates
-The hypothesis and its revisions	groger2026revisitingplatonic	Calibrates similarity scores against shuffled pairings. Local neighborhoods keep their trend, while most of the global trend disappears.	https://github.com/mlbio-epfl/Aristotelian	https://brbiclab.epfl.ch/projects/aristotelian/
-The hypothesis and its revisions	koepke2026backinto	Mutual k-NN alignment weakens in larger galleries, and the size trend predicts newer language models poorly.	https://github.com/akoepke/cave_umwelten	https://akoepke.github.io/cave_umwelten
+The hypothesis and its revisions	groger2026revisitingplatonic	Calibrates similarity scores against shuffled pairings. Convergence persists for local neighborhoods but largely disappears for global measures.	https://github.com/mlbio-epfl/Aristotelian	https://brbiclab.epfl.ch/projects/aristotelian/
+The hypothesis and its revisions	koepke2026backinto	Mutual k-NN alignment weakens in larger galleries, and earlier correlations predict newer language models poorly.	https://github.com/akoepke/cave_umwelten	https://akoepke.github.io/cave_umwelten
 The hypothesis and its revisions	you2026convergesplatonic	Separates who is related from how far apart they are, and finds alignment in minimum spanning trees.	https://github.com/junwon0/what-converges-prh	
 The hypothesis and its revisions	shi2026platoaristotle	Orders the proposed hypotheses by which one implies another, in a lattice of criteria.	https://github.com/EEthanShi/LRH	https://eethanshi.github.io/LRH
-The hypothesis and its revisions	herbst2026wheredoes	Tests captions, layers, and benchmarks across 21 language models. Clean and informative captions give stronger trends.	https://github.com/ExplainableML/prh-closer-look	
+The hypothesis and its revisions	herbst2026wheredoes	Tests captions, layers, and benchmarks across 21 language models. Clean and informative captions strengthen the correlation between alignment and language performance.	https://github.com/ExplainableML/prh-closer-look	
 Earlier evidence	mikolov2013exploitingsimilarities	A linear map between word-embedding spaces extends a small bilingual dictionary.		
 Earlier evidence	conneau2017wordtranslation	Learns such a map without parallel data.	https://github.com/facebookresearch/MUSE	
 Earlier evidence	sgaard2018limitationsunsupervised	Shows how unsupervised dictionary induction depends on the language pair and the corpora.		
@@ -48,7 +48,7 @@ Representational convergence: explanations (RQ2)	kumar2025questioningrepresentat
 Representational convergence: explanations (RQ2)	balestriero2026provingimproving	Links the choice of positive views in JEPAs to a common representation up to rotation.	https://github.com/galilai-group/prh-proof	https://huggingface.co/spaces/galilai-group/prh_demo
 Representational convergence: explanations (RQ2)	xu2026goodviews	Constructs global optima of Gaussian-regularized JEPAs that keep private variation.		
 Representational convergence: explanations (RQ2)	li2026samestate	Shows a case in which same-state pairs cannot select a unique subspace.		
-Representational convergence: other domains (RQ2)	boucherie2026life	Compares life-event models with text. Local alignment grows with model size and global alignment levels off.		
+Representational convergence: other domains (RQ2)	boucherie2026life	Compares life-event models with text. Local alignment increases with model size, whereas global alignment saturates.		
 Representational convergence: other domains (RQ2)	litman2026chess	Strong chess models are aligned, and a linear map can connect their hidden states.	https://github.com/David-31415/Sejnowski_Litman	
 Representational convergence: other domains (RQ2)	li2026platonicrepresentation	Tests the hypothesis on world models that share a prediction objective.		https://sellerbubble.github.io/platonic-representation-hypothesis-on-world-models
 Representational convergence: other domains (RQ2)	yashwante2026timeseries	Images can link time series and text in contrastive spaces.		

@@ -10,7 +10,7 @@ INTRO = {
     "The hypothesis and its revisions": "The hypothesis makes two claims: models are becoming more alike, and they are approaching a model of reality. These papers state, test, or narrow these claims.",
     "Earlier evidence": "Word embeddings, vision models, and language models showed shared representational structure before 2024.",
     "Shared representational structure (RQ1)": "Models can share features, relations among samples, or distances, and pairs of models can share more than larger groups do.",
-    "Representational convergence: evidence and factors (RQ2)": "The trend depends on the similarity measure, the models, and the data that are compared.",
+    "Representational convergence: evidence and factors (RQ2)": "Evidence for convergence depends on the similarity measure, the models, and the data that are compared.",
     "Representational convergence: explanations (RQ2)": "Shared data, shared tasks, capacity, and training dynamics can each lead to alignment, under different assumptions.",
     "Representational convergence: other domains (RQ2)": "Life events, chess, brains, materials, medicine, and astronomy offer independent tests of the hypothesis.",
     "Interpretations of convergence (RQ3)": "Shared representational structure may come from the underlying reality, from human experience, from language, or from the environment and goals of the learner.",

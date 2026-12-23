@@ -15,7 +15,7 @@
 
 As models become more capable, do their representations converge toward a shared statistical model of reality? This repository accompanies our survey of the **Platonic Representation Hypothesis**. It lists the papers by the sections of the survey, with links to their code, and it places their results on a shared benchmark side by side. It also holds the code for a few small checks that we added where the published results leave a gap.
 
-We follow the terms of the literature. **Representational structure** is how a model arranges data samples, such as images or sentences: which samples are neighbors (*relational structure*) and how far apart they are (*metric geometry*). Two models show **representational alignment** when they arrange the same samples in similar ways. This sense of alignment is unrelated to aligning models with human values. **Representational convergence** means that alignment increases as models become more capable. The survey asks three research questions:
+We follow the terms of the literature. **Representational structure** is the set of similarities among a model's representations of data samples, such as images or sentences. It includes which samples are neighbors (*relational structure*) and how far apart they are (*metric geometry*). Two models show **representational alignment** when their representational structures are similar for the same samples. This sense of alignment is unrelated to aligning models with human values. **Representational convergence** means that alignment increases as models become more capable. The survey asks three research questions:
 
 - **RQ1:** *What representational structure do independently trained models share?*
 - **RQ2:** *When and why do representations converge as models become more capable?*
@@ -61,7 +61,7 @@ Finished feature files are skipped, so an interrupted run can be restarted with 
 |:--|:--|
 | `prh_common/extract_text.py`, `extract_vision.py` | One feature file per model, with every layer |
 | `prh_common/metrics.py` | Mutual nearest neighbors, linear CKA, and debiased CKA |
-| `prh_common/analyze.py` | The five analyses, including shuffled references that repeat the layer search |
+| `prh_common/analyze.py` | The five analyses, including shuffled baselines that repeat the layer search |
 | `prh_common/data.py` | Loading the pairs and rewriting the captions |
 | `data/papers.tsv`, `data/meta.json` | The paper list behind this page |
 | `data/published_*.csv` | Values taken from published tables, text, and figures, with their sources |

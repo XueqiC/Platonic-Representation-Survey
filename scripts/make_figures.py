@@ -149,7 +149,7 @@ def metric_trend():
 
 
 def core():
-    """Share of neighbor links on which every model in a set agrees, against the mean over pairs of the same set."""
+    """Share of 10-NN edges on which every model in a set agrees, against the mean over pairs of the same set."""
     d = pd.read_csv(RES / "core.csv")
     fig, ax = axes(2.06, 1.52, .46, .08, .38, .24)
     ax.grid(color=GRID, lw=.6)
@@ -158,7 +158,7 @@ def core():
         ax.plot(g.index, g.mean_cross if name == "Mixed" else g.mean_pair, color=c[1], lw=.9, ls=(0, (3, 2)), zorder=2)
         ax.plot(g.index, g.all_models, color=c[1], lw=1, marker=k, ms=4.5, mfc=c[0], mec=c[1], mew=.8, zorder=3)
         print("core", name, g.round(4).to_dict("index"))
-    ax.set_xticks(range(2, d["size"].max() + 1, 2)); ax.set_xlabel("Number of models", labelpad=2); ax.set_ylabel("Shared links", labelpad=2); ax.set_ylim(0)
+    ax.set_xticks(range(2, d["size"].max() + 1, 2)); ax.set_xlabel("Number of models", labelpad=2); ax.set_ylabel("Shared edges", labelpad=2); ax.set_ylim(0)
     fig.legend([mk("^", CORAL, CORAL_E), mk("s", GREEN, GREEN_E), mk("o", BLUE, BLUE_E)], ["Vision", "Language", "Both"], loc="upper center", bbox_to_anchor=(.54, 1.01), ncol=3, columnspacing=.5, handletextpad=0, fontsize=FS - 1)
     save(fig, "core")
 
