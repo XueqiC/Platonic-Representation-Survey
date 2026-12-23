@@ -33,7 +33,7 @@ Representational convergence: evidence and factors (RQ2)	usama2026convergencewit
 Representational convergence: evidence and factors (RQ2)	hosseini2026modulatingcross	Choosing images that vision models represent similarly changes cross-modal alignment.		
 Representational convergence: evidence and factors (RQ2)	mashiah2026unimodalaugmentation	Augmentation-based objectives within one modality promote alignment across modalities.	https://github.com/shaham-lab/Aug-SSL-Implicit-Alignment	
 Representational convergence: explanations (RQ2)	li2025causesconsequences	Overlapping data and overlapping tasks each raise similarity in models trained from scratch.	https://anonymous.4open.science/r/ReprSimCauses-5D26	
-Representational convergence: explanations (RQ2)	tjandrasuwita2025understandingemergence	Relates alignment to the balance of redundant and unique information across modalities.	https://github.com/MeganTj/multimodal_alignment	
+Representational convergence: explanations (RQ2)	tjandrasuwita2025understandingemergence	Alignment depends on how much information two modalities share and how much is unique to each.	https://github.com/MeganTj/multimodal_alignment	
 Representational convergence: explanations (RQ2)	ciernik2025objectivedrives	The training objective helps determine whether similarity persists across datasets.	https://github.com/lciernik/similarity_consistency	
 Representational convergence: explanations (RQ2)	zimmermann2021contrastivelearning	Gives conditions under which contrastive learning inverts the data-generating process.	https://github.com/brendel-group/cl-ica	
 Representational convergence: explanations (RQ2)	daunhawer2023identifiabilityresults	Identifies the factors shared across modalities, up to stated transformations.	https://github.com/imantdaunhawer/multimodal-contrastive-learning	
@@ -60,12 +60,12 @@ Representational convergence: other domains (RQ2)	li2025platonicrepresentation	A
 Representational convergence: other domains (RQ2)	universetbd2025platonicuniverse	In astronomy, models with stronger local alignment can also predict physical properties better.	https://github.com/UniverseTBD/platonic-universe	
 Representational convergence: other domains (RQ2)	duraphe2026sharedgeometry	A linear predictor of redshift fitted on one survey fails on another.	https://anonymous.4open.science/r/hidden-topology-3DC3/	
 Representational convergence: other domains (RQ2)	xie2026sensorimotoralignment	Measures how well a robot model's sensory representation matches the geometry of motion, and relates this to task success.	https://github.com/yunfeixie233/sensorimotor-alignment	https://yunfeixie233.github.io/s2
-Interpretations of convergence (RQ3)	wang2025wordsthat	Prompts that invite sensory imagery change how language models align with perception.	https://github.com/sophicle/sensory	
-Interpretations of convergence (RQ3)	kutlu2026convergingrepresentations	Attributes most of the gain over a function-word skeleton to object nouns.	https://github.com/fatihkutlu/converging-representations	
+Interpretations of convergence (RQ3)	wang2025wordsthat	Prompts that ask a language model to see or hear bring it closer to vision or audio models.	https://github.com/sophicle/sensory	
+Interpretations of convergence (RQ3)	kutlu2026convergingrepresentations	Object nouns account for most of the alignment that words add to a skeleton of mainly function words.	https://github.com/fatihkutlu/converging-representations	
 Interpretations of convergence (RQ3)	kutlu2026platonicrepresentations	Corrects alignment estimates for variation among captions of the same image.	https://github.com/fatihkutlu/lossy-platonic-alignment	
-Interpretations of convergence (RQ3)	ramidi2026representationalalignment	Asks how invariant semantic relations could support an account of meaning.		
-Interpretations of convergence (RQ3)	zhang2026wittgensteinianrepresentation	Proposes that the semantic organization of language attracts multimodal representations.		
-Interpretations of convergence (RQ3)	bosch2026umweltrepresentation	Ties shared representational structure to the perceptual and action constraints that learners face.		
+Interpretations of convergence (RQ3)	ramidi2026representationalalignment	Explains shared semantic relations by patterns in human experience, not by a fundamental level of reality.		
+Interpretations of convergence (RQ3)	zhang2026wittgensteinianrepresentation	Proposes that other modalities move toward the way in which language organizes meaning.		
+Interpretations of convergence (RQ3)	bosch2026umweltrepresentation	Argues that systems form similar representations when they can perceive and do similar things.		
 Interpretations of convergence (RQ3)	levine2025cave	An essay on what language models can learn from human descriptions of the world.		
 Applications	moschella2022relativerepresentations	Describes samples by their similarity to anchors, so that separate models can communicate.	https://github.com/lucmos/relreps	
 Applications	norelli2023asif	Connects frozen encoders with image–caption pairs and no further training.	https://github.com/noranta4/ASIF	

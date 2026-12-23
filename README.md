@@ -15,7 +15,7 @@
 
 As models become more capable, do their representations converge toward a shared statistical model of reality? This repository accompanies our survey of the **Platonic Representation Hypothesis**. It lists the papers by the sections of the survey, with links to their code, and it places their results on a shared benchmark side by side. It also holds the code for a few small checks that we added where the published results leave a gap.
 
-We follow the terms of the literature. **Representational structure** is how a model arranges data samples, such as images or sentences: which samples are neighbors (*relational structure*) and how far apart they are (*metric geometry*). **Representational alignment** is the similarity between the representational structures of two models, and **representational convergence** is an increase in alignment as models become more capable. The survey asks three research questions:
+We follow the terms of the literature. **Representational structure** is how a model arranges data samples, such as images or sentences: which samples are neighbors (*relational structure*) and how far apart they are (*metric geometry*). Two models show **representational alignment** when they arrange the same samples in similar ways. This sense of alignment is unrelated to aligning models with human values. **Representational convergence** means that alignment increases as models become more capable. The survey asks three research questions:
 
 - **RQ1:** *What representational structure do independently trained models share?*
 - **RQ2:** *When and why do representations converge as models become more capable?*
@@ -25,13 +25,13 @@ We follow the terms of the literature. **Representational structure** is how a m
 
 | Section | What it covers | Papers |
 |:--|:--|--:|
-| [The hypothesis and its revisions](#the-hypothesis-and-its-revisions) | The hypothesis joins a direction of change to an endpoint. These papers state it, test it, or replace it with a narrower claim. | 7 |
+| [The hypothesis and its revisions](#the-hypothesis-and-its-revisions) | The hypothesis makes two claims: models are becoming more alike, and they are approaching a model of reality. These papers state, test, or narrow these claims. | 7 |
 | [Earlier evidence](#earlier-evidence) | Word embeddings, vision models, and language models showed shared representational structure before 2024. | 9 |
 | [Shared representational structure (RQ1)](#shared-representational-structure-rq1) | Models can share features, relations among samples, or distances, and pairs of models can share more than larger groups do. | 13 |
 | [Representational convergence: evidence and factors (RQ2)](#representational-convergence-evidence-and-factors-rq2) | The trend depends on the similarity measure, the models, and the data that are compared. | 4 |
 | [Representational convergence: explanations (RQ2)](#representational-convergence-explanations-rq2) | Shared data, shared tasks, capacity, and training dynamics can each lead to alignment, under different assumptions. | 16 |
 | [Representational convergence: other domains (RQ2)](#representational-convergence-other-domains-rq2) | Life events, chess, brains, materials, medicine, and astronomy offer independent tests of the hypothesis. | 12 |
-| [Interpretations of convergence (RQ3)](#interpretations-of-convergence-rq3) | Shared representational structure may come from the underlying reality, from meaning, from language, or from the environment of the learner. | 7 |
+| [Interpretations of convergence (RQ3)](#interpretations-of-convergence-rq3) | Shared representational structure may come from the underlying reality, from human experience, from language, or from the environment and goals of the learner. | 7 |
 | [Applications](#applications) | Shared representational structure can be used to match samples across models and to transfer interventions. | 19 |
 | [Related surveys](#related-surveys) | Reviews of representational alignment and similarity measures. | 3 |
 | [Datasets behind the shared benchmark](#datasets-behind-the-shared-benchmark) | Image and caption sources for the shared benchmark. | 2 |
@@ -40,7 +40,7 @@ We follow the terms of the literature. **Representational structure** is how a m
 
 ### The hypothesis and its revisions
 
-The hypothesis joins a direction of change to an endpoint. These papers state it, test it, or replace it with a narrower claim.
+The hypothesis makes two claims: models are becoming more alike, and they are approaching a model of reality. These papers state, test, or narrow these claims.
 
 | Paper | In one sentence | Links |
 |:--|:--|:--|
@@ -114,7 +114,7 @@ Shared data, shared tasks, capacity, and training dynamics can each lead to alig
 | Paper | In one sentence | Links |
 |:--|:--|:--|
 | **[Causes and Consequences of Representational Similarity in Machine Learning Models](https://arxiv.org/abs/2505.13899)**<br><sub>Li et al. · arXiv 2025</sub> | Overlapping data and overlapping tasks each raise similarity in models trained from scratch. | <a href="https://anonymous.4open.science/r/ReprSimCauses-5D26"><img alt="Code" src="https://img.shields.io/badge/code-link-5B7FA3?style=flat-square"></a> |
-| **[Understanding the emergence of multimodal representation alignment](https://arxiv.org/abs/2502.16282)**<br><sub>Tjandrasuwita et al. · ICML 2025</sub> | Relates alignment to the balance of redundant and unique information across modalities. | <a href="https://github.com/MeganTj/multimodal_alignment"><img alt="Code" src="https://img.shields.io/github/stars/MeganTj/multimodal_alignment?style=flat-square&logo=github&label=code&color=5B7FA3"></a> |
+| **[Understanding the emergence of multimodal representation alignment](https://arxiv.org/abs/2502.16282)**<br><sub>Tjandrasuwita et al. · ICML 2025</sub> | Alignment depends on how much information two modalities share and how much is unique to each. | <a href="https://github.com/MeganTj/multimodal_alignment"><img alt="Code" src="https://img.shields.io/github/stars/MeganTj/multimodal_alignment?style=flat-square&logo=github&label=code&color=5B7FA3"></a> |
 | **[Objective drives the consistency of representational similarity across datasets](https://arxiv.org/abs/2411.05561)**<br><sub>Ciernik et al. · ICML 2025</sub> | The training objective helps determine whether similarity persists across datasets. | <a href="https://github.com/lciernik/similarity_consistency"><img alt="Code" src="https://img.shields.io/github/stars/lciernik/similarity_consistency?style=flat-square&logo=github&label=code&color=5B7FA3"></a> |
 | **[Contrastive learning inverts the data generating process](https://arxiv.org/abs/2102.08850)**<br><sub>Zimmermann et al. · ICML 2021</sub> | Gives conditions under which contrastive learning inverts the data-generating process. | <a href="https://github.com/brendel-group/cl-ica"><img alt="Code" src="https://img.shields.io/github/stars/brendel-group/cl-ica?style=flat-square&logo=github&label=code&color=5B7FA3"></a> |
 | **[Identifiability Results for Multimodal Contrastive Learning](https://arxiv.org/abs/2303.09166)**<br><sub>Daunhawer et al. · arXiv 2023</sub> | Identifies the factors shared across modalities, up to stated transformations. | <a href="https://github.com/imantdaunhawer/multimodal-contrastive-learning"><img alt="Code" src="https://img.shields.io/github/stars/imantdaunhawer/multimodal-contrastive-learning?style=flat-square&logo=github&label=code&color=5B7FA3"></a> |
@@ -155,16 +155,16 @@ Life events, chess, brains, materials, medicine, and astronomy offer independent
 
 ### Interpretations of convergence (RQ3)
 
-Shared representational structure may come from the underlying reality, from meaning, from language, or from the environment of the learner.
+Shared representational structure may come from the underlying reality, from human experience, from language, or from the environment and goals of the learner.
 
 | Paper | In one sentence | Links |
 |:--|:--|:--|
-| **[Words That Make Language Models Perceive](https://arxiv.org/abs/2510.02425)**<br><sub>Wang et al. · arXiv 2025</sub> | Prompts that invite sensory imagery change how language models align with perception. | <a href="https://github.com/sophicle/sensory"><img alt="Code" src="https://img.shields.io/github/stars/sophicle/sensory?style=flat-square&logo=github&label=code&color=5B7FA3"></a> |
-| **[What Do Converging Representations Share? A Channel-Theoretic Content Decomposition of Cross-Modal Alignment](https://arxiv.org/abs/2612.08354)**<br><sub>Kutlu · arXiv 2026</sub> | Attributes most of the gain over a function-word skeleton to object nouns. | <a href="https://github.com/fatihkutlu/converging-representations"><img alt="Code" src="https://img.shields.io/github/stars/fatihkutlu/converging-representations?style=flat-square&logo=github&label=code&color=5B7FA3"></a> |
+| **[Words That Make Language Models Perceive](https://arxiv.org/abs/2510.02425)**<br><sub>Wang et al. · arXiv 2025</sub> | Prompts that ask a language model to see or hear bring it closer to vision or audio models. | <a href="https://github.com/sophicle/sensory"><img alt="Code" src="https://img.shields.io/github/stars/sophicle/sensory?style=flat-square&logo=github&label=code&color=5B7FA3"></a> |
+| **[What Do Converging Representations Share? A Channel-Theoretic Content Decomposition of Cross-Modal Alignment](https://arxiv.org/abs/2612.08354)**<br><sub>Kutlu · arXiv 2026</sub> | Object nouns account for most of the alignment that words add to a skeleton of mainly function words. | <a href="https://github.com/fatihkutlu/converging-representations"><img alt="Code" src="https://img.shields.io/github/stars/fatihkutlu/converging-representations?style=flat-square&logo=github&label=code&color=5B7FA3"></a> |
 | **[Platonic Representations under Lossy Observations: Reliability-Corrected Estimation of Cross-Modal Alignment](https://arxiv.org/abs/2611.37526)**<br><sub>Kutlu · arXiv 2026</sub> | Corrects alignment estimates for variation among captions of the same image. | <a href="https://github.com/fatihkutlu/lossy-platonic-alignment"><img alt="Code" src="https://img.shields.io/github/stars/fatihkutlu/lossy-platonic-alignment?style=flat-square&logo=github&label=code&color=5B7FA3"></a> |
-| **[The Representational Alignment Hypothesis: Evidence for and Consequences of Invariant Semantic Structure Across Embedding Modalities](https://arxiv.org/abs/2602.16584)**<br><sub>Ramidi and Scharp · arXiv 2026</sub> | Asks how invariant semantic relations could support an account of meaning. |  |
-| **[The Wittgensteinian Representation Hypothesis: Is Language the Attractor of Multimodal Convergence?](https://arxiv.org/abs/2605.09352)**<br><sub>Zhang et al. · arXiv 2026</sub> | Proposes that the semantic organization of language attracts multimodal representations. |  |
-| **[The Umwelt Representation Hypothesis: Rethinking Universality](https://arxiv.org/abs/2604.17960)**<br><sub>Bosch et al. · arXiv 2026</sub> | Ties shared representational structure to the perceptual and action constraints that learners face. |  |
+| **[The Representational Alignment Hypothesis: Evidence for and Consequences of Invariant Semantic Structure Across Embedding Modalities](https://arxiv.org/abs/2602.16584)**<br><sub>Ramidi and Scharp · arXiv 2026</sub> | Explains shared semantic relations by patterns in human experience, not by a fundamental level of reality. |  |
+| **[The Wittgensteinian Representation Hypothesis: Is Language the Attractor of Multimodal Convergence?](https://arxiv.org/abs/2605.09352)**<br><sub>Zhang et al. · arXiv 2026</sub> | Proposes that other modalities move toward the way in which language organizes meaning. |  |
+| **[The Umwelt Representation Hypothesis: Rethinking Universality](https://arxiv.org/abs/2604.17960)**<br><sub>Bosch et al. · arXiv 2026</sub> | Argues that systems form similar representations when they can perceive and do similar things. |  |
 | **[Language Models in Plato’s Cave](https://sergeylevine.substack.com/p/language-models-in-platos-cave)**<br><sub>Levine · Essay 2025</sub> | An essay on what language models can learn from human descriptions of the world. |  |
 
 <div align="right"><a href="#contents">Back to contents</a></div>
