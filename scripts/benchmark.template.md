@@ -35,8 +35,8 @@ The panels below redraw results from these and two related papers. The alignment
 </tr>
 <tr>
 <td width="33%"><img src="assets/figures/bench_size.png" alt="Published overlap against model size for dense and sparse models"></td>
-<td width="33%" align="center"><img src="assets/figures/content_coco.png" alt="Published contribution of each word class to the overlap" width="80%"></td>
-<td width="33%" align="center"><img src="assets/figures/use_transfer.png" alt="Published success of transferring a hidden state for three ways to choose layers" width="80%"></td>
+<td width="33%"><img src="assets/figures/content_coco.png" alt="Published contribution of each word class to the overlap"></td>
+<td width="33%"><img src="assets/figures/use_transfer.png" alt="Published success of transferring a hidden state for three ways to choose layers"></td>
 </tr>
 <tr>
 <td valign="top"><b>Size needs a definition.</b> <a href="{balestriero2026platonicreasoning}">Balestriero and LeCun (2026a)</a> report overlap for 22 language models. Its relation to size is much clearer when sparse models are placed at their active size, which we take from the model cards.</td>
@@ -56,14 +56,14 @@ The survey relies on published results wherever they exist. We ran a few small c
 <td width="33%"><img src="assets/figures/bench_gallery.png" alt="Overlap against gallery size"></td>
 </tr>
 <tr>
-<td valign="top"><b>References for raw scores.</b> In line with Gröger et al., shuffled pairs already reach a CKA of {cka_shuffled}, against {cka_trained} for true pairs. Untrained pairs reach an overlap of {mknn_untrained}, as <a href="{herbst2026wheredoes}">Herbst et al. (2026)</a> report for random weights.</td>
+<td valign="top"><b>References for raw scores.</b> In line with Gröger et al., shuffled pairs already reach a CKA of {cka_shuffled}, against {cka_trained} for true pairs. Untrained pairs reach an overlap of {mknn_untrained}, as <a href="{herbst2026wheredoes}">Herbst et al. (2026)</a> report.</td>
 <td valign="top"><b>Trend with size.</b> In line with Gröger et al. and Shi et al., calibration lowers the rank correlation with size from {cka_raw} to {cka_cal} for CKA and leaves it at {mknn_cal} for overlap. Among the {n_big} models with at least 7B parameters, the trend for overlap is flat ({mknn_big}).</td>
 <td valign="top"><b>Gallery size.</b> As Koepke et al. first reported, overlap at ten neighbors falls in a larger gallery (from {small} to {large} between 256 and 4,096 inputs), and overlap within the nearest 1% stays between {low} and {high}.</td>
 </tr>
 <tr>
-<td width="33%"><img src="assets/figures/core.png" alt="Share of neighbor links common to all models in a set"></td>
-<td width="33%" align="center"><img src="assets/figures/content_wit.png" alt="Share of the overlap kept after rewriting captions" width="80%"></td>
-<td width="33%" align="center"><img src="assets/figures/use_retrieval.png" alt="Retrieval recall for three ways to choose layers" width="80%"></td>
+<td width="33%"><img src="assets/figures/core.png" alt="Share of neighbor links common to all models in a group"></td>
+<td width="33%"><img src="assets/figures/content_wit.png" alt="Share of the overlap kept after rewriting captions"></td>
+<td width="33%"><img src="assets/figures/use_retrieval.png" alt="Retrieval recall for three ways to choose layers"></td>
 </tr>
 <tr>
 <td valign="top"><b>From pairs to populations.</b> Published comparisons mostly report pairs. A vision model and a language model share {pair} of their neighbor links, whereas {size} models from different families share only {all}. Dashed lines show the average pair.</td>

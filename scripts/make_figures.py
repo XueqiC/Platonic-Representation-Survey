@@ -29,7 +29,7 @@ def save(fig, name):
 def bench_levels():
     d = pd.read_csv(PUB / "published_levels.csv")
     rows = []
-    for lab, kind, c in (("Random", "Random weights", (GRAY, GRAY_E)), ("Unaligned", "Unaligned vision and language", (BLUE, BLUE_E)), ("Text JEPA", "Good-view text encoder", (GREEN, GREEN_E)),
+    for lab, kind, c in (("Untrained", "Random weights", (GRAY, GRAY_E)), ("Independent", "Unaligned vision and language", (BLUE, BLUE_E)), ("Text JEPA", "Good-view text encoder", (GREEN, GREEN_E)),
                          ("Trained jointly", "Jointly trained", (PURPLE, PURPLE_E)), ("Within vision", "Within vision", (CORAL, CORAL_E))):
         s = d[d.kind == kind]; rows.append((lab, s.low.min(), s.high.max(), c))
     fig, ax = axes(2.06, 1.52, .88, .12, .38, .10)
@@ -177,9 +177,9 @@ def bench_gallery():
     save(fig, "bench_gallery")
 
 
-def bars(rows, name, xlabel, xlim, fmt, height=1.08, left=.74):
+def bars(rows, name, xlabel, xlim, fmt, height=1.08, left=.74, width=1.49):
     """Short horizontal bars with the value printed at the end. Rows: label, value, low, high, colors."""
-    fig, ax = axes(1.49, height, left, .05, .34, .04)
+    fig, ax = axes(width, height, left, .05, .34, .04)
     for i, (lab, v, lo, hi, c) in enumerate(rows):
         ax.barh(i, v, .62, facecolor=c[0], edgecolor=c[1], lw=.7)
         if hi is not None: ax.hlines(i, lo, hi, color=c[1], lw=1)
@@ -192,7 +192,7 @@ def bars(rows, name, xlabel, xlim, fmt, height=1.08, left=.74):
 def content_coco():
     """Contribution of each word class to the overlap on COCO (Kutlu, 2026b)."""
     d = pd.read_csv(PUB / "published_content.csv")
-    bars([(r.label, r.contribution, None, None, (BLUE, BLUE_E) if r.label == "Object nouns" else (GRAY, GRAY_E)) for r in d.itertuples()], "content_coco", "Overlap", (0, .112), "{:.3f}", 1.38, .80)
+    bars([(r.label, r.contribution, None, None, (BLUE, BLUE_E) if r.label == "Object nouns" else (GRAY, GRAY_E)) for r in d.itertuples()], "content_coco", "Overlap", (0, .068), "{:.3f}", 1.36, .86, 3.03)
 
 
 def content_wit():
@@ -200,12 +200,12 @@ def content_wit():
     d = pd.read_csv(RES / "rewrites.csv"); V = dict(VISION); d = d[d.vision.map(V).eq("DINOv2") & ~d.language.str.endswith(SEED0)]
     per = d.groupby(["language", "variant"]).score.mean().unstack() - d.null.mean(); m = 100 * per.mean() / per["full"].mean(); print("kept", len(per), m.round(1).to_dict())
     rows = [("Original", "full"), ("Nouns only", "nouns"), ("Shuffled", "shuffled"), ("No nouns", "no_nouns"), ("Function", "function")]
-    bars([(lab, m[k], None, None, (BLUE, BLUE_E) if k == "nouns" else (GRAY, GRAY_E)) for lab, k in rows], "content_wit", "Share kept (%)", (0, 135), "{:.0f}", 1.38, .70)
+    bars([(lab, m[k], None, None, (BLUE, BLUE_E) if k == "nouns" else (GRAY, GRAY_E)) for lab, k in rows], "content_wit", "Share kept (%)", (0, 125), "{:.0f}", 1.52, .74, 2.06)
 
 
 def use_transfer():
     """Median transfer accuracy published by Cheng et al. (2026), in percent."""
-    bars([("Same model", 55, None, None, (GRAY, GRAY_E)), ("Best layer", 41, None, None, (BLUE, BLUE_E)), ("Most aligned", 4.5, None, None, (CORAL, CORAL_E))], "use_transfer", "Success (%)", (0, 88), "{:g}")
+    bars([("Same model", 55, None, None, (GRAY, GRAY_E)), ("Best layer", 41, None, None, (BLUE, BLUE_E)), ("Most aligned", 4.5, None, None, (CORAL, CORAL_E))], "use_transfer", "Success (%)", (0, 63), "{:g}", .86, .86, 3.03)
 
 
 def use_retrieval():
@@ -216,7 +216,7 @@ def use_retrieval():
         rows.append(dict(language=m, vision=v, aligned=a.r10, best=b.r10, last=e.r10, rho=g["align"].rank().corr(g.r10.rank()), text_a=a.text_layer, text_b=b.text_layer, vis_a=a.vision_layer, vis_b=b.vision_layer))
     r = pd.DataFrame(rows); r.to_csv(RES / "layers_summary.csv", index=False); print(r[["aligned", "best", "last", "rho"]].agg(["mean", "min", "max"]).round(4).to_string())
     q = lambda k: (100 * r[k].mean(), 100 * r[k].quantile(.1), 100 * r[k].quantile(.9))
-    bars([("Last layer", *q("last"), (GRAY, GRAY_E)), ("Best layer", *q("best"), (BLUE, BLUE_E)), ("Most aligned", *q("aligned"), (CORAL, CORAL_E))], "use_retrieval", "Recall (%)", (0, 135 * r.best.quantile(.9)), "{:.0f}")
+    bars([("Last layer", *q("last"), (GRAY, GRAY_E)), ("Best layer", *q("best"), (BLUE, BLUE_E)), ("Most aligned", *q("aligned"), (CORAL, CORAL_E))], "use_retrieval", "Recall (%)", (0, 125 * r.best.quantile(.9)), "{:.0f}", 1.52, .82, 2.06)
 
 
 for name in args.panels:

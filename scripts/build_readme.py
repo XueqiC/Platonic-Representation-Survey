@@ -7,14 +7,14 @@ R = Path(__file__).resolve().parents[1]
 rows = list(csv.DictReader(open(R / "data/papers.tsv", encoding="utf-8"), delimiter="\t"))
 meta = json.load(open(R / "data/meta.json", encoding="utf-8"))
 INTRO = {
-    "The proposal and its critics": "The hypothesis joins a direction of change to a candidate destination. These papers state it, test it, or replace it with a narrower claim.",
-    "Before the hypothesis": "Similar regularities were documented in word embeddings, vision, and language before 2024.",
-    "Why representations might converge": "Shared data, shared tasks, capacity, and training dynamics can each lead to alignment, under different assumptions.",
-    "What structure models share": "Models can share features, nearest neighbors, or distances, and these are different kinds of alignment.",
-    "When alignment increases": "A trend depends on what is counted, which models are compared, and which inputs are chosen.",
-    "Evidence beyond captioned images": "Life events, chess, brains, materials, medicine, and astronomy offer other ways to ask what a model has recovered.",
-    "What the shared structure represents": "The shared part may come from the world, from meaning, from language, or from the environment of the learner.",
-    "What shared structure can do": "Applications test the hypothesis by asking what a second system can recover or change.",
+    "The hypothesis and its revisions": "The hypothesis joins a direction of change to an endpoint. These papers state it, test it, or replace it with a narrower claim.",
+    "Earlier evidence": "Word embeddings, vision models, and language models showed shared representational structure before 2024.",
+    "Shared representational structure (RQ1)": "Models can share features, relations among inputs, or distances, and pairs of models can share more than larger groups do.",
+    "Representational convergence: evidence and factors (RQ2)": "The trend depends on the similarity measure, the models, and the inputs that are compared.",
+    "Representational convergence: explanations (RQ2)": "Shared data, shared tasks, capacity, and training dynamics can each lead to alignment, under different assumptions.",
+    "Representational convergence: other domains (RQ2)": "Life events, chess, brains, materials, medicine, and astronomy offer independent tests of the hypothesis.",
+    "Interpretations of convergence (RQ3)": "Shared representational structure may come from the underlying reality, from meaning, from language, or from the environment of the learner.",
+    "Applications": "Shared representational structure can be used to match inputs across models and to transfer interventions.",
     "Related surveys": "Reviews of representational alignment and similarity measures.",
     "Datasets behind the shared benchmark": "Image and caption sources for the shared benchmark.",
 }

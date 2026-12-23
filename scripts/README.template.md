@@ -13,17 +13,17 @@
 
 </div>
 
-As models become more capable, do their representations converge toward a shared statistical model of reality? This repository accompanies our survey of the **Platonic Representation Hypothesis**. It lists the papers in the order in which the survey discusses them, with links to their code, and it places their results on a shared benchmark side by side. It also holds the code for a few small checks that we added where the published results leave a gap.
+As models become more capable, do their representations converge toward a shared statistical model of reality? This repository accompanies our survey of the **Platonic Representation Hypothesis**. It lists the papers by the sections of the survey, with links to their code, and it places their results on a shared benchmark side by side. It also holds the code for a few small checks that we added where the published results leave a gap.
 
 We follow the terms of the literature. **Representational structure** is how a model arranges its inputs: which inputs are neighbors (*relational structure*) and how far apart they are (*metric geometry*). **Representational alignment** is the similarity between the representational structures of two models, and **representational convergence** is an increase in alignment as models become more capable. The survey asks three research questions:
 
 - **RQ1:** *What representational structure do independently trained models share?*
 - **RQ2:** *When and why do representations converge as models become more capable?*
-- **RQ3:** *What does this shared structure reveal about the underlying reality?*
+- **RQ3:** *What does the shared representational structure reveal about the underlying reality?*
 
 ## Contents
 
-| Section | Question | Papers |
+| Section | What it covers | Papers |
 |:--|:--|--:|
 {{TOC}}
 
