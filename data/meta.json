@@ -56,7 +56,7 @@
  "benartzy2026globaldivergence": {
   "title": "Global Divergence, Local Convergence: Representation Geometry in SSMs and Transformers",
   "authors": "Ben-Artzy and Schwartz",
-  "venue": "arXiv 2026",
+  "venue": "EMNLP 2026",
   "url": "https://arxiv.org/abs/2609.08692"
  },
  "bender2020climbing": {
@@ -68,19 +68,19 @@
  "bosch2026umweltrepresentation": {
   "title": "The Umwelt Representation Hypothesis: Rethinking Universality",
   "authors": "Bosch et al.",
-  "venue": "arXiv 2026",
+  "venue": "Trends in Cognitive Sciences 2026",
   "url": "https://arxiv.org/abs/2604.17960"
  },
  "boucherie2026life": {
   "title": "Testing the Platonic Representation Hypothesis with Life-Event Models",
   "authors": "Boucherie and Lehmann",
-  "venue": "arXiv 2026",
+  "venue": "ICLR 2027",
   "url": "https://arxiv.org/abs/2612.30490"
  },
  "chen2024universaldimensions": {
   "title": "Universal dimensions of visual representation",
   "authors": "Chen and Bonner",
-  "venue": "arXiv 2024",
+  "venue": "Science Advances 2025",
   "url": "https://arxiv.org/abs/2408.12804"
  },
  "cheng2026latentaudit": {
@@ -90,10 +90,10 @@
   "url": "https://arxiv.org/abs/2608.04893"
  },
  "cheng2026platoskey": {
-  "title": "Plato's Key",
+  "title": "Plato's Key: The Shared Geometry of Language Models",
   "authors": "Cheng et al.",
-  "venue": "Research blog 2026",
-  "url": "https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key"
+  "venue": "arXiv 2026",
+  "url": "https://arxiv.org/abs/2612.33762"
  },
  "ciernik2025objectivedrives": {
   "title": "Objective drives the consistency of representational similarity across datasets",
@@ -104,13 +104,13 @@
  "conneau2017wordtranslation": {
   "title": "Word Translation Without Parallel Data",
   "authors": "Conneau et al.",
-  "venue": "arXiv 2017",
+  "venue": "ICLR 2018",
   "url": "https://arxiv.org/abs/1710.04087"
  },
  "daunhawer2023identifiabilityresults": {
   "title": "Identifiability Results for Multimodal Contrastive Learning",
   "authors": "Daunhawer et al.",
-  "venue": "arXiv 2023",
+  "venue": "ICLR 2023",
   "url": "https://arxiv.org/abs/2303.09166"
  },
  "doshi2026theoryplatonic": {
@@ -122,13 +122,13 @@
  "dravid2023rosettaneurons": {
   "title": "Rosetta Neurons: Mining the Common Units in a Model Zoo",
   "authors": "Dravid et al.",
-  "venue": "arXiv 2023",
+  "venue": "ICCV 2023",
   "url": "https://arxiv.org/abs/2306.09346"
  },
  "dravid2026neuronpopulations": {
   "title": "Neuron Populations Exhibit Divergent Selectivity with Scale",
   "authors": "Dravid et al.",
-  "venue": "arXiv 2026",
+  "venue": "NeurIPS 2026",
   "url": "https://arxiv.org/abs/2606.03990"
  },
  "duraphe2026sharedgeometry": {
@@ -170,7 +170,7 @@
  "gurnee2024universalneurons": {
   "title": "Universal Neurons in GPT2 Language Models",
   "authors": "Gurnee et al.",
-  "venue": "arXiv 2024",
+  "venue": "TMLR 2024",
   "url": "https://arxiv.org/abs/2401.12181"
  },
  "herbst2026wheredoes": {
@@ -254,7 +254,7 @@
  "lee2025sharedglobal": {
   "title": "Shared Global and Local Geometry of Language Model Embeddings",
   "authors": "Lee et al.",
-  "venue": "arXiv 2025",
+  "venue": "COLM 2025",
   "url": "https://arxiv.org/abs/2503.21073"
  },
  "levine2025cave": {
@@ -278,13 +278,13 @@
  "li2025causesconsequences": {
   "title": "Causes and Consequences of Representational Similarity in Machine Learning Models",
   "authors": "Li et al.",
-  "venue": "arXiv 2025",
+  "venue": "ICML 2026",
   "url": "https://arxiv.org/abs/2505.13899"
  },
  "li2025platonicrepresentation": {
   "title": "Platonic representation of foundation machine learning interatomic potentials",
   "authors": "Li and Walsh",
-  "venue": "arXiv 2025",
+  "venue": "Nature Machine Intelligence 2026",
   "url": "https://arxiv.org/abs/2512.05349"
  },
  "li2026platonicrepresentation": {
@@ -320,13 +320,13 @@
  "mahner2026characterizinguniversal": {
   "title": "Characterizing universal object representations across vision models",
   "authors": "Mahner et al.",
-  "venue": "arXiv 2026",
+  "venue": "NeurIPS 2026",
   "url": "https://arxiv.org/abs/2605.13675"
  },
  "maniparambil2024visionlanguage": {
   "title": "Do Vision and Language Encoders Represent the World Similarly?",
   "authors": "Maniparambil et al.",
-  "venue": "arXiv 2024",
+  "venue": "CVPR 2024",
   "url": "https://arxiv.org/abs/2401.05224"
  },
  "marconato2025allor": {
@@ -338,7 +338,7 @@
  "marcosmanchon2026platonicrepresentations": {
   "title": "Platonic Representations in the Human Brain: Unsupervised Recovery of Universal Geometry",
   "authors": "Marcos-Manchón et al.",
-  "venue": "arXiv 2026",
+  "venue": "NeurIPS 2026",
   "url": "https://arxiv.org/abs/2605.20496"
  },
  "mashiah2026unimodalaugmentation": {
@@ -356,7 +356,7 @@
  "moschella2022relativerepresentations": {
   "title": "Relative representations enable zero-shot latent space communication",
   "authors": "Moschella et al.",
-  "venue": "arXiv 2022",
+  "venue": "ICLR 2023",
   "url": "https://arxiv.org/abs/2209.15430"
  },
  "murphy2024correcting": {
@@ -386,7 +386,7 @@
  "onoe2024": {
   "title": "DOCCI: Descriptions of Connected and Contrasting Images",
   "authors": "Onoe et al.",
-  "venue": "arXiv 2024",
+  "venue": "ECCV 2024",
   "url": "https://arxiv.org/abs/2404.19753"
  },
  "park2026platonictask": {
@@ -452,13 +452,13 @@
  "srinivasan2021": {
   "title": "WIT: Wikipedia-based Image Text Dataset for Multimodal Multilingual Machine Learning",
   "authors": "Srinivasan et al.",
-  "venue": "arXiv 2021",
+  "venue": "SIGIR 2021",
   "url": "https://arxiv.org/abs/2103.01913"
  },
  "sucholutsky2023gettingaligned": {
   "title": "Getting aligned on representational alignment",
   "authors": "Sucholutsky et al.",
-  "venue": "arXiv 2023",
+  "venue": "TMLR 2025",
   "url": "https://arxiv.org/abs/2310.13018"
  },
  "sun2026matterscross": {
@@ -470,7 +470,7 @@
  "syrota2026identifiablealignment": {
   "title": "Identifiable alignment of unpaired representations",
   "authors": "Syrota et al.",
-  "venue": "arXiv 2026",
+  "venue": "NeurIPS 2026",
   "url": "https://arxiv.org/abs/2611.11460"
  },
  "thapliyal2022": {
@@ -506,7 +506,7 @@
  "wang2025wordsthat": {
   "title": "Words That Make Language Models Perceive",
   "authors": "Wang et al.",
-  "venue": "arXiv 2025",
+  "venue": "NeurIPS 2026",
   "url": "https://arxiv.org/abs/2510.02425"
  },
  "wang2026debates": {
@@ -566,7 +566,7 @@
  "zhou2026crosslingual": {
   "title": "Cross-Lingual Alignment Without Joint Training: Do Monolingual Language Models Converge on Universal Representations?",
   "authors": "Zhou et al.",
-  "venue": "arXiv 2026",
+  "venue": "EMNLP 2026",
   "url": "https://arxiv.org/abs/2608.27115"
  },
  "zimmermann2021contrastivelearning": {
@@ -596,7 +596,7 @@
  "kapoor2025bridging": {
   "title": "Bridging Critical Gaps in Convergent Learning: How Representational Alignment Evolves Across Layers, Training, and Distribution Shifts",
   "authors": "Kapoor et al.",
-  "venue": "arXiv 2025",
+  "venue": "NeurIPS 2025",
   "url": "https://arxiv.org/abs/2502.18710"
  },
  "reizinger2025position": {
@@ -608,7 +608,7 @@
  "nielsen2025closeness": {
   "title": "When Does Closeness in Distribution Imply Representational Similarity? An Identifiability Perspective",
   "authors": "Nielsen et al.",
-  "venue": "arXiv 2025",
+  "venue": "NeurIPS 2025",
   "url": "https://arxiv.org/abs/2506.03784"
  },
  "lopezcardona2025brainlanguage": {
@@ -620,7 +620,7 @@
  "shen2025alignmentbrains": {
   "title": "Alignment between Brains and AI: Evidence for Convergent Evolution across Modalities, Scales and Training Trajectories",
   "authors": "Shen et al.",
-  "venue": "arXiv 2025",
+  "venue": "ICML 2026",
   "url": "https://arxiv.org/abs/2507.01966"
  },
  "oozeer2025activationspace": {
@@ -634,5 +634,11 @@
   "authors": "Chen et al.",
   "venue": "NeurIPS 2025",
   "url": "https://arxiv.org/abs/2506.06609"
+ },
+ "cayco2026geometryaware": {
+  "title": "Geometry-Aware Similarity Metrics for Neural Representations on Riemannian and Statistical Manifolds",
+  "authors": "Cayco-Gajic and Pellegrino",
+  "venue": "NeurIPS 2026",
+  "url": "https://arxiv.org/abs/2603.28764"
  }
 }

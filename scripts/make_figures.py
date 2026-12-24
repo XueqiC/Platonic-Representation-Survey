@@ -225,7 +225,7 @@ def bars(rows, name, xlabel, xlim, fmt, height=1.08, left=.74, width=1.49):
     for i, (lab, v, lo, hi, c) in enumerate(rows):
         ax.barh(i, v, .62, facecolor=c[0], edgecolor=c[1], lw=.7)
         if hi is not None: ax.hlines(i, lo, hi, color=c[1], lw=1)
-        ax.annotate(fmt.format(v), (max(v, hi or 0), i), xytext=(3, 0), textcoords="offset points", va="center", fontsize=FS - 1)
+        ax.annotate(fmt(v) if callable(fmt) else fmt.format(v), (max(v, hi or 0), i), xytext=(3, 0), textcoords="offset points", va="center", fontsize=FS - 1)
     ax.set(yticks=range(len(rows)), yticklabels=[r[0] for r in rows], ylim=(len(rows) - .5, -.5), xlim=xlim)
     ax.set_xlabel(xlabel, labelpad=2); ax.tick_params(axis="y", length=0); ax.grid(axis="x", color=GRID, lw=.6)
     save(fig, name)
@@ -246,8 +246,9 @@ def content_wit():
 
 
 def use_transfer():
-    """Median transfer accuracy over 132 model pairs published by Cheng et al. (2026), in percent, as of December 23, 2026."""
-    bars([("Same model", 56.5, None, None, (GRAY, GRAY_E)), ("Best layer", 40.3, None, None, (BLUE, BLUE_E)), ("Most aligned", 27.5, None, None, (CORAL, CORAL_E))], "use_transfer", "Success (%)", (0, 92), "{:g}", 1.36, .82, 1.53)
+    """Median transfer accuracy over 132 model pairs in percent (Cheng et al., 2026, Table 3). Layers chosen by CKA or mutual k-NN give 26.6 to 28.4, drawn at the midpoint."""
+    bars([("Same model", 56.5, None, None, (GRAY, GRAY_E)), ("Best layer", 40.3, None, None, (BLUE, BLUE_E)), ("Fixed depth", 35.6, None, None, (GRAY, GRAY_E)), ("Most aligned", 27.5, None, None, (CORAL, CORAL_E))],
+         "use_transfer", "Success (%)", (0, 92), {56.5: "57", 40.3: "40", 35.6: "36", 27.5: "27\u201328"}.get, 1.36, .82, 1.53)
 
 
 def use_retrieval():

@@ -36,12 +36,12 @@ The panels below redraw results from these and two related papers. The alignment
 <tr>
 <td width="30%"><img src="assets/figures/bench_size.png" alt="Published overlap against model size for dense and sparse models"></td>
 <td width="42%"><img src="assets/figures/content_coco.png" alt="Published contribution of each word class to the overlap"></td>
-<td width="28%"><img src="assets/figures/use_transfer.png" alt="Published success of transferring a hidden state for three ways to choose layers"></td>
+<td width="28%"><img src="assets/figures/use_transfer.png" alt="Published success of transferring a hidden state for different ways to choose layers"></td>
 </tr>
 <tr>
 <td valign="top"><b>Size needs a definition.</b> <a href="{balestriero2026platonicreasoning}">Balestriero and LeCun (2026a)</a> report overlap for 22 language models. Its relation to size is much clearer when sparse models are placed at their active size, which we take from the model cards.</td>
 <td valign="top"><b>Object nouns contribute the most.</b> <a href="{kutlu2026convergingrepresentations}">Kutlu (2026b)</a> decomposes the overlap on COCO by word class. The skeleton keeps mainly function words.</td>
-<td valign="top"><b>Aligned layers need not transfer.</b> <a href="{cheng2026platoskey}">Cheng et al. (2026b)</a> redirect factual recall with the hidden state of another model. Over 132 model pairs, the most aligned layers succeed in a median 27.5% of cases and the best layers in 40.3%.</td>
+<td valign="top"><b>Aligned layers need not transfer.</b> <a href="{cheng2026platoskey}">Cheng et al. (2026b)</a> redirect factual recall with the hidden state of another model. Over 132 model pairs, the most aligned layers succeed in a median 27–28% of cases, layers at a fixed depth in 36%, and the best layers in 40%.</td>
 </tr>
 </table>
 
@@ -62,7 +62,7 @@ The survey relies on published results wherever they exist. We ran a few small c
 </tr>
 <tr>
 <td width="33%"><img src="assets/figures/content_wit.png" alt="Share of the overlap kept after rewriting captions"></td>
-<td width="33%"><img src="assets/figures/use_retrieval.png" alt="Retrieval recall for three ways to choose layers"></td>
+<td width="33%"><img src="assets/figures/use_retrieval.png" alt="Retrieval recall for different ways to choose layers"></td>
 <td width="33%"><img src="assets/figures/swap_control.png" alt="Retrieval recall with correct and wrong pairs for trained and untrained language models"></td>
 </tr>
 <tr>

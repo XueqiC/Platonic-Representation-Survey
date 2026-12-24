@@ -18,6 +18,7 @@ Earlier evidence	abdou2021color	Text-only language models recover part of the pe
 Earlier evidence	bender2020climbing	Argues that form alone does not provide meaning.		
 Shared representational structure (RQ1)	kornblith2019similarityneural	Introduces centered kernel alignment (CKA) for comparing representations.	https://github.com/google-research/google-research/tree/master/representation_similarity	
 Shared representational structure (RQ1)	williams2021generalizedshape	Defines similarity measures with explicit invariances for comparing representations.	https://github.com/ahwillia/netrep	
+Shared representational structure (RQ1)	cayco2026geometryaware	Compares how two models respond to small changes in the same data, which the similarities among samples do not show.		
 Shared representational structure (RQ1)	murphy2024correcting	Shows that biased CKA is inflated when features outnumber samples.	https://github.com/Alxmrphi/correcting_CKA_alignment	
 Shared representational structure (RQ1)	gurnee2024universalneurons	A small minority of neurons recur across GPT-2 models trained from different seeds.	https://github.com/wesg52/universal-neurons	
 Shared representational structure (RQ1)	lan2024quantifyingfeature	Sparse autoencoder features show similar spatial relations across language models.	https://github.com/wlg1/univ_feat_geom	
