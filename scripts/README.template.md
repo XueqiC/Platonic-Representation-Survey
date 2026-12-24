@@ -21,6 +21,8 @@ We follow the terms of the literature. **Representational structure** is the set
 - **RQ2:** *When and why do representations converge as models become more capable?*
 - **RQ3:** *What does the shared representational structure reveal about the underlying reality?*
 
+The answers also matter for other fields that use trained models as instruments, such as neuroscience, medical imaging, astronomy, and robotics. If models converge because they capture the same world, what they share can guide new experiments. If they converge only because they share captions or training data, it may not.
+
 ## Contents
 
 | Section | What it covers | Papers |
